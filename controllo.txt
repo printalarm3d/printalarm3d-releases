@@ -5,7 +5,7 @@
 
 # 1) AVVISO: un messaggio nella finestra, l'app funziona. Vuoto = nessun avviso.
 #    Se scrivi solo l'italiano, chi usa l'inglese vede l'italiano.
-avviso_it:
+avviso_it: Prova avviso da iPhone
 avviso_en:
 
 # 2) VERSIONE MINIMA: chi ha una versione più vecchia vede «Aggiorna per continuare»
