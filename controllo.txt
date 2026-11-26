@@ -1,0 +1,21 @@
+# PrintAlarm 3D - controllo a distanza (dalla versione 2.2.2)
+# Cambia solo il testo dopo i due punti, poi premi «Commit changes».
+# Le app aperte lo leggono entro un'ora, quelle che si aprono subito.
+# Se scrivi qualcosa che l'app non capisce, quella riga non conta e l'app funziona come sempre.
+
+# 1) AVVISO: un messaggio nella finestra, l'app funziona. Vuoto = nessun avviso.
+#    Se scrivi solo l'italiano, chi usa l'inglese vede l'italiano.
+avviso_it:
+avviso_en:
+
+# 2) VERSIONE MINIMA: chi ha una versione più vecchia vede «Aggiorna per continuare»
+#    e non può programmare stampe finché non aggiorna. Vuoto = nessun limite.
+#    Esempio: versione_minima: 2.2.2
+versione_minima:
+
+# 3) SOSPENSIONE: sì = l'app toglie l'attesa (Bambu Studio stampa subito, come sempre),
+#    non programma stampe e mostra il messaggio. no = tutto normale.
+#    Messaggio vuoto = «Per ora non programma le stampe. In Bambu Studio partono subito, come sempre.»
+sospesa: no
+sospensione_it:
+sospensione_en:
