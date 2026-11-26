@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="page_title">PrintAlarm 3D — le tue stampe Bambu Lab partono all'ora che vuoi</title>
+<meta name="description" data-t-content="page_desc" content="App gratuita per Mac: le stampe Bambu Lab partono all'ora che scegli, anche a computer spento.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script>/* telefono o tablet (anche iPad, che si presenta come Mac): niente pulsante di download */
+(function () { var u = navigator.userAgent;
+  if (/iPhone|iPad|iPod|Android|Mobile/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("mobile");
+})();</script>
+<script src="testi.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="index.html" data-keep-lang>
+    <img src="img/icon.png" alt="" width="36" height="36">
+    <span class="wordmark">PrintAlarm <span>3D</span></span>
+  </a>
+  <nav class="lang" aria-label="Lingua / Language">
+    <button type="button" data-lang="it">IT</button>
+    <button type="button" data-lang="en">EN</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Titolo, frase, pulsante -->
+  <section class="hero wrap">
+    <h1 data-t="claim">Le tue stampe Bambu&nbsp;Lab partono all'ora che vuoi.</h1>
+    <p class="sub" data-t="sub">Scegli l'orario, premi Invia e vai pure a dormire. La stampante aspetta e parte da sola, anche a computer spento.</p>
+    <a class="btn only-desktop" id="download" href="download/PrintAlarm3D.dmg">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>
+      <span data-t="download">Scarica per Mac</span>
+    </a>
+    <!-- telefono e tablet: la pagina resta completa, ma l'app si scarica dal computer -->
+    <div class="only-mobile mobile-get">
+      <p class="mobile-msg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M1.5 19.5h21"/></svg>
+        <span data-t="mobile_msg">Disponibile per Mac: apri questa pagina dal computer</span>
+      </p>
+      <button type="button" class="btn" id="copy-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+        <span class="lbl-copy" data-t="copy_link">Copia link</span><span class="lbl-done" data-t="link_copied">Link copiato</span>
+      </button>
+    </div>
+    <p class="note" data-t="dl_note">Gratis · macOS&nbsp;11 o successivo</p>
+  </section>
+
+  <!-- La finestra dell'app -->
+  <section class="shot wrap-wide">
+    <div class="shot-panel">
+      <img id="shot" src="img/app-it.png" data-src-en="img/app-en.png" data-t-alt="shot_alt" alt="La finestra di PrintAlarm 3D: partenza alle 07:30 e pulsante OK" width="420" height="772">
+    </div>
+  </section>
+
+  <!-- Come si usa -->
+  <section class="block wrap-wide">
+    <h2 data-t="how_title">Come si usa</h2>
+    <ol class="steps">
+      <li><span class="num">1</span>
+        <h3 data-t="s1_t">Fai lo slice</h3>
+        <p data-t="s1_d">In Bambu&nbsp;Studio, come sempre.</p></li>
+      <li><span class="num">2</span>
+        <h3 data-t="s2_t">Scegli l'orario</h3>
+        <p data-t="s2_d">In PrintAlarm&nbsp;3D: «Parti alle», «Parti tra» o «Finita alle». Poi premi OK.</p></li>
+      <li><span class="num">3</span>
+        <h3 data-t="s3_t">Stampa</h3>
+        <p data-t="s3_d">Premi Stampa e poi Invia in Bambu&nbsp;Studio, come sempre. La stampante partirà da sola, all'ora che hai scelto.</p></li>
+    </ol>
+    <p class="tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.1"/></svg>
+      <span data-t="tip">Buono a sapersi: fino alla partenza la stampante resta riservata alla stampa programmata. Se ti serve prima, annullala dalla stampante o da Bambu&nbsp;Handy.</span>
+    </p>
+  </section>
+
+  <!-- Installazione e requisiti -->
+  <section class="block wrap-wide" id="installazione">
+    <div class="box">
+      <div class="box-install">
+        <h2 data-t="install_title">Installazione</h2>
+        <ol class="list">
+          <li data-t="i1">Apri il file scaricato e trascina <b>PrintAlarm&nbsp;3D</b> in <b>Applicazioni</b>.</li>
+          <li data-t="i2">Apri l'app. La prima volta il Mac la blocca: premi <b>Fine</b>.</li>
+          <li data-t="i3">Vai in <b>Impostazioni di Sistema&nbsp;› Privacy e&nbsp;sicurezza</b>, in basso premi <b>Apri&nbsp;comunque</b> e conferma con la password del Mac.</li>
+        </ol>
+        <p class="note" data-t="install_note">Serve solo la prima volta.</p>
+      </div>
+      <div class="box-req">
+        <h2 data-t="req_title">Cosa serve</h2>
+        <ul class="req">
+          <li data-t="r1">Un Mac con macOS&nbsp;11 o successivo</li>
+          <li data-t="r2">Bambu&nbsp;Studio</li>
+          <li data-t="r3">Una stampante Bambu&nbsp;Lab, in modalità normale (cloud)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span data-t="not_affiliated">PrintAlarm 3D è un'app indipendente, non affiliata a Bambu&nbsp;Lab.</span>
+  <a href="note-legali.html" data-keep-lang data-t="legal_link">Note legali e privacy</a>
+  <img class="deroarts" src="img/deroarts.svg" alt="DeroArts" width="74" height="16">
+</footer>
+</body>
+</html>

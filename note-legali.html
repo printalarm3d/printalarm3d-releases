@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="legal_page_title">Note legali e privacy — PrintAlarm 3D</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="testi.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="index.html" data-keep-lang>
+    <img src="img/icon.png" alt="" width="36" height="36">
+    <span class="wordmark">PrintAlarm <span>3D</span></span>
+  </a>
+  <nav class="lang" aria-label="Lingua / Language">
+    <button type="button" data-lang="it">IT</button>
+    <button type="button" data-lang="en">EN</button>
+  </nav>
+</header>
+
+<!-- Stesso testo delle Note legali dentro l'app (app/ui/i18n.js), più la parte sul sito.
+     Se cambiano nell'app, vanno cambiate anche qui (italiano) e in testi.js (inglese). -->
+<main class="legal">
+  <h1 data-t="legal_title">Note legali e privacy</h1>
+
+  <h2 data-t="l_app_t">Cosa fa l'app</h2>
+  <div data-t="l_app_d"><p>Quando scegli un orario, PrintAlarm 3D aggiunge un'attesa all'inizio del file di stampa che Bambu Studio crea con lo slice: la stampante riceve il file, aspetta e parte all'ora scelta. L'attesa viene tolta dal file di Bambu Studio tre minuti dopo l'invio (così anche un secondo invio parte all'ora scelta), oppure prima se annulli, se l'orario passa o se chiudi l'app. Se non scegli un orario, l'app non tocca nulla.</p><p>PrintAlarm 3D non comunica con la stampante e non cambia le impostazioni della stampante, di Bambu Studio o del computer.</p></div>
+
+  <h2 data-t="l_tm_t">Marchi</h2>
+  <div data-t="l_tm_d"><p>Bambu Lab e Bambu Studio sono marchi dei rispettivi proprietari. PrintAlarm 3D è un'app indipendente, compatibile con le stampanti Bambu Lab: non è affiliata a Bambu Lab né approvata da Bambu Lab.</p></div>
+
+  <h2 data-t="l_saved_t">Dati salvati sul computer</h2>
+  <div data-t="l_saved_d"><p>Nella cartella dell'app restano: lingua e preferenze, posizione della finestra, l'orario scelto e la lista «Programmate» (nome, anteprima e orari di ogni stampa; delle stampe finite restano le ultime 3, al massimo per 7 giorni).</p><p>Di Bambu Studio l'app legge solo i file temporanei dello slice e il file preparato quando premi Invia, per controllare l'attesa. Non legge impostazioni, registri né il codice di accesso della stampante.</p></div>
+
+  <h2 data-t="l_sent_t">Dati inviati</h2>
+  <div data-t="l_sent_d"><p>Solo per gli aggiornamenti: all'avvio e poi una volta al giorno l'app legge da GitHub (GitHub, Inc.) il numero dell'ultima versione, e scarica l'aggiornamento da GitHub solo se premi «Aggiorna». Con queste richieste GitHub riceve l'indirizzo IP del computer, come quando si visita un sito.</p><p>Nient'altro: l'app non invia nomi di file, stampe, impostazioni o dati personali.</p></div>
+
+  <h2 data-t="l_site_t">Questo sito</h2>
+  <div data-t="l_site_d"><p>Questo sito non usa cookie, statistiche né servizi esterni: caratteri e immagini sono sul sito stesso. È ospitato da GitHub Pages (GitHub, Inc.), che registra l'indirizzo IP di chi visita per motivi di sicurezza. Il file dell'app si scarica da GitHub.</p></div>
+
+  <h2 data-t="l_use_t">Uso</h2>
+  <div data-t="l_use_d"><p>PrintAlarm 3D è in sviluppo attivo: viene migliorata e aggiornata regolarmente. È fornita così com'è, gratuitamente e senza garanzie.</p><p>Gli orari sono stime: la partenza può variare di qualche secondo, la fine è quella stimata da Bambu Studio. All'ora di partenza la stampante deve essere accesa e il piatto libero.</p></div>
+
+  <h2 data-t="l_lic_t">Licenza</h2>
+  <div data-t="l_lic_d"><p>© 2026 Davide De Rose – DeroArts. Tutti i diritti riservati. Uso gratuito; vietato copiare, modificare o redistribuire.</p><p>Carattere Inter © The Inter Project Authors (<a href="fonts/Inter-OFL.txt">SIL Open Font License 1.1</a>). Carattere Michroma © The Michroma Project Authors (<a href="fonts/Michroma-OFL.txt">SIL Open Font License 1.1</a>).</p></div>
+</main>
+
+<footer class="foot wrap">
+  <img class="deroarts" src="img/deroarts.svg" alt="DeroArts" width="74" height="16">
+</footer>
+</body>
+</html>
