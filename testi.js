@@ -36,6 +36,8 @@
     r3: `A Bambu${NB}Lab printer in normal (cloud) mode`,
     not_affiliated: `PrintAlarm 3D is an independent app, not affiliated with Bambu${NB}Lab.`,
     legal_link: "Legal & privacy",
+    ideas_link: "Ideas and feedback",
+    support_link: "Support: printalarm3d@gmail.com",
 
     // note legali (stesso testo dell'app, più la parte sul sito)
     legal_page_title: "Legal & privacy — PrintAlarm 3D",
@@ -47,11 +49,13 @@
     l_saved_t: "Data saved on your computer",
     l_saved_d: "<p>The app's folder keeps: language and preferences, window position, the chosen time and the “Scheduled” list (name, preview and times of each print; of finished prints only the last 3 are kept, for up to 7 days).</p><p>From Bambu Studio the app only reads the temporary slice files and the file prepared when you press Send, to check the wait. It does not read settings, logs or the printer access code.</p>",
     l_sent_t: "Data sent",
-    l_sent_d: "<p>Only for updates and notices: at startup and then once an hour the app reads from GitHub (GitHub, Inc.) the latest version number and a short notices file, and downloads the update from GitHub only if you press “Update”. With these requests GitHub receives the computer's IP address, as when visiting a website.</p><p>Nothing else: the app sends no file names, prints, settings or personal data.</p>",
+    l_sent_d: "<p>Updates and notices: at startup and then once an hour the app reads from GitHub (GitHub, Inc.) the latest version number and a short notices file, and downloads the update from GitHub only if you press “Update”.</p><p>Errors, only if you agree (Settings › Send errors automatically): when something goes wrong, the app sends Sentry (Functional Software, Inc., data in the European Union) the technical details of the error: app and macOS versions, Mac model and the point in the program where it happened. They are used only to find and fix problems.</p><p>Report a problem: when you press Send, the app sends Sentry the text you write, your email if you enter it (only to reply to you), the same technical details and the app's state (for example whether a time is chosen).</p><p>With these requests GitHub and Sentry receive the computer's IP address, as when visiting a website. Nothing else: the app sends no file names, prints or other personal data.</p>",
     l_site_t: "This website",
-    l_site_d: "<p>This website uses no cookies, analytics or external services: fonts and images are hosted on the site itself. It is hosted on GitHub Pages (GitHub, Inc.), which logs visitors' IP addresses for security reasons. The app file is downloaded from GitHub.</p>",
+    l_site_d: "<p>This website uses no cookies, analytics or external services: fonts and images are hosted on the site itself. It is hosted on GitHub Pages (GitHub, Inc.), which logs visitors' IP addresses for security reasons. The app file is downloaded from GitHub. The “Ideas and feedback” link leads to GitHub Discussions (GitHub, Inc.), where a GitHub account is needed to post.</p>",
     l_use_t: "Use",
     l_use_d: "<p>PrintAlarm 3D is in active development: it is improved and updated regularly. It is provided as is, free of charge and without warranty.</p><p>The app may show notices, ask to be updated to continue, or be paused remotely: while paused it doesn't schedule prints and Bambu Studio prints right away, as usual.</p><p>Times are estimates: the start may vary by a few seconds, the end is the one estimated by Bambu Studio. At start time the printer must be on and the plate clear.</p>",
+    l_contact_t: "Contact",
+    l_contact_d: "<p>For support, questions or requests about your data (for example deleting a report you sent) write to <a href=\"mailto:printalarm3d@gmail.com\">printalarm3d@gmail.com</a>, in English or Italian.</p>",
     l_lic_t: "License",
     l_lic_d: "<p>© 2026 Davide De Rose – DeroArts. All rights reserved. Free to use; copying, modifying or redistributing is not allowed.</p><p>Inter typeface © The Inter Project Authors (<a href=\"fonts/Inter-OFL.txt\">SIL Open Font License 1.1</a>). Michroma typeface © The Michroma Project Authors (<a href=\"fonts/Michroma-OFL.txt\">SIL Open Font License 1.1</a>).</p>",
   };
