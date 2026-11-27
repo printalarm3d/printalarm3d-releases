@@ -1,15 +1,15 @@
 {
-  "version": "2.3.7",
-  "notes": "it: Le nuove versioni compaiono anche con l'app aperta, appena ne riapri la\u00a0finestra.\nit: L'avviso di aggiornamento si vede in ogni schermata, senza interrompere quello che stai\u00a0facendo.\nen: New versions show up even with the app open, as soon as you bring its window\u00a0back.\nen: The update notice appears on every screen, without interrupting what you're\u00a0doing.",
-  "pub_date": "2026-11-27T15:19:37Z",
+  "version": "2.3.8",
+  "notes": "it: La scelta della lingua nelle Impostazioni ha lo stesso aspetto delle altre scelte dell'app.\nen: The language choice in Settings now looks like the app's other choices.",
+  "pub_date": "2026-11-27T15:26:32Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHB4YVpRdFlROXlaL21udlNhUVpXVFNrcW15cFZVOSsxMFRrcmNkK3I4dnhPSlExVUNDYjBNR1A2Ty8rV1g5cjN1L29ZbnQ5dnVLK29TV084RDJuZ2c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzkyNzc3CWZpbGU6UHJpbnRBbGFybTNELTIuMy43LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuNwpSWHRIWExTbmVnMnpISkppaWVBNkpyOEJmNDE0YjVFSFJIRDBmRnprWlhWYXJnRStON3owZ2FvR3dwZGRBNWNqMjNiVGpUMnVIZCtVSGpYNityZjZBQT09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.7/PrintAlarm3D-2.3.7.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeG1tVzFRdHdUdElLUGhVZ1dIQ3prZEI1WlRtSHoxcmxKZDcrY0duakRVb0FuVlh3Q3JobFlFWlBZMEl0ZXAzM285aFlDY21rSHRsYXY5MnMwbWpGR2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzkzMTkyCWZpbGU6UHJpbnRBbGFybTNELTIuMy44LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuOApyYW5NR0xFUmlWSmFlZFBZdDEybjdXTmJ5Rld3Wmx4QkpDVVhWTitSNDdMejBmdmtnR1JDWk5RRGp0eG1yZnV0TlhxbVB3ZzE0LzJsSGdPcmtDU1VCdz09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.8/PrintAlarm3D-2.3.8.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHB4YVpRdFlROXlaL21udlNhUVpXVFNrcW15cFZVOSsxMFRrcmNkK3I4dnhPSlExVUNDYjBNR1A2Ty8rV1g5cjN1L29ZbnQ5dnVLK29TV084RDJuZ2c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzkyNzc3CWZpbGU6UHJpbnRBbGFybTNELTIuMy43LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuNwpSWHRIWExTbmVnMnpISkppaWVBNkpyOEJmNDE0YjVFSFJIRDBmRnprWlhWYXJnRStON3owZ2FvR3dwZGRBNWNqMjNiVGpUMnVIZCtVSGpYNityZjZBQT09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.7/PrintAlarm3D-2.3.7.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeG1tVzFRdHdUdElLUGhVZ1dIQ3prZEI1WlRtSHoxcmxKZDcrY0duakRVb0FuVlh3Q3JobFlFWlBZMEl0ZXAzM285aFlDY21rSHRsYXY5MnMwbWpGR2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzkzMTkyCWZpbGU6UHJpbnRBbGFybTNELTIuMy44LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuOApyYW5NR0xFUmlWSmFlZFBZdDEybjdXTmJ5Rld3Wmx4QkpDVVhWTitSNDdMejBmdmtnR1JDWk5RRGp0eG1yZnV0TlhxbVB3ZzE0LzJsSGdPcmtDU1VCdz09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.8/PrintAlarm3D-2.3.8.app.tar.gz"
     }
   }
 }
