@@ -1,0 +1,57 @@
+# Tra le Releases tiene solo la versione di latest.json (Dero, 27/11/2026: «solo i file dell'ultima
+# versione»; prima valeva per download/). Parte quando latest.json cambia su main, cioè a ogni
+# pubblicazione (scripts/pubblica-rilascio.sh), e quando cambia questo file.
+# Prudenza: non tocca niente se la versione di latest.json non ha i suoi due file tra le Releases;
+# aspetta che la pagina pubblicata dia la versione nuova e poi gli 11 minuti della cache di GitHub
+# Pages (chi ha ancora il latest.json vecchio scarica ancora); cancella solo versioni più vecchie,
+# mai una più nuova appena caricata.
+# Questo file arriva dal progetto privato (rilascio/tieni-ultima.yml) a ogni pubblicazione.
+name: Tieni solo l'ultima versione
+
+on:
+  push:
+    branches: [main]
+    paths: [latest.json, .github/workflows/tieni-ultima.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tieni-ultima
+  cancel-in-progress: true
+
+jobs:
+  pulisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PAGINA: https://printalarm3d.github.io/printalarm3d-releases/latest.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            latest.json
+          sparse-checkout-cone-mode: false
+      - name: Cancella le versioni più vecchie di latest.json
+        run: |
+          set -euo pipefail
+          V="$(jq -r .version latest.json)"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "versione non valida in latest.json: $V"; exit 1; }
+          TAG="v$V"
+          have="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          { echo "$have" | grep -qx "PrintAlarm3D-$V.dmg" && echo "$have" | grep -qx "PrintAlarm3D-$V.app.tar.gz"; } \
+            || { echo "$TAG non ha i due file tra le Releases: non cancello niente"; exit 1; }
+          online() { curl -fsSL "$PAGINA?t=$(date +%s)" | jq -r .version 2>/dev/null || true; }
+          for i in $(seq 1 30); do [ "$(online)" = "$V" ] && break; sleep 20; done
+          [ "$(online)" = "$V" ] || { echo "la pagina non dà ancora $V: non cancello niente"; exit 1; }
+          sleep 660
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | while read -r t; do
+            echo "$t" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || continue
+            [ "$t" = "$TAG" ] && continue
+            [ "$(printf '%s\n%s\n' "$t" "$TAG" | sort -V | head -1)" = "$t" ] || { echo "tengo $t (più nuova di $TAG)"; continue; }
+            echo "cancello $t"
+            gh release delete "$t" --yes --cleanup-tag
+          done
+          gh release list --limit 100
