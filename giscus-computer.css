@@ -1,0 +1,12 @@
+/* Chat sul COMPUTER (Dero, 27/11/2026): community.js passa a giscus «giscus-<tema>-computer.css»
+   quando il sito è al 67% (stessa condizione di style.css: mouse e finestra oltre 820px).
+   Base al 67%: le spaziature di giscus (Tailwind) e le nostre sono in rem e seguono da sole.
+   Testi a 12px, il minimo leggibile (al 67% sarebbero 9-11px). Le poche misure fisse di giscus
+   (Primer: casella, righe, foto) rimpicciolite qui. */
+html { font-size: 67%; }
+:root { --fmin: 12px; }
+main, main * { font-size: 12px !important; }
+.gsc-header, .gsc-comment-header, .gsc-comment-content, .gsc-comment-footer, .gsc-reply-content,
+.gsc-comment-box-textarea, .gsc-comment-box-buttons .btn { line-height: 1.5 !important; }
+.gsc-comment-box-textarea { padding: 0.5rem 0.75rem !important; }
+.gsc-comment-author-avatar img, .gsc-reply-author-avatar img { width: 20px !important; height: 20px !important; }

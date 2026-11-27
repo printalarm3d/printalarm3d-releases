@@ -63,8 +63,10 @@
       return localStorage.getItem("pa3d-tema-sito") === "1";
     } catch (_) { return false; }
   })();
+  // Sul computer il sito è al 67% (style.css, stessa condizione): la chat usa i temi «-computer».
+  const computer = window.matchMedia("(min-width: 821px) and (hover: hover) and (pointer: fine)");
   const giscusTheme = () => siteTheme
-    ? new URL(isDark() ? "giscus-scuro.css" : "giscus-chiaro.css", location.href).href
+    ? new URL(`giscus-${isDark() ? "scuro" : "chiaro"}${computer.matches ? "-computer" : ""}.css`, location.href).href
     : (isDark() ? "noborder_dark" : "noborder_light");
   const toGiscus = (cfg) => {
     const f = document.querySelector("iframe.giscus-frame");
@@ -198,6 +200,7 @@
   window.addEventListener("storage", (e) => { if (e.key === null || e.key === "giscus-session") refreshSignout(); });
   // tema cambiato (pulsante sole/luna o sistema): giscus si aggiorna senza ricaricare
   document.addEventListener("pa3d-tema", () => toGiscus({ theme: giscusTheme() }));
+  computer.addEventListener("change", () => toGiscus({ theme: giscusTheme() }));
 
   // lingua cambiata con IT / EN (dopo testi.js): nomi delle chat e giscus nella nuova lingua
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {

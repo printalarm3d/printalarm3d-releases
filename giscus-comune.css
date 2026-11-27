@@ -1,6 +1,9 @@
 /* Regole comuni ai due temi della chat (giscus-chiaro.css e giscus-scuro.css le importano).
    Classi prese dal codice di giscus (components/CommentBox.tsx, Comment.tsx). I colori arrivano
    dai due temi: --pa3d-invia (verde del «3D» del logo), --pa3d-invia-testo, --pa3d-invia-sopra. */
+/* Misure in rem come il sito (1rem = 16px; sul computer giscus-computer.css porta la base al 67%).
+   --fmin: testo minimo (0 qui, 12px sul computer). */
+:root { --fmin: 0px; }
 main button, main textarea, main input { font-family: inherit; }
 
 /* chat «pulita»: solo la casella per scrivere e il pulsante */
@@ -10,15 +13,15 @@ main button, main textarea, main input { font-family: inherit; }
 .gsc-right-header { display: none !important; }                             /* ordine: sempre dal più vecchio */
 
 /* angoli morbidi e bordi leggeri, come le schede della pagina principale (20 px) */
-.gsc-comment-box { border: 1px solid var(--color-border-default) !important; border-radius: 20px !important; overflow: hidden; }
-.gsc-comment-box-textarea { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 72px; }
-.gsc-comment-box-bottom { padding: 6px 10px 10px !important; }
-.gsc-comment-box-buttons .btn { border-radius: 999px !important; padding: 6px 16px !important; font-weight: 600; }
-.gsc-comment > div { border: 1px solid var(--color-border-default) !important; border-radius: 20px !important; overflow: hidden; }
+.gsc-comment-box { border: 1px solid var(--color-border-default) !important; border-radius: 1.25rem !important; overflow: hidden; }
+.gsc-comment-box-textarea { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 4.5rem; }
+.gsc-comment-box-bottom { padding: 0.375rem 0.625rem 0.625rem !important; }
+.gsc-comment-box-buttons .btn { border-radius: 62.4375rem !important; padding: 0.375rem 1rem !important; font-weight: 600; }
+.gsc-comment > div { border: 1px solid var(--color-border-default) !important; border-radius: 1.25rem !important; overflow: hidden; }
 .gsc-comment-header { background: transparent !important; border: 0 !important; }
-.gsc-replies { border-radius: 0 0 20px 20px; }
-.gsc-reply-box { border-radius: 0 0 20px 20px; }
-.gsc-reply-box button { border-radius: 12px !important; }
+.gsc-replies { border-radius: 0 0 1.25rem 1.25rem; }
+.gsc-reply-box { border-radius: 0 0 1.25rem 1.25rem; }
+.gsc-reply-box button { border-radius: 0.75rem !important; }
 
 /* pulsante verde («Invia» e «Accedi con GitHub»): verde del «3D» del logo, angoli arrotondati */
 .gsc-comment-box-buttons .btn-primary {
@@ -30,13 +33,13 @@ main button, main textarea, main input { font-family: inherit; }
 
 /* «Commenta» / «Rispondi» diventano «Invia» / «Send» con l'aeroplano di carta (la lingua della chat
    è quella del sito: giscus la mette nella sua pagina, <html lang="it|en">) */
-.gsc-comment-box-buttons button[type="submit"] { display: inline-flex !important; align-items: center; gap: 8px; font-size: 0 !important; }
+.gsc-comment-box-buttons button[type="submit"] { display: inline-flex !important; align-items: center; gap: 0.5rem; font-size: 0 !important; }
 .gsc-comment-box-buttons button[type="submit"]::before {
-  content: ""; width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor;
+  content: ""; width: 1rem; height: 1rem; flex-shrink: 0; background-color: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.gsc-comment-box-buttons button[type="submit"]::after { content: "Invia"; font-size: 14px; line-height: 20px; }
+.gsc-comment-box-buttons button[type="submit"]::after { content: "Invia"; font-size: max(var(--fmin), 0.875rem); line-height: 1.25rem; }
 :lang(en) .gsc-comment-box-buttons button[type="submit"]::after { content: "Send"; }
 
 /* titoli nei messaggi come testo normale; immagini in miniatura (clic = si apre grande) */
@@ -45,9 +48,9 @@ main button, main textarea, main input { font-family: inherit; }
 .gsc-reply-content h1, .gsc-reply-content h2, .gsc-reply-content h3,
 .gsc-reply-content h4, .gsc-reply-content h5, .gsc-reply-content h6 {
   font-size: 1em !important; font-weight: 400 !important; line-height: 1.5 !important;
-  margin: 0 0 8px !important; padding: 0 !important; border: 0 !important;
+  margin: 0 0 0.5rem !important; padding: 0 !important; border: 0 !important;
 }
 .gsc-comment-content img, .gsc-reply-content img {
-  max-width: 180px !important; max-height: 180px !important; object-fit: cover;
-  border-radius: 12px; border: 1px solid var(--color-border-default); cursor: zoom-in;
+  max-width: 11.25rem !important; max-height: 11.25rem !important; object-fit: cover;
+  border-radius: 0.75rem; border: 1px solid var(--color-border-default); cursor: zoom-in;
 }

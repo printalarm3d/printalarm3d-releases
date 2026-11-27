@@ -15,6 +15,7 @@
     claim: `Your Bambu${NB}Lab prints start at${NB}the${NB}time you choose.`,
     sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own, even with the computer off.`,
     download: "Download for Mac",
+    download_app: `Download PrintAlarm${NB}3D`, // pulsante in alto nella Community (Dero, 27/11)
     mobile_msg: "Available for Mac: open this page on your computer",
     copy_link: "Copy link",
     link_copied: "Link copied",
