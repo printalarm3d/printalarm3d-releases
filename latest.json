@@ -1,15 +1,15 @@
 {
-  "version": "2.3.5",
-  "notes": "PrintAlarm 3D 2.3.5",
-  "pub_date": "2026-11-27T12:24:49Z",
+  "version": "2.3.6",
+  "notes": "it: Una stampa gi\u00e0 inviata non viene pi\u00f9 riproposta: per una nuova stampa rifai lo\u00a0slice.\nit: La lista mostra solo orari stimati: \u00abPartita\u00bb e \u00abFine\u00a0stimata\u00bb.\nit: Testi pi\u00f9 chiari.\nen: A print you already sent is no longer offered again: slice again for a new\u00a0print.\nen: The list shows only estimated times: \u201cStarted\u201d and \u201cEst.\u00a0end\u201d.\nen: Clearer texts.",
+  "pub_date": "2026-11-27T14:58:57Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeG84dDRDM21NRk5ab2JxMUU0eit5ZVRMaWtrZDk5UVRlQnBSMG1TZUNhbi92bnlFVHFrdEJSR1NnM3hBajhVNlFnR3Y4aVdrUXo1dEp3V1RaVkp4Y2c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgyMjg5CWZpbGU6UHJpbnRBbGFybTNELTIuMy41LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuNQpQMENzbGpWWW5qZWZLN2pwOSthdUVYRXpzQUg2bEwzaTgweE5MMmh6WTJMU0dsS3UwU0NmbHlvQUQwRFlkNVFCSTZwUkNPaTBGYjZ4TzFMWDY0d1ZDZz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.5/PrintAlarm3D-2.3.5.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGswS2w1MDVnVlV4VGpXNmZmQmtQLzNrZDdxMlM5M0hoRUhBWjZDUXlURXFqTC9UM2luVnZibGRwclA3ZFpMcXlkUlhFSjk2RGRvMDNnNDgzUDhnM3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzkxNTM3CWZpbGU6UHJpbnRBbGFybTNELTIuMy42LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuNgpVNHdXaGdzUTF5OThoR2FsMEdmQUovaTU5Ym5lZ21RZXFWYkV2ZFBVS1BGU1k2bnV5cm53Z1ZDM0tmb1Q4N29FRmtMcnlOYlFRbzhMN1F4MEM5RmJEQT09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.6/PrintAlarm3D-2.3.6.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeG84dDRDM21NRk5ab2JxMUU0eit5ZVRMaWtrZDk5UVRlQnBSMG1TZUNhbi92bnlFVHFrdEJSR1NnM3hBajhVNlFnR3Y4aVdrUXo1dEp3V1RaVkp4Y2c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgyMjg5CWZpbGU6UHJpbnRBbGFybTNELTIuMy41LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuNQpQMENzbGpWWW5qZWZLN2pwOSthdUVYRXpzQUg2bEwzaTgweE5MMmh6WTJMU0dsS3UwU0NmbHlvQUQwRFlkNVFCSTZwUkNPaTBGYjZ4TzFMWDY0d1ZDZz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.5/PrintAlarm3D-2.3.5.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGswS2w1MDVnVlV4VGpXNmZmQmtQLzNrZDdxMlM5M0hoRUhBWjZDUXlURXFqTC9UM2luVnZibGRwclA3ZFpMcXlkUlhFSjk2RGRvMDNnNDgzUDhnM3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzkxNTM3CWZpbGU6UHJpbnRBbGFybTNELTIuMy42LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuNgpVNHdXaGdzUTF5OThoR2FsMEdmQUovaTU5Ym5lZ21RZXFWYkV2ZFBVS1BGU1k2bnV5cm53Z1ZDM0tmb1Q4N29FRmtMcnlOYlFRbzhMN1F4MEM5RmJEQT09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.6/PrintAlarm3D-2.3.6.app.tar.gz"
     }
   }
 }

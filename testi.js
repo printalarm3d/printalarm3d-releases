@@ -53,9 +53,9 @@
   const EN = {
     // pagina principale
     page_title: "PrintAlarm 3D — your Bambu Lab prints start at the time you choose",
-    page_desc: "Mac app: your Bambu Lab prints start at the time you choose, even with the computer off.",
+    page_desc: "Mac app: your Bambu Lab prints start at the time you choose, even if the computer doesn't stay on.",
     claim: `Your Bambu${NB}Lab prints start at${NB}the${NB}time you choose.`,
-    sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own, even with the computer off.`,
+    sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own,<br>even if the computer doesn't${NB}stay${NB}on.`,
     download: "Download for Mac",
     download_app: `Download PrintAlarm${NB}3D`, // pulsante in alto nella Community (Dero, 27/11)
     mobile_msg: "Available for Mac: open this page on your computer",
@@ -93,6 +93,7 @@
     g_cancel_t: "Cancel",
     g_cancel_1: "Before sending: press “Cancel time” in the app.",
     g_cancel_2: `After sending, the print is already on the printer: to cancel it, stop it from Bambu${NB}Handy, Bambu${NB}Studio or the printer.`,
+    g_cancel_3: `PrintAlarm${NB}3D isn't connected to the printer: it shows the times estimated by Bambu${NB}Studio and doesn't see pauses or cancellations made from the printer or Bambu${NB}Handy.`,
     g_warn_t: "Important notes",
     g_warn_power: "Leave the printer on: standby is fine, just don't use the power switch.",
     g_warn_plate: "At start time the build plate must be empty.",
