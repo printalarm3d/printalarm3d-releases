@@ -1,15 +1,15 @@
 {
-  "version": "2.3.1",
-  "notes": "PrintAlarm 3D 2.3.1",
-  "pub_date": "2026-11-27T00:00:40Z",
+  "version": "2.3.2",
+  "notes": "PrintAlarm 3D 2.3.2",
+  "pub_date": "2026-11-27T00:13:40Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHNESFhLZG1kam5mN3JpdVlSaXJlNERGQThCU283V3VaV3gzbmtuNEQvODgyVnh0anUrRGhvZDE3U0V4aVVnUkN4bzJ1QVNSd2dPSkw3bDdZVEZaWnd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzM3NjM5CWZpbGU6UHJpbnRBbGFybTNELTIuMy4xLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuMQpGMkhXb3RkQU5GcTZLME43L25YR1UydkxOQ21PeE56dkl5cDgxL05yOVpQalhWVmNmb3Q1TjVUeVlGMCtzSW5RT0tTT080L1FCYUpQNklOZVhaUm9Edz09Cg==",
-      "url": "https://printalarm3d.github.io/printalarm3d-releases/download/PrintAlarm3D-2.3.1.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeG93WFZLd0pydkFKVksxWVhYUFQ3NFZHdDQvTG80SU1sR0F5U09GSGFadlFHTldnRmVRL3Q0cGdMZEhaL1FrUVgrRzJUbFZ2UHArZ1V5dis1cUZxS3dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzM4NDIwCWZpbGU6UHJpbnRBbGFybTNELTIuMy4yLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuMgpNNEpOZUd5d2lYazZDTkI5OGVhTnBJcFRJM3RyeExPQkJVejVldEd2dytOOUpzWFZFMHVGL3FRT0xuNkRIU1lKaWVVMzFGblZiUlFtYlBtWHAra0tEdz09Cg==",
+      "url": "https://printalarm3d.github.io/printalarm3d-releases/download/PrintAlarm3D-2.3.2.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHNESFhLZG1kam5mN3JpdVlSaXJlNERGQThCU283V3VaV3gzbmtuNEQvODgyVnh0anUrRGhvZDE3U0V4aVVnUkN4bzJ1QVNSd2dPSkw3bDdZVEZaWnd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzM3NjM5CWZpbGU6UHJpbnRBbGFybTNELTIuMy4xLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuMQpGMkhXb3RkQU5GcTZLME43L25YR1UydkxOQ21PeE56dkl5cDgxL05yOVpQalhWVmNmb3Q1TjVUeVlGMCtzSW5RT0tTT080L1FCYUpQNklOZVhaUm9Edz09Cg==",
-      "url": "https://printalarm3d.github.io/printalarm3d-releases/download/PrintAlarm3D-2.3.1.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeG93WFZLd0pydkFKVksxWVhYUFQ3NFZHdDQvTG80SU1sR0F5U09GSGFadlFHTldnRmVRL3Q0cGdMZEhaL1FrUVgrRzJUbFZ2UHArZ1V5dis1cUZxS3dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzM4NDIwCWZpbGU6UHJpbnRBbGFybTNELTIuMy4yLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuMgpNNEpOZUd5d2lYazZDTkI5OGVhTnBJcFRJM3RyeExPQkJVejVldEd2dytOOUpzWFZFMHVGL3FRT0xuNkRIU1lKaWVVMzFGblZiUlFtYlBtWHAra0tEdz09Cg==",
+      "url": "https://printalarm3d.github.io/printalarm3d-releases/download/PrintAlarm3D-2.3.2.app.tar.gz"
     }
   }
 }
