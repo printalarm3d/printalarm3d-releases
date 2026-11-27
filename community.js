@@ -26,7 +26,13 @@
       it: ["Idee e richieste", "Cosa vorresti nell'app"], en: ["Ideas & requests", "What you'd like in the app"] },
   ];
 
+  // GUIDA (2.3.4): in cima all'elenco, si apre nello stesso riquadro delle chat (testi in community.html
+  // e testi.js). Non è una chat: niente giscus.
+  const GUIDE = { id: "guida", icon: "book", it: ["Guida", "Installazione e uso"], en: ["Guide", "Install and use"] };
+  const ITEMS = [GUIDE, ...CHATS];
+
   const ICONS = {
+    book: '<svg viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 8 4.5 4 4.5v14c4 0 6.3.7 8 2 1.7-1.3 4-2 8-2v-14c-4 0-6.3.7-8 2z"/><path d="M12 6.5v14"/></svg>',
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3v.1"/></svg>',
     idea: '<svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
   };
@@ -40,6 +46,8 @@
   const icon = document.querySelector(".chat-head .chat-icon");
   const signout = document.querySelector(".side-signout");
   const loginHint = document.querySelector(".side-login");
+  const guide = document.getElementById("guide");
+  const note = document.querySelector(".chat-note");
   const nameEl = document.getElementById("chat-name");
   const descEl = document.getElementById("chat-desc");
   if (!app || !list || !scroll || !box) return;
@@ -95,7 +103,7 @@
   }
 
   function renderList() {
-    list.innerHTML = CHATS.map((c) => {
+    list.innerHTML = ITEMS.map((c) => {
       const [n, d] = c[lang()];
       const on = current && current.id === c.id && !narrow.matches;
       return `<button type="button" class="chat-item${on ? " on" : ""}" data-chat="${c.id}"${on ? ' aria-current="true"' : ""}>` +
@@ -132,15 +140,26 @@
   }
 
   function open(id) {
-    current = CHATS.find((c) => c.id === id) || CHATS[0];
-    stick = true;
+    current = ITEMS.find((c) => c.id === id) || CHATS[0];
+    const isGuide = current === GUIDE;
+    stick = !isGuide;
     jump.hidden = true;
     app.dataset.view = "chat";
+    app.classList.toggle("in-guide", isGuide);
     document.body.classList.toggle("in-chat", narrow.matches);
     renderList();
     renderHead();
     setUrl();
-    load(current);
+    if (guide) guide.hidden = !isGuide;
+    if (note) note.hidden = isGuide;
+    if (isGuide) {
+      // la Guida al posto della chat: giscus si toglie, si legge dall'inizio
+      document.querySelectorAll("script[data-giscus-chat]").forEach((s) => s.remove());
+      box.innerHTML = "";
+      scroll.scrollTop = 0;
+    } else {
+      load(current);
+    }
   }
 
   function showList() {
@@ -153,6 +172,7 @@
   // la chat resta in fondo quando giscus cresce (messaggi caricati, casella che si allunga)
   new ResizeObserver(() => { if (stick) scroll.scrollTop = scroll.scrollHeight; }).observe(box);
   scroll.addEventListener("scroll", () => {
+    if (current === GUIDE) return;
     stick = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 48;
     jump.hidden = stick;
   });
@@ -193,7 +213,7 @@
   if (signout) signout.addEventListener("click", () => {
     try { localStorage.removeItem("giscus-session"); } catch (_) {}
     refreshSignout();
-    if (current) load(current);
+    if (current && current !== GUIDE) load(current);
   });
   // giscus salva o toglie l'accesso dopo i suoi messaggi: si ricontrolla subito dopo
   window.addEventListener("message", (e) => { if (e.origin === "https://giscus.app") setTimeout(refreshSignout, 0); });
@@ -207,7 +227,7 @@
     renderList();
     renderHead();
     setUrl();
-    toGiscus({ lang: lang() });
+    if (current !== GUIDE) toGiscus({ lang: lang() });
   }));
 
   // telefono ↔ computer (finestra ridimensionata)

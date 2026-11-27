@@ -8,6 +8,48 @@
   "use strict";
   const NB = " "; // spazio che non va a capo (nomi da tenere uniti)
 
+  // TESTI COMUNI (2.3.4): pagina principale (Come si usa, Installazione, Cosa serve) e Guida della
+  // Community usano gli stessi testi, scritti SOLO QUI in italiano e inglese (niente doppioni).
+  // Nelle pagine c'è solo il segnaposto con data-t.
+  const COMUNI = {
+    it: {
+      s1_t: `Fai lo slice`,
+      s1_d: `Apri PrintAlarm${NB}3D, o tienila aperta. In Bambu${NB}Studio carica il progetto e fai lo slice.`,
+      s2_t: `Scegli l'orario`,
+      s2_d: `Scegli l'orario che preferisci e premi OK.`,
+      s3_t: `Stampa`,
+      s3_d: `In Bambu${NB}Studio premi Stampa e poi Invia, con le tue impostazioni di sempre. Non è necessario che il computer rimanga acceso: la stampante partirà da sola all'ora scelta.`,
+      tip: `Fino alla partenza la stampante resta riservata alla stampa programmata.<br>Se ti serve prima, annullala dalla stampante o da Bambu${NB}Handy.`,
+      install_title: `Installazione`,
+      i1: `Apri il file scaricato e trascina <b>PrintAlarm${NB}3D</b> in <b>Applicazioni</b>.`,
+      i2: `Apri l'app. La prima volta il Mac la blocca: premi <b>Fine</b>.`,
+      i3: `Vai in <b>Impostazioni di Sistema${NB}› Privacy e${NB}sicurezza</b>, in basso premi <b>Apri${NB}comunque</b> e conferma con la password del Mac.`,
+      install_note: `Serve solo la prima volta.`,
+      req_title: `Cosa serve`,
+      r1: `Un Mac con macOS${NB}11 o successivo`,
+      r2: `Bambu${NB}Studio`,
+      r3: `Una stampante Bambu${NB}Lab, in modalità normale (cloud)`,
+    },
+    en: {
+      s1_t: "Slice",
+      s1_d: `Open PrintAlarm${NB}3D, or keep it open. In Bambu${NB}Studio, load your project and slice it.`,
+      s2_t: "Choose the time",
+      s2_d: "Choose the time you like and press OK.",
+      s3_t: "Print",
+      s3_d: `In Bambu${NB}Studio, press Print${NB}plate and then Send, with your usual settings. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.`,
+      tip: `Until it starts, the printer is reserved for the scheduled print.<br>If you need it sooner, cancel it from the printer or Bambu${NB}Handy.`,
+      install_title: "Install",
+      i1: `Open the downloaded file and drag <b>PrintAlarm${NB}3D</b> to <b>Applications</b>.`,
+      i2: "Open the app. The first time, your Mac blocks it: press <b>Done</b>.",
+      i3: `Go to <b>System Settings${NB}› Privacy${NB}&amp;${NB}Security</b>, press <b>Open${NB}Anyway</b> at the bottom and confirm with your Mac password.`,
+      install_note: "Only needed the first time.",
+      req_title: "What you need",
+      r1: `A Mac with macOS${NB}11 or later`,
+      r2: `Bambu${NB}Studio`,
+      r3: `A Bambu${NB}Lab printer in normal (cloud) mode`,
+    },
+  };
+
   const EN = {
     // pagina principale
     page_title: "PrintAlarm 3D — your Bambu Lab prints start at the time you choose",
@@ -22,22 +64,6 @@
     dl_note: `macOS${NB}11 or later`,
     shot_alt: "The PrintAlarm 3D window: start at 07:30 and the OK button",
     how_title: "How it works",
-    s1_t: "Slice",
-    s1_d: `Open PrintAlarm${NB}3D, or keep it open. In Bambu${NB}Studio, load your project and slice it.`,
-    s2_t: "Choose the time",
-    s2_d: "Choose the time you like and press OK.",
-    s3_t: "Print",
-    s3_d: `In Bambu${NB}Studio, press Print${NB}plate and then Send, with your usual settings. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.`,
-    tip: `Until it starts, the printer is reserved for the scheduled print.<br>If you need it sooner, cancel it from the printer or Bambu${NB}Handy.`,
-    install_title: "Install",
-    i1: `Open the downloaded file and drag <b>PrintAlarm${NB}3D</b> to <b>Applications</b>.`,
-    i2: "Open the app. The first time, your Mac blocks it: press <b>Done</b>.",
-    i3: `Go to <b>System Settings${NB}› Privacy${NB}&amp;${NB}Security</b>, press <b>Open${NB}Anyway</b> at the bottom and confirm with your Mac password.`,
-    install_note: "Only needed the first time.",
-    req_title: "What you need",
-    r1: `A Mac with macOS${NB}11 or later`,
-    r2: `Bambu${NB}Studio`,
-    r3: `A Bambu${NB}Lab printer in normal (cloud) mode`,
     not_affiliated: `PrintAlarm 3D is an independent app, not affiliated with Bambu${NB}Lab.`,
     legal_link: "Legal & privacy",
     community_link: "Community",
@@ -55,6 +81,36 @@
     c_note: "Chats are public: don't share personal data.",
     c_signout: "Sign out",
     c_signout_hint: "Disconnect your GitHub account",
+    // Guida (2.3.4; i testi in comune con la pagina principale sono in COMUNI)
+    g_first_t: "First launch",
+    g_first_1: "The first time you open it, the app shows you how it works in a few steps.",
+    g_first_2: `It suggests opening it when the computer starts: that way it's always ready when you open Bambu${NB}Studio.`,
+    g_first_3: "It asks whether to send the technical details of errors automatically: no file names, prints or personal data. You can change this in Settings.",
+    g_first_4: `The window stays on top, next to Bambu${NB}Studio. If you close it, reopen it from the PrintAlarm${NB}3D icon in the menu bar at the top.`,
+    g_plan_t: "Schedule a print",
+    g_plan_modes: "You can choose “Start at” (an exact time), “Start in” (how long from now) or “Done by” (when you want it finished).",
+    g_plan_ready: "Press Send once the app says “Ready”: if you send it earlier, the print starts right away.",
+    g_cancel_t: "Cancel",
+    g_cancel_1: "Before sending: press “Cancel time” in the app.",
+    g_cancel_2: `After sending, the print is already on the printer: to cancel it, stop it from Bambu${NB}Handy, Bambu${NB}Studio or the printer.`,
+    g_warn_t: "Important notes",
+    g_warn_power: "Leave the printer on: standby is fine, just don't use the power switch.",
+    g_warn_plate: "At start time the build plate must be empty.",
+    g_warn_outage: "If the power goes out during the wait, check the printer before scheduling again.",
+    g_warn_light: `During the wait the chamber light stays on: you can turn it off from Bambu${NB}Handy.`,
+    g_faq_t: "FAQ",
+    g_q1: "Do I need to leave the computer on?",
+    g_a1: "No. After sending you can turn it off: the printer does the waiting and starts by itself.",
+    g_q2: `Do I need to change any Bambu${NB}Studio or printer settings?`,
+    g_a2: "No. The printer stays in normal (cloud) mode: no LAN mode, no developer mode, no settings to change.",
+    g_q3: "What does “Sent without the wait” mean?",
+    g_a3: `That the print starts right away, for example because you pressed Send before “Ready” or the slice changed just before. If you didn't want it right away, stop it from Bambu${NB}Handy, Bambu${NB}Studio or the printer.`,
+    g_q4: "How does the app update?",
+    g_a4: "When a new version comes out, the app offers it to you: press “Update”, it installs in a few seconds and reopens on its own.",
+    g_q5: "Does it work on Windows?",
+    g_a5: "For now, only on Mac.",
+    g_q6: "I have a problem or an idea: where do I write?",
+    g_a6: "In the “Questions & help” and “Ideas & requests” chats, or privately with “Write to us”.",
     w_title: "Write to us",
     w_hint: "Problem or idea, privately",
     w_close: "Close",
@@ -75,7 +131,7 @@
     l_saved_t: "Data saved on your computer",
     l_saved_d: "<p>The app's folder keeps: language and preferences, window position, the chosen time and the “Scheduled” list (name, preview and times of each print; of finished prints only the last 3 are kept, for up to 7 days).</p><p>From Bambu Studio the app only reads the temporary slice files and the file prepared when you press Send, to check the wait. It does not read settings, logs or the printer access code.</p>",
     l_sent_t: "Data sent",
-    l_sent_d: "<p>Updates and notices: at startup and then every 10 minutes the app reads from GitHub (GitHub, Inc.) the latest version number and a short notices file, and downloads the update from GitHub only if you press “Update”.</p><p>Errors, only if you agree (Settings › Send errors automatically): when something goes wrong, the app sends Sentry (Functional Software, Inc., data in the European Union) the technical details of the error: app and macOS versions, Mac model and the point in the program where it happened. They are used only to find and fix problems.</p><p>Write to us (problem or idea): when you press Send, the app sends Sentry the text you write and the type of message, your email if you enter it (only to reply to you), the same technical details and the app's state (for example whether a time is chosen).</p><p>With these requests GitHub and Sentry receive the computer's IP address, as when visiting a website. Nothing else: the app sends no file names, prints or other personal data.</p>",
+    l_sent_d: "<p>Updates and notices: at startup and then once an hour the app reads from GitHub (GitHub, Inc.) the latest version number and a short notices file, and downloads the update from GitHub only if you press “Update”.</p><p>Errors, only if you agree (Settings › Send errors automatically): when something goes wrong, the app sends Sentry (Functional Software, Inc., data in the European Union) the technical details of the error: app and macOS versions, Mac model and the point in the program where it happened. They are used only to find and fix problems.</p><p>Write to us (problem or idea): when you press Send, the app sends Sentry the text you write and the type of message, your email if you enter it (only to reply to you), the same technical details and the app's state (for example whether a time is chosen).</p><p>With these requests GitHub and Sentry receive the computer's IP address, as when visiting a website. Nothing else: the app sends no file names, prints or other personal data.</p>",
     l_site_t: "This website",
     l_site_d: "<p>This website uses no cookies or analytics: fonts and images are hosted on the site itself. It is hosted on GitHub Pages (GitHub, Inc.), which logs visitors' IP addresses for security reasons. The app file is downloaded from GitHub. If you choose the light or dark theme, your browser remembers it on this device only.</p><p>The Community page shows GitHub Discussions (GitHub, Inc.) through giscus (giscus.app, a free and open source service): when you open it, giscus and GitHub receive the computer's IP address. No account is needed to read; to write you sign in with GitHub, and the sign-in is stored only in your browser. What you write there is public.</p><p>“Write to us” on the Community page: when you press Send, the site sends Sentry (Functional Software, Inc., data in the European Union) the text you write, the type of message (problem or idea), your email if you enter it (only to reply to you), the page language and the type of browser. Only we receive it and it is not public; Sentry receives the computer's IP address, as when visiting a website. To prevent abuse, your browser remembers only the times of your messages, on this device only.</p>",
     l_use_t: "Use",
@@ -93,6 +149,8 @@
   document.querySelectorAll("[data-t]").forEach((el) => {
     IT[el.dataset.t] = isPlain(el) ? el.textContent : el.innerHTML;
   });
+  Object.assign(IT, COMUNI.it);
+  Object.assign(EN, COMUNI.en);
   for (const [attr, prop] of Object.entries(ATTRS)) {
     document.querySelectorAll("[" + attr + "]").forEach((el) => { IT[el.getAttribute(attr)] = el.getAttribute(prop); });
   }

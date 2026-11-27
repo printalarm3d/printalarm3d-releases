@@ -3,7 +3,9 @@
 // «Segnalazione: …» / «Idea: …», stesso tag `tipo` (segnalazione / idea), un caso a sé per
 // messaggio (così parte la stessa email). In più il tag `origine: sito`.
 // Niente libreria di Sentry: una sola richiesta all'indirizzo pubblico del progetto (il DSN è
-// pubblico per natura, serve solo a inviare). Questo file lo carica community.js solo quando si
+// pubblico per natura, serve solo a inviare). Dalla 2.3.4 il sito ha una CHIAVE SUA (stesso
+// progetto `rust`, diversa da quella dell'app): se il sito venisse usato per abusi, da Sentry si
+// disattiva solo questa e l'app continua a inviare. Questo file lo carica community.js solo quando si
 // apre il modulo. Dati: testo, tipo, email solo se scritta, lingua, pagina e browser.
 // Anti-abuso (per non consumare la quota gratuita di Sentry): al massimo 3 messaggi l'ora e 6 al
 // giorno da questo browser, 20 secondi tra un invio e l'altro; i programmi automatici (casella
@@ -11,7 +13,7 @@
 (function () {
   "use strict";
   const SENTRY = {
-    key: "a2028149be62b9d3a107ddd0034b0a69",
+    key: "f6a5cf7c222215572e3c013ebf232bd9", // chiave solo del sito (2.3.4); l'app usa la sua
     host: "o4512500415397888.ingest.de.sentry.io",
     project: "4512500418281552",
   };

@@ -1,0 +1,61 @@
+# Carica i file di una versione nuova di PrintAlarm 3D tra le Releases di questo repository (dalla 2.3.4).
+# Dal Mac (scripts/pubblica-rilascio.sh) si spinge un ramo temporaneo «carica-v<versione>» con i due
+# file in carica/ (chiave dedicata del repository: niente token personali). Qui GitHub crea la versione
+# con il token automatico, allega i file e cancella il ramo: così i file dell'app non restano nella
+# storia di main (il repository non cresce a ogni versione) e si scaricano dalle Releases, senza limiti
+# di dimensione totale né di banda.
+# Un file già allegato non si sostituisce mai: la firma del pacchetto d'aggiornamento è legata ai suoi byte.
+# Questo file arriva dal progetto privato (rilascio/carica-versione.yml) a ogni pubblicazione.
+name: Carica versione
+
+on:
+  push:
+    branches: ['carica-v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carica-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  carica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RAMO: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            carica
+          sparse-checkout-cone-mode: false
+      - name: Crea la versione e allega i file
+        run: |
+          set -euo pipefail
+          V="${RAMO#carica-v}"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "nome del ramo non valido: $RAMO"; exit 1; }
+          TAG="v$V"
+          DMG="carica/PrintAlarm3D-$V.dmg"
+          PKG="carica/PrintAlarm3D-$V.app.tar.gz"
+          test -s "$DMG" && test -s "$PKG" || { echo "mancano i file in carica/"; exit 1; }
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            have="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+            for f in "$DMG" "$PKG"; do
+              if echo "$have" | grep -qx "$(basename "$f")"; then
+                echo "già allegato (non si sostituisce): $(basename "$f")"
+              else
+                gh release upload "$TAG" "$f"
+              fi
+            done
+          else
+            gh release create "$TAG" "$DMG" "$PKG" --target main --title "PrintAlarm 3D $V" \
+              --notes "PrintAlarm 3D $V. Download page: https://printalarm3d.github.io/printalarm3d-releases/"
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+      - name: Cancella il ramo temporaneo
+        if: always()
+        run: git push origin --delete "$RAMO"
