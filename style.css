@@ -1,5 +1,7 @@
 /* Sito di PrintAlarm 3D — proposta A (scelta da Dero il 26/11/2026):
-   sfondo bianco, stile home page Apple, centrata. Inter per i testi, Michroma solo per il logo.
+   stile home page Apple, centrata. Inter per i testi, Michroma solo per il logo.
+   Tema chiaro e scuro (Dero, 27/11/2026): scuro all'apertura, poi il pulsante
+   sole/luna (scelta ricordata dal browser, testi.js). Scuro = grafite + verde dell'app.
    Caratteri dentro il sito (nessun servizio esterno). */
 @font-face {
   font-family: "Inter";
@@ -14,52 +16,117 @@
 }
 
 :root {
+  --bg: #fff;
+  --elev: #fff;              /* elementi sopra i fondi grigi (scelta attiva, icone, pulsanti tondi) */
   --text: #1d1d1f;
   --text-2: #515154;
   --text-3: #6e6e73;
+  --list-text: #3a3a3c;
   --line: #e5e5ea;
   --soft: #f5f5f7;
   --soft-2: #ececf0;
+  --pill: #f2f2f4;           /* fondo della scelta lingua e del pulsante tema */
   --green: #3bdb52;          /* pulsante e cerchi dei passi (con testo scuro) */
+  --green-hover: #4fe565;
   --green-ink: #0b2a10;
   --green-logo: #178a2e;     /* "3D" del logo */
+  --send-ink: #fff;          /* testo di «Invia» sul verde del logo */
+  --send-hover: #127524;
   --green-text: #13782a;     /* collegamenti: contrasto 5,6:1 sul bianco */
+  --green-text-hover: #0f6420;
+  --green-soft: #e6f8e9;
+  --green-soft-2: #d6f3db;
+  --band-a: #eefbf0;
+  --band-b: #e3f7e7;
+  --shadow-s: rgba(0, 0, 0, 0.08);
+  --shadow-m: rgba(0, 0, 0, 0.12);
+  --shadow-shot: rgba(0, 0, 0, 0.22);
+  --bad: #c5221f;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --brand: "Michroma", var(--font);
   color-scheme: light;
 }
+/* scuro: grafite e verde dell'app (#1E1F22, schede #2A2C30, bordi #3A3C41, testo #F5F5F7 / #B4B4BA) */
+:root[data-theme="dark"] {
+  --bg: #1e1f22;
+  --elev: #3a3c41;
+  --text: #f5f5f7;
+  --text-2: #c7c7cc;
+  --text-3: #a1a1a8;
+  --list-text: #d1d1d6;
+  --line: #3a3c41;
+  --soft: #2a2c30;
+  --soft-2: #33353a;
+  --pill: #2a2c30;
+  --green-logo: #3bdb52;
+  --send-ink: #0b2a10;
+  --send-hover: #4fe565;
+  --green-text: #4fe565;
+  --green-text-hover: #8af09a;
+  --green-soft: rgba(59, 219, 82, 0.14);
+  --green-soft-2: rgba(59, 219, 82, 0.22);
+  --band-a: #213025;
+  --band-b: #1b261f;
+  --shadow-s: rgba(0, 0, 0, 0.35);
+  --shadow-m: rgba(0, 0, 0, 0.45);
+  --shadow-shot: rgba(0, 0, 0, 0.55);
+  --bad: #ff6b5e;
+  color-scheme: dark;
+}
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   color: var(--text);
   font: 16px/1.5 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 b { font-weight: 600; color: var(--text); }
 a { color: var(--green-text); text-decoration: none; }
-a:hover { color: #0f6420; text-decoration: underline; }
+a:hover { color: var(--green-text-hover); text-decoration: underline; }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3 { margin: 0; }
 p, li { text-wrap: pretty; }
 
+/* logo DeroArts: versione per fondo chiaro o scuro */
+.logo-dark { display: none !important; }
+:root[data-theme="dark"] .logo-light { display: none !important; }
+:root[data-theme="dark"] .logo-dark { display: block !important; }
+
 .wrap, .wrap-wide { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-/* ---------- in alto: logo a sinistra, lingua a destra ---------- */
+/* ---------- in alto: nome a sinistra (porta alla pagina principale); a destra pulsante (Community o
+   Scarica), tema e lingua ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .brand:hover { text-decoration: none; color: var(--text); }
-.brand img { width: 36px; height: 36px; }
 .wordmark { font-family: var(--brand); font-size: 17px; white-space: nowrap; }
 .wordmark span { color: var(--green-logo); }
-.lang { display: flex; gap: 4px; background: #f2f2f4; border-radius: 999px; padding: 4px; }
+.top-right { display: flex; align-items: center; gap: 10px; }
+.top-pill {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  background: var(--green-soft); color: var(--green-text); border-radius: 999px; padding: 8px 16px;
+  font: 600 14px var(--font); transition: background 0.15s;
+}
+.top-pill:hover { background: var(--green-soft-2); color: var(--green-text-hover); text-decoration: none; }
+.top-pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--pill); color: var(--text-2);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.theme-btn:hover { color: var(--text); }
+.theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+.lang { display: flex; gap: 4px; background: var(--pill); border-radius: 999px; padding: 4px; }
 .lang button {
   border: 0; background: transparent; border-radius: 999px; padding: 6px 14px; cursor: pointer;
   font: 600 13px var(--font); color: var(--text-3);
 }
-.lang button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.lang button[aria-pressed="true"] { background: var(--elev); color: var(--text); box-shadow: 0 1px 2px var(--shadow-s); }
 
 /* ---------- titolo, frase, pulsante ---------- */
 .hero {
@@ -67,14 +134,14 @@ p, li { text-wrap: pretty; }
   text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;
 }
 .hero h1 { font-size: 56px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-.sub { margin: 0; font-size: 21px; line-height: 1.45; color: var(--text-3); max-width: 640px; text-wrap: balance; }
+.sub { margin: 0; font-size: 21px; line-height: 1.45; color: var(--text-3); max-width: 700px; text-wrap: balance; }
 .btn {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
   background: var(--green); color: var(--green-ink);
   font-weight: 700; font-size: 18px; padding: 16px 32px; border-radius: 999px;
   transition: background 0.15s, transform 0.08s;
 }
-.btn:hover { background: #4fe565; color: var(--green-ink); text-decoration: none; }
+.btn:hover { background: var(--green-hover); color: var(--green-ink); text-decoration: none; }
 .btn:active { transform: scale(0.98); }
 .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .note { margin: 0; font-size: 14px; color: var(--text-3); }
@@ -94,7 +161,7 @@ button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0
 .btn.copied .lbl-copy { display: none; }
 .btn.copied .lbl-done { display: inline; }
 
-/* ---------- la finestra dell'app su riquadro grigio chiaro ---------- */
+/* ---------- la finestra dell'app su riquadro grigio ---------- */
 .shot { padding-top: 56px; }
 .shot-panel {
   background: linear-gradient(180deg, var(--soft) 0%, var(--soft-2) 100%);
@@ -104,14 +171,16 @@ button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0
 .shot-panel img {
   width: 340px; height: auto; margin-bottom: -40px;
   border-radius: 16px;
-  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 24px 48px var(--shadow-shot));
 }
+/* scuro: la finestra (grafite) si stacca dal riquadro con un bordo sottile */
+:root[data-theme="dark"] .shot-panel img { box-shadow: 0 0 0 1px #4a4c52; }
 
 /* ---------- sezioni ---------- */
 .block { padding-top: 96px; }
 .block h2 { font-size: 36px; font-weight: 700; letter-spacing: -0.01em; text-align: center; margin-bottom: 32px; }
 
-/* come si usa: 3 riquadri grigio chiaro */
+/* come si usa: 3 riquadri grigi */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .steps li { background: var(--soft); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .num {
@@ -133,9 +202,9 @@ button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0
 .box h2 { font-size: 30px; text-align: left; margin-bottom: 0; }
 .box-install { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
 .box-req { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
-.list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: #3a3a3c; }
+.list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: var(--list-text); }
 .list li::marker { font-weight: 700; color: var(--green-text); }
-.req { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #3a3a3c; }
+.req { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: var(--list-text); }
 .req li { display: flex; gap: 10px; align-items: baseline; }
 .req li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; transform: translateY(-1px); }
 
@@ -144,8 +213,10 @@ button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0
   padding-top: 80px; padding-bottom: 48px;
   text-align: center; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-3);
 }
+.foot a:not(.deroarts) { color: var(--text-3); }   /* stesso grigio del testo, chiaro e scuro */
+.foot a:not(.deroarts):hover { color: var(--text); }
 
-/* logo DeroArts (versione per sfondo chiaro), piccolo e centrato come nell'app */
+/* logo DeroArts, piccolo e centrato come nell'app */
 .deroarts { display: block; width: fit-content; margin: 12px auto 0; line-height: 0; }
 .deroarts img { height: 16px; width: auto; }   /* collegamento a www.deroarts.com (nuova scheda) */
 
@@ -155,12 +226,191 @@ button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0
 .legal h2 { font-size: 20px; font-weight: 650; margin: 36px 0 8px; }
 .legal p { margin: 0 0 10px; color: var(--text-2); }
 
+/* riquadro Community nella pagina principale, dopo «Come si usa» (variante C, Dero 27/11/2026) */
+.community-band {
+  display: flex; align-items: center; gap: 28px;
+  background: linear-gradient(180deg, var(--band-a) 0%, var(--band-b) 100%); border-radius: 28px; padding: 40px 48px;
+}
+.cb-icon { width: 64px; height: 64px; border-radius: 18px; background: var(--elev); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 10px var(--shadow-s); }
+.cb-icon svg { width: 34px; height: 34px; fill: none; stroke: var(--green-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cb-text { flex: 1; }
+.community-band h2 { font-size: 30px; text-align: left; margin: 0 0 6px; }
+.community-band p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text-2); }
+.community-band .btn { margin-top: 0; white-space: nowrap; }
+
+/* ---------- pagina Community a chat (a tutto schermo: si scorrono solo i messaggi) ---------- */
+/* riquadro quasi a tutta larghezza, con gli stessi margini laterali di intestazione e piè di pagina */
+body.chat-page { --edge: 20px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.chat-page .top { flex-shrink: 0; width: 100%; max-width: none; padding: 14px var(--edge); }
+.chat-app {
+  flex: 1; min-height: 0; width: calc(100% - 2 * var(--edge)); margin: 0 auto;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr);
+  border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--bg);
+}
+.chat-side {
+  background: var(--soft); border-right: 1px solid var(--line); min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 18px; padding: 24px 14px 16px;
+}
+.side-head { padding: 0 8px; }
+.side-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.side-head p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-3); }
+.side-head p[hidden] { display: none; }
+.side-note { margin: 0 8px; font-size: 14px; }
+.chat-list { display: flex; flex-direction: column; gap: 4px; }
+.chat-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+  border: 0; background: transparent; border-radius: 14px; padding: 10px; font: inherit; color: var(--text);
+}
+.chat-item:hover { background: var(--soft-2); }
+.chat-item.on { background: var(--elev); box-shadow: 0 1px 3px var(--shadow-s); }
+.chat-item-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.chat-item-text strong { font-size: 15px; font-weight: 600; }
+.chat-item-text small { font-size: 13px; color: var(--text-3); }
+.chat-icon {
+  width: 40px; height: 40px; border-radius: 12px; background: var(--green-soft); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.chat-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--green-text); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* in fondo alla barra: «Scrivici», poi una linea leggera ed «Esci» (linea ed «Esci» solo dopo
+   l'accesso con GitHub); stesse righe delle chat così la barra resta ordinata */
+.side-bottom { margin-top: auto; display: flex; flex-direction: column; }
+.side-signout { position: relative; margin-top: 15px; }
+.side-signout::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; border-top: 1px solid var(--line); }
+.side-write, .side-signout {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+  border: 0; background: transparent; border-radius: 14px; padding: 10px; font: inherit; color: var(--text);
+}
+.side-write:hover, .side-signout:hover { background: var(--soft-2); }
+.side-signout[hidden] { display: none; }
+.side-signout .chat-icon { background: var(--elev); }
+.side-signout .chat-icon svg { stroke: var(--text-3); }
+
+/* modulo «Scrivici» (finestra sopra la pagina; su iPhone a tutto schermo) */
+dialog.write { border: 0; padding: 0; background: transparent; width: calc(100% - 32px); max-width: 440px; color: var(--text); }
+dialog.write::backdrop { background: rgba(0, 0, 0, 0.4); }
+.write-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px;
+  display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px var(--shadow-m);
+}
+.write-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.write-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.write-close {
+  width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--pill); color: var(--text-2);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.write-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--pill); border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: transparent; border-radius: 9px; padding: 8px; font: 600 14px var(--font); color: var(--text-3); cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--elev); color: var(--text); box-shadow: 0 1px 2px var(--shadow-s); }
+.write textarea, .write input {
+  width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); color: var(--text);
+  font: 15px/1.45 var(--font); padding: 12px 14px; outline: none; resize: vertical;
+}
+.write textarea:focus, .write input:focus { border-color: var(--green-text); }
+.write textarea::placeholder, .write input::placeholder { color: var(--text-3); }
+.write-note { margin: 0; font-size: 12.5px; color: var(--text-3); text-align: center; }
+.write .write-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.write-note a { color: var(--text-3); text-decoration: underline; text-underline-offset: 2px; }
+.write-note a:hover { color: var(--text); }
+.write-msg { margin: 0; font-size: 14px; color: var(--text-2); }
+.write-msg.ok { color: var(--green-text); }
+.write-msg.bad { color: var(--bad); }
+/* «Invia»: come «Invia» della chat (aeroplano di carta, verde del «3D» del logo) */
+.write-send { width: 100%; justify-content: center; gap: 9px; font-size: 16px; padding: 13px 24px; background: var(--green-logo); color: var(--send-ink); }
+.write-send:hover { background: var(--send-hover); color: var(--send-ink); }
+.write-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.write-send:disabled { opacity: 0.6; cursor: default; }
+/* sul computer il modulo è una finestra: grande il 70% in più (Dero, 27/11) */
+@media (min-width: 761px) {
+  dialog.write { max-width: 748px; }
+  .write-card { padding: 36px; gap: 18px; border-radius: 28px; }
+  .write-head h2 { font-size: 28px; }
+  .write-close { width: 40px; height: 40px; }
+  .write-close svg { width: 19px; height: 19px; }
+  .seg { border-radius: 14px; padding: 4px; }
+  .seg button { padding: 12px; font-size: 16px; border-radius: 11px; }
+  .write textarea, .write input { font-size: 17px; padding: 16px 18px; border-radius: 16px; }
+  .write textarea { min-height: 230px; }
+  .write-note { font-size: 14px; }
+  .write-send { font-size: 18px; padding: 18px 28px; }
+  .write-send svg { width: 20px; height: 20px; }
+}
+
+.chat-pane { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.chat-head { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.chat-title { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.chat-title strong { font-size: 16px; font-weight: 650; }
+.chat-title span { font-size: 13px; color: var(--text-3); }
+.chat-back {
+  display: none; align-items: center; gap: 2px; border: 0; background: none; cursor: pointer;
+  color: var(--green-text); font: 600 16px var(--font); padding: 4px 6px 4px 0;
+}
+.chat-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.chat-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 24px 12px; display: flex; flex-direction: column; }
+/* pochi messaggi: chat e casella per scrivere in basso, come nelle app di messaggi */
+.chat-scroll > .giscus { margin-top: auto; }
+.chat-note {
+  flex-shrink: 0; margin: 0; padding: 8px 24px 10px; border-top: 1px solid var(--line);
+  font-size: 12.5px; line-height: 1.4; color: var(--text-3); text-align: center;
+}
+.chat-jump {
+  position: absolute; right: 24px; bottom: 56px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--elev); box-shadow: 0 4px 14px var(--shadow-m);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--green-text);
+}
+.chat-jump[hidden] { display: none; }
+.chat-jump svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* piè di pagina: solo il logo DeroArts, piccolo, centrato sotto «Le chat sono pubbliche…» (cioè al
+   centro della colonna della chat: a sinistra lo spazio della barra, 300 px). Note legali e privacy:
+   nella pagina principale e nel modulo «Scrivici» */
+.chat-foot {
+  flex-shrink: 0; width: calc(100% - 2 * var(--edge)); margin: 0 auto;
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  padding: 9px 0 11px 300px; font-size: 12.5px; color: var(--text-3);
+}
+.foot-dero { line-height: 0; }
+.foot-dero img { height: 13px; width: auto; }
+
+/* telefono stretto: il pulsante in alto mostra solo la sua icona (il testo resta per i lettori di
+   schermo), così c'è posto per il nome, il tema e la lingua */
+@media (max-width: 480px) {
+  .top-right .top-pill { padding: 0; width: 34px; height: 34px; justify-content: center; flex-shrink: 0; }
+  .top-right .top-pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Community a chat sul telefono: prima l'elenco, poi la chat a tutto schermo con «indietro» */
+@media (max-width: 760px) {
+  body.chat-page { --edge: 16px; }
+  .chat-app { width: 100%; border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); }
+  .chat-app[data-view="list"] .chat-pane { display: none; }
+  .chat-app[data-view="chat"] .chat-side { display: none; }
+  .chat-side { border-right: 0; background: var(--bg); padding: 8px 16px 12px; gap: 16px; }
+  .side-head { padding: 0; }
+  .chat-list { gap: 8px; }
+  .chat-item { background: var(--soft); padding: 12px; }
+  dialog.write { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; }
+  .write-card { min-height: 100%; border: 0; border-radius: 0; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; box-shadow: none; }
+  .chat-back { display: inline-flex; }
+  .chat-head { padding: 10px 14px; gap: 10px; }
+  .chat-head .chat-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .chat-scroll { padding: 4px 12px 8px; }
+  .chat-note { padding: 6px 14px calc(8px + env(safe-area-inset-bottom)); font-size: 12px; }
+  .chat-jump { right: 14px; bottom: 50px; }
+  body.in-chat .top, body.in-chat .chat-foot { display: none; }
+  .chat-foot { font-size: 12px; padding: 8px 0 calc(10px + env(safe-area-inset-bottom)); }   /* telefono: al centro */
+  .foot-dero img { height: 12px; }
+}
+
 /* ---------- telefono e finestre strette ---------- */
 @media (max-width: 820px) {
   .wrap, .wrap-wide { padding: 0 16px; }
   .top { padding-top: 14px; padding-bottom: 14px; }
   .wordmark { font-size: 15px; }
-  .brand img { width: 32px; height: 32px; }
+  .top-right { gap: 8px; }
+  .top-pill { padding: 7px 12px; font-size: 13px; }
+  .theme-btn { width: 34px; height: 34px; }
+  .lang button { padding: 6px 11px; }
   .hero { padding-top: 32px; gap: 16px; }
   .hero h1 { font-size: 38px; line-height: 1.1; }
   .sub { font-size: 18px; }
@@ -177,5 +427,7 @@ button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0
   .box-install, .box-req { flex-basis: 100%; }
   .foot { padding-top: 56px; }
   .legal { padding: 20px 16px 0; }
+  .community-band { flex-direction: column; text-align: center; padding: 28px 20px; gap: 16px; }
+  .community-band h2 { text-align: center; margin-bottom: 6px; }
   .legal h1 { font-size: 32px; }
 }

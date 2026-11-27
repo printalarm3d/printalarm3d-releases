@@ -1,0 +1,233 @@
+# PrintAlarm 3D – moderatore automatico delle chat della Community
+#
+# Quando qualcuno scrive o modifica un messaggio, il moderatore lo controlla: se viola un filtro lo
+# NASCONDE (non lo cancella). Per rimetterlo: apri la discussione su GitHub, «…» sul messaggio,
+# «Unhide». I messaggi dell'account printalarm3d non vengono mai controllati. Nessuna email.
+#
+# Come si cambia: dal sito di GitHub (anche da iPhone) apri questo file, matita, modifica, «Commit changes».
+# - una parola o frase per riga, sotto la sezione giusta (maiuscole e minuscole sono uguali);
+# - conta solo la parola intera: «merda» non blocca «merdaio», «ass» non bloccherebbe «classe»;
+# - si possono scrivere frasi di più parole (es. hijo de puta);
+# - righe che iniziano con # = note, non contano.
+# Attenzione alle parole che in qualche lingua sono innocue (es. «con», «casino», «slot», «ritardato»,
+# «figa», «verga», «Troia», «Negri»):
+# meglio non metterle.
+
+[impostazioni]
+# più collegamenti di così nello stesso messaggio = spam
+link_massimi: 2
+# più emoji di così nello stesso messaggio = spam
+emoji_massime: 10
+# messaggio «gridato»: almeno tante lettere e almeno questa percentuale in MAIUSCOLO
+maiuscole_lettere_minime: 40
+maiuscole_percentuale: 80
+
+[volgari]
+# --- italiano
+cazzo
+cazzi
+cazzata
+cazzate
+cazzone
+minchia
+minchiata
+stronzo
+stronza
+stronzi
+stronze
+stronzata
+stronzate
+vaffanculo
+fanculo
+affanculo
+coglione
+cogliona
+coglioni
+coglionata
+puttana
+puttane
+puttanata
+zoccola
+mignotta
+merda
+merde
+merdoso
+porcodio
+porco dio
+dio porco
+diocane
+dio cane
+porcamadonna
+porca madonna
+madonna puttana
+frocio
+froci
+ricchione
+culattone
+imbecille
+imbecilli
+deficiente
+deficienti
+cretino
+cretina
+cretini
+idiota
+idioti
+# --- inglese
+fuck
+fucks
+fucking
+fuckin
+fucked
+fucker
+fuckers
+motherfucker
+motherfucking
+shit
+shitty
+bullshit
+bitch
+bitches
+asshole
+assholes
+cunt
+cunts
+dickhead
+dumbass
+jackass
+slut
+whore
+wanker
+twat
+faggot
+nigger
+nigga
+moron
+stfu
+# --- spagnolo
+mierda
+joder
+jodido
+jodida
+puta
+puto
+putas
+putos
+hijo de puta
+hijoputa
+cabrón
+cabron
+cabrones
+gilipollas
+coño
+pendejo
+pendeja
+pendejos
+maricón
+maricon
+chingada
+chingar
+culero
+malparido
+imbécil
+# --- francese
+merde
+putain
+pute
+putes
+salope
+salopes
+connard
+connards
+connasse
+conne
+enculé
+encule
+enculés
+enfoiré
+enfoire
+batard
+bâtard
+pédé
+nique ta mère
+ta gueule
+fils de pute
+va te faire foutre
+# --- tedesco
+scheiße
+scheisse
+scheiß
+scheiss
+arschloch
+arschlöcher
+arsch
+fotze
+hure
+huren
+hurensohn
+wichser
+schlampe
+ficken
+fick
+gefickt
+verpiss dich
+missgeburt
+schwuchtel
+spast
+spasti
+vollidiot
+idiot
+miststück
+drecksau
+halt die fresse
+
+[spam]
+casinò
+casinos
+online casino
+casino online
+free spins
+giri gratis
+crypto
+cripto
+criptovaluta
+criptovalute
+cryptocurrency
+bitcoin
+btc
+ethereum
+usdt
+binance
+airdrop
+nft
+nfts
+forex
+trading signals
+scommesse online
+betting
+bookmaker
+sports betting
+apuestas
+paris sportifs
+sportwetten
+viagra
+cialis
+levitra
+pharmacy
+online pharmacy
+farmacia online
+weight loss
+porn
+porno
+xxx
+onlyfans
+escort
+escorts
+sugar daddy
+payday loan
+backlinks
+seo services
+make money online
+earn money
+guadagna soldi
+investment opportunity

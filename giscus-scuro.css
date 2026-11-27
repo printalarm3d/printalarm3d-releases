@@ -1,0 +1,37 @@
+/* Tema giscus della Community, SCURO (grafite + verde dell'app). Come giscus-chiaro.css: online
+   sempre, in locale solo nel «Chrome di prova». Base «noborder_dark» di giscus; regole della chat
+   «pulita» in giscus-comune.css. */
+@import url("https://giscus.app/themes/noborder_dark.css");
+@import url("giscus-comune.css");
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+body main {   /* «body main»: vince sul tema di base di giscus */
+  --pa3d-invia: #3bdb52;                    /* verde del «3D» del logo */
+  --pa3d-invia-testo: #0b2a10;
+  --pa3d-invia-sopra: #4fe565;
+  color-scheme: dark;
+  --primary-default: 59, 219, 82;
+  --bg-default: 42, 44, 48;                  /* #2A2C30, schede dell'app */
+  --color-btn-text: #f5f5f7;
+  --color-btn-primary-text: #0b2a10;
+  --color-btn-primary-bg: #3bdb52;
+  --color-btn-primary-border: #3bdb52;
+  --color-btn-primary-hover-bg: #4fe565;
+  --color-btn-primary-disabled-text: rgba(11, 42, 16, 0.6);
+  --color-btn-primary-disabled-bg: rgba(59, 219, 82, 0.45);
+  --color-accent-fg: #4fe565;
+  --color-fg-default: #f5f5f7;
+  --color-fg-muted: #b4b4ba;
+  --color-fg-subtle: #a1a1a8;
+  --color-canvas-default: #1e1f22;           /* fondo della pagina: niente blocchi chiari */
+  --color-canvas-overlay: #2a2c30;
+  --color-canvas-inset: #232428;
+  --color-canvas-subtle: #2a2c30;
+  --color-border-default: #3a3c41;
+  --color-border-muted: #3a3c41;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+body main .form-control, body main .input-contrast { background-color: #2a2c30 !important; color: #f5f5f7 !important; }
+/* casella per scrivere: un'unica scheda grafite con angoli morbidi (niente rettangolo dentro) */
+body main .gsc-comment-box { background-color: #2a2c30 !important; }
+body main .gsc-comment-box-textarea { background-color: transparent !important; }

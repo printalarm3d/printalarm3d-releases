@@ -1,0 +1,24 @@
+/* Tema giscus della Community, CHIARO. community.js lo passa a giscus con l'indirizzo completo.
+   Online (https) si carica sempre; dal sito locale solo nel «Chrome di prova» (scripts/chrome-prova.sh):
+   il Chrome normale non lascia caricare a giscus file dal Mac. Base «noborder_light» di giscus;
+   colori e carattere del sito; regole della chat «pulita» in giscus-comune.css. */
+@import url("https://giscus.app/themes/noborder_light.css");
+@import url("giscus-comune.css");
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+body main {   /* «body main»: vince sul tema di base di giscus */
+  --pa3d-invia: #178a2e;                    /* verde del «3D» del logo (come nel sito chiaro) */
+  --pa3d-invia-testo: #fff;
+  --pa3d-invia-sopra: #127524;
+  --primary-default: 59, 219, 82;            /* verde del sito */
+  --bg-default: 245, 245, 247;
+  --color-btn-primary-text: #0b2a10;
+  --color-btn-primary-hover-bg: #4fe565;
+  --color-btn-primary-disabled-text: rgba(11, 42, 16, 0.55);
+  --color-accent-fg: #13782a;               /* collegamenti leggibili sul bianco */
+  --color-fg-default: #1d1d1f;
+  --color-fg-muted: #6e6e73;
+  --color-canvas-default: #fff;
+  --color-border-default: #e5e5ea;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
