@@ -98,7 +98,7 @@
     g_warn_power: "Leave the printer on: standby is fine, just don't use the power switch.",
     g_warn_plate: "At start time the build plate must be empty.",
     g_warn_outage: "If the power goes out during the wait, check the printer before scheduling again.",
-    g_warn_light: `During the wait the chamber light stays on: you can turn it off from Bambu${NB}Handy.`,
+    g_warn_light: `During the wait the chamber light stays on: you can turn it off from Bambu${NB}Handy. The print still starts at the chosen time, and the printer turns the light back on by${NB}itself when it starts. When you turn it off, the printer warns that AI monitoring isn't guaranteed without light: that's normal.`,
     g_faq_t: "FAQ",
     g_q1: "Do I need to leave the computer on?",
     g_a1: "No. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.",
