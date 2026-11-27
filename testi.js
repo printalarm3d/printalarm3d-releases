@@ -53,7 +53,7 @@
   const EN = {
     // pagina principale
     page_title: "PrintAlarm 3D — your Bambu Lab prints start at the time you choose",
-    page_desc: "Free Mac app: your Bambu Lab prints start at the time you choose, even with the computer off.",
+    page_desc: "Mac app: your Bambu Lab prints start at the time you choose, even with the computer off.",
     claim: `Your Bambu${NB}Lab prints start at${NB}the${NB}time you choose.`,
     sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own, even with the computer off.`,
     download: "Download for Mac",
@@ -81,7 +81,7 @@
     c_note: "Chats are public: don't share personal data.",
     c_signout: "Sign out",
     c_signout_hint: "Disconnect your GitHub account",
-    // Guida (2.3.4; i testi in comune con la pagina principale sono in COMUNI)
+    // Guida (i testi in comune con la pagina principale sono in COMUNI)
     g_first_t: "First launch",
     g_first_1: "The first time you open it, the app shows you how it works in a few steps.",
     g_first_2: `It suggests opening it when the computer starts: that way it's always ready when you open Bambu${NB}Studio.`,
@@ -100,7 +100,7 @@
     g_warn_light: `During the wait the chamber light stays on: you can turn it off from Bambu${NB}Handy.`,
     g_faq_t: "FAQ",
     g_q1: "Do I need to leave the computer on?",
-    g_a1: "No. After sending you can turn it off: the printer does the waiting and starts by itself.",
+    g_a1: "No. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.",
     g_q2: `Do I need to change any Bambu${NB}Studio or printer settings?`,
     g_a2: "No. The printer stays in normal (cloud) mode: no LAN mode, no developer mode, no settings to change.",
     g_q3: "What does “Sent without the wait” mean?",
@@ -136,6 +136,8 @@
     l_site_d: "<p>This website uses no cookies or analytics: fonts and images are hosted on the site itself. It is hosted on GitHub Pages (GitHub, Inc.), which logs visitors' IP addresses for security reasons. The app file is downloaded from GitHub. If you choose the light or dark theme, your browser remembers it on this device only.</p><p>The Community page shows GitHub Discussions (GitHub, Inc.) through giscus (giscus.app, a free and open source service): when you open it, giscus and GitHub receive the computer's IP address. No account is needed to read; to write you sign in with GitHub, and the sign-in is stored only in your browser. What you write there is public.</p><p>“Write to us” on the Community page: when you press Send, the site sends Sentry (Functional Software, Inc., data in the European Union) the text you write, the type of message (problem or idea), your email if you enter it (only to reply to you), the page language and the type of browser. Only we receive it and it is not public; Sentry receives the computer's IP address, as when visiting a website. To prevent abuse, your browser remembers only the times of your messages, on this device only.</p>",
     l_use_t: "Use",
     l_use_d: "<p>PrintAlarm 3D is in active development: it is improved and updated regularly. It is provided as is, free of charge and without warranty.</p><p>The app may show notices, ask to be updated to continue, or be paused remotely: while paused it doesn't schedule prints and Bambu Studio prints right away, as usual.</p><p>Times are estimates: the start may vary by a few seconds, the end is the one estimated by Bambu Studio. At start time the printer must be on and the plate clear.</p>",
+    l_compat_t: "Compatibility",
+    l_compat_d: "<p>PrintAlarm 3D is an independent app, not affiliated with Bambu Lab, and it works by relying on the current behavior of Bambu Studio and Bambu Lab printers. Future updates to Bambu Studio, the firmware or Bambu Lab services, beyond our control, could limit or prevent it from working, even permanently. For this reason, continued operation over time is not guaranteed. The app is provided “as is”.</p>",
     l_contact_t: "Contact",
     l_contact_d: "<p>For support, questions or requests about your data (for example deleting a message you sent) write to <a href=\"mailto:printalarm3d@gmail.com\">printalarm3d@gmail.com</a>, in English or Italian.</p>",
     l_lic_t: "License",

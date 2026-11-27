@@ -49,12 +49,14 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
     </div>
     <nav class="chat-list" data-t-label="c_chats" aria-label="Chat"></nav>
     <!-- in fondo: «Scrivici» (messaggio privato a Dero su Sentry, come nell'app, senza account),
-         poi una linea ed «Esci» (solo dopo l'accesso con GitHub) -->
+         «Guida» (non è una chat: testo in community.js), poi una linea ed «Esci» (solo dopo l'accesso
+         con GitHub) -->
     <div class="side-bottom">
       <button type="button" class="side-write" id="write-open">
         <span class="chat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
         <span class="chat-item-text"><strong data-t="w_title">Scrivici</strong><small data-t="w_hint">Problema o idea, in privato</small></span>
       </button>
+      <button type="button" class="side-write side-guide" id="guide-open" data-chat="guida"></button>
       <button type="button" class="side-signout" hidden>
         <span class="chat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/></svg></span>
         <span class="chat-item-text"><strong data-t="c_signout">Esci</strong><small data-t="c_signout_hint">Scollega il tuo account GitHub</small></span>
@@ -74,82 +76,71 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
     </div>
     <div class="chat-scroll" id="chat-scroll">
       <div class="giscus"></div>
-      <!-- Guida (2.3.4): voce in cima alla barra, qui al posto della chat. I testi in comune con la
+      <!-- GUIDA: voce in fondo alla barra (sotto «Scrivici»), si apre qui al posto della chat. Schede
+           a tutta larghezza (style.css: 1, 2 o 3 colonne secondo lo spazio). I testi in comune con la
            pagina principale (passi, installazione, cosa serve, nota sulla stampante riservata) arrivano
            da testi.js (COMUNI): qui solo il segnaposto. Gli altri: italiano qui, inglese in testi.js. -->
       <article class="guide" id="guide" hidden>
-        <section class="g-sec" id="g-installazione">
-          <h2 data-t="install_title"></h2>
-          <ol class="list"><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li></ol>
-          <p class="g-note" data-t="install_note"></p>
-          <h3 data-t="req_title"></h3>
-          <ul class="g-dots"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li></ul>
-        </section>
-        <section class="g-sec" id="g-primo-avvio">
-          <h2 data-t="g_first_t">Primo avvio</h2>
-          <ul class="g-dots">
-            <li data-t="g_first_1">Alla prima apertura l'app ti mostra in pochi passi come funziona.</li>
-            <li data-t="g_first_2">Ti consiglia di aprirla all'avvio del computer: così è sempre pronta quando apri Bambu&nbsp;Studio.</li>
-            <li data-t="g_first_3">Ti chiede se inviare in automatico i dati tecnici degli errori: niente nomi di file, stampe o dati personali. Puoi cambiarlo nelle Impostazioni.</li>
-            <li data-t="g_first_4">La finestra resta in primo piano, accanto a Bambu&nbsp;Studio. Se la chiudi, la riapri dall'icona di PrintAlarm&nbsp;3D nella barra dei menu, in alto.</li>
-          </ul>
-        </section>
-        <section class="g-sec" id="g-programmare">
-          <h2 data-t="g_plan_t">Programmare una stampa</h2>
-          <ol class="g-steps">
-            <li><span class="num">1</span><div><h3 data-t="s1_t"></h3><p data-t="s1_d"></p></div></li>
-            <li><span class="num">2</span><div><h3 data-t="s2_t"></h3><p data-t="s2_d"></p></div></li>
-            <li><span class="num">3</span><div><h3 data-t="s3_t"></h3><p data-t="s3_d"></p></div></li>
-          </ol>
-          <ul class="g-dots">
-            <li data-t="g_plan_modes">Puoi scegliere «Parti alle» (un orario preciso), «Parti tra» (tra quanto tempo) o «Finita alle» (quando vuoi trovarla finita).</li>
-            <li data-t="g_plan_ready">Premi Invia quando l'app dice «Pronta»: se invii prima, la stampa parte subito.</li>
-          </ul>
-        </section>
-        <section class="g-sec" id="g-annullare">
-          <h2 data-t="g_cancel_t">Annullare</h2>
-          <ul class="g-dots">
-            <li data-t="g_cancel_1">Prima dell'invio: nell'app premi «Annulla orario».</li>
-            <li data-t="g_cancel_2">Dopo l'invio la stampa è già sulla stampante: per annullarla fermala da Bambu&nbsp;Handy, Bambu&nbsp;Studio o dalla stampante.</li>
-          </ul>
-        </section>
-        <section class="g-sec" id="g-avvisi">
-          <h2 data-t="g_warn_t">Avvisi importanti</h2>
-          <ul class="g-dots">
-            <li data-t="g_warn_power">Lascia la stampante accesa: lo standby va bene, basta non spegnerla dall'interruttore.</li>
-            <li data-t="g_warn_plate">All'ora di partenza il piatto deve essere vuoto.</li>
-            <li data-t="tip"></li>
-            <li data-t="g_warn_outage">Se va via la corrente durante l'attesa, controlla la stampante prima di riprogrammare.</li>
-            <li data-t="g_warn_light">Durante l'attesa la luce interna resta accesa: puoi spegnerla da Bambu&nbsp;Handy.</li>
-          </ul>
-        </section>
-        <section class="g-sec" id="g-domande">
-          <h2 data-t="g_faq_t">Domande frequenti</h2>
-          <div class="g-faq">
-            <h3 data-t="g_q1">Devo lasciare acceso il computer?</h3>
-            <p data-t="g_a1">No. Dopo l'invio puoi spegnerlo: è la stampante ad aspettare e a partire da sola.</p>
-          </div>
-          <div class="g-faq">
-            <h3 data-t="g_q2">Devo cambiare impostazioni di Bambu&nbsp;Studio o della stampante?</h3>
-            <p data-t="g_a2">No. La stampante resta in modalità normale (cloud): niente modalità LAN, niente modalità sviluppatore, nessuna impostazione da cambiare.</p>
-          </div>
-          <div class="g-faq">
-            <h3 data-t="g_q3">Cosa vuol dire «Inviata senza attesa»?</h3>
-            <p data-t="g_a3">Che la stampa parte subito, per esempio perché hai premuto Invia prima di «Pronta» o lo slice è cambiato poco prima. Se non la volevi subito, fermala da Bambu&nbsp;Handy, Bambu&nbsp;Studio o dalla stampante.</p>
-          </div>
-          <div class="g-faq">
-            <h3 data-t="g_q4">Come si aggiorna l'app?</h3>
-            <p data-t="g_a4">Quando esce una versione nuova l'app te la propone: premi «Aggiorna», si installa in pochi secondi e si riapre da sola.</p>
-          </div>
-          <div class="g-faq">
-            <h3 data-t="g_q5">Funziona su Windows?</h3>
-            <p data-t="g_a5">Per ora solo su Mac.</p>
-          </div>
-          <div class="g-faq">
-            <h3 data-t="g_q6">Ho un problema o un'idea: dove scrivo?</h3>
-            <p data-t="g_a6">Nelle chat «Domande e aiuto» e «Idee e richieste», oppure in privato con «Scrivici».</p>
-          </div>
-        </section>
+        <div class="g-grid">
+          <section class="g-sec" id="g-installazione">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span><span data-t="install_title"></span></h2>
+            <ol class="g-num"><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li></ol>
+            <p class="g-note" data-t="install_note"></p>
+          </section>
+          <section class="g-sec" id="g-cosa-serve">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9.5l1.6 1.6L14.5 7.5"/><path d="M9 15.5h6"/></svg></span><span data-t="req_title"></span></h2>
+            <ul class="g-dots"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li></ul>
+          </section>
+          <section class="g-sec" id="g-primo-avvio">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7.5 6.3a7 7 0 1 0 9 0"/></svg></span><span data-t="g_first_t">Primo avvio</span></h2>
+            <ul class="g-dots">
+              <li data-t="g_first_1">Alla prima apertura l'app ti mostra in pochi passi come funziona.</li>
+              <li data-t="g_first_2">Ti consiglia di aprirla all'avvio del computer: così è sempre pronta quando apri Bambu&nbsp;Studio.</li>
+              <li data-t="g_first_3">Ti chiede se inviare in automatico i dati tecnici degli errori: niente nomi di file, stampe o dati personali. Puoi cambiarlo nelle Impostazioni.</li>
+              <li data-t="g_first_4">La finestra resta in primo piano, accanto a Bambu&nbsp;Studio. Se la chiudi, la riapri dall'icona di PrintAlarm&nbsp;3D nella barra dei menu, in alto.</li>
+            </ul>
+          </section>
+          <section class="g-sec g-wide g-plan" id="g-programmare">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span data-t="g_plan_t">Programmare una stampa</span></h2>
+            <ol class="g-steps">
+              <li><span class="num">1</span><div><h3 data-t="s1_t"></h3><p data-t="s1_d"></p></div></li>
+              <li><span class="num">2</span><div><h3 data-t="s2_t"></h3><p data-t="s2_d"></p></div></li>
+              <li><span class="num">3</span><div><h3 data-t="s3_t"></h3><p data-t="s3_d"></p></div></li>
+            </ol>
+            <ul class="g-dots g-cols">
+              <li data-t="g_plan_modes">Puoi scegliere «Parti alle» (un orario preciso), «Parti tra» (tra quanto tempo) o «Finita alle» (quando vuoi trovarla finita).</li>
+              <li data-t="g_plan_ready">Premi Invia quando l'app dice «Pronta»: se invii prima, la stampa parte subito.</li>
+            </ul>
+          </section>
+          <section class="g-sec" id="g-annullare">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span data-t="g_cancel_t">Annullare</span></h2>
+            <ul class="g-dots">
+              <li data-t="g_cancel_1">Prima dell'invio: nell'app premi «Annulla orario».</li>
+              <li data-t="g_cancel_2">Dopo l'invio la stampa è già sulla stampante: per annullarla fermala da Bambu&nbsp;Handy, Bambu&nbsp;Studio o dalla stampante.</li>
+            </ul>
+          </section>
+          <section class="g-sec g-warn" id="g-avvisi">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4"/><path d="M12 16.8v.1"/></svg></span><span data-t="g_warn_t">Avvisi importanti</span></h2>
+            <ul class="g-dots g-cols">
+              <li data-t="g_warn_power">Lascia la stampante accesa: lo standby va bene, basta non spegnerla dall'interruttore.</li>
+              <li data-t="g_warn_plate">All'ora di partenza il piatto deve essere vuoto.</li>
+              <li data-t="tip"></li>
+              <li data-t="g_warn_outage">Se va via la corrente durante l'attesa, controlla la stampante prima di riprogrammare.</li>
+              <li data-t="g_warn_light">Durante l'attesa la luce interna resta accesa: puoi spegnerla da Bambu&nbsp;Handy.</li>
+            </ul>
+          </section>
+          <section class="g-sec g-wide" id="g-domande">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2-2.2 3.4"/><path d="M12 16.6v.1"/></svg></span><span data-t="g_faq_t">Domande frequenti</span></h2>
+            <div class="g-faqs">
+              <details class="g-faq"><summary><h3 data-t="g_q1">Devo lasciare acceso il computer?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a1">No. Non è necessario che il computer rimanga acceso: la stampante partirà da sola all'ora scelta.</p></details>
+              <details class="g-faq"><summary><h3 data-t="g_q2">Devo cambiare impostazioni di Bambu&nbsp;Studio o della stampante?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a2">No. La stampante resta in modalità normale (cloud): niente modalità LAN, niente modalità sviluppatore, nessuna impostazione da cambiare.</p></details>
+              <details class="g-faq"><summary><h3 data-t="g_q3">Cosa vuol dire «Inviata senza attesa»?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a3">Che la stampa parte subito, per esempio perché hai premuto Invia prima di «Pronta» o lo slice è cambiato poco prima. Se non la volevi subito, fermala da Bambu&nbsp;Handy, Bambu&nbsp;Studio o dalla stampante.</p></details>
+              <details class="g-faq"><summary><h3 data-t="g_q4">Come si aggiorna l'app?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a4">Quando esce una versione nuova l'app te la propone: premi «Aggiorna», si installa in pochi secondi e si riapre da sola.</p></details>
+              <details class="g-faq"><summary><h3 data-t="g_q5">Funziona su Windows?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a5">Per ora solo su Mac.</p></details>
+              <details class="g-faq"><summary><h3 data-t="g_q6">Ho un problema o un'idea: dove scrivo?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a6">Nelle chat «Domande e aiuto» e «Idee e richieste», oppure in privato con «Scrivici».</p></details>
+            </div>
+          </section>
+        </div>
       </article>
     </div>
     <button type="button" class="chat-jump" id="chat-jump" hidden data-t-label="c_jump" aria-label="Ultimi messaggi">

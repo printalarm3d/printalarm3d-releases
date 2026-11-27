@@ -26,10 +26,11 @@
       it: ["Idee e richieste", "Cosa vorresti nell'app"], en: ["Ideas & requests", "What you'd like in the app"] },
   ];
 
-  // GUIDA (2.3.4): in cima all'elenco, si apre nello stesso riquadro delle chat (testi in community.html
-  // e testi.js). Non è una chat: niente giscus.
+  // GUIDA: non è una chat, quindi sta in fondo alla barra, sotto «Scrivici» (collaudo 27/11); si apre
+  // nello stesso riquadro delle chat (testi in community.html e testi.js), senza giscus.
+  // All'apertura della Community si apre sempre la prima chat, mai la Guida (salvo ?chat=guida).
   const GUIDE = { id: "guida", icon: "book", it: ["Guida", "Installazione e uso"], en: ["Guide", "Install and use"] };
-  const ITEMS = [GUIDE, ...CHATS];
+  const ITEMS = [...CHATS, GUIDE];
 
   const ICONS = {
     book: '<svg viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 8 4.5 4 4.5v14c4 0 6.3.7 8 2 1.7-1.3 4-2 8-2v-14c-4 0-6.3.7-8 2z"/><path d="M12 6.5v14"/></svg>',
@@ -47,6 +48,7 @@
   const signout = document.querySelector(".side-signout");
   const loginHint = document.querySelector(".side-login");
   const guide = document.getElementById("guide");
+  const guideBtn = document.getElementById("guide-open");
   const note = document.querySelector(".chat-note");
   const nameEl = document.getElementById("chat-name");
   const descEl = document.getElementById("chat-desc");
@@ -102,13 +104,21 @@
     history.replaceState(null, "", u);
   }
 
+  const isOn = (c) => !!current && current.id === c.id && !narrow.matches;
+  const itemHtml = (c) => {
+    const [n, d] = c[lang()];
+    return `<span class="chat-icon">${ICONS[c.icon]}</span><span class="chat-item-text"><strong>${esc(n)}</strong><small>${esc(d)}</small></span>`;
+  };
   function renderList() {
-    list.innerHTML = ITEMS.map((c) => {
-      const [n, d] = c[lang()];
-      const on = current && current.id === c.id && !narrow.matches;
-      return `<button type="button" class="chat-item${on ? " on" : ""}" data-chat="${c.id}"${on ? ' aria-current="true"' : ""}>` +
-        `<span class="chat-icon">${ICONS[c.icon]}</span><span class="chat-item-text"><strong>${esc(n)}</strong><small>${esc(d)}</small></span></button>`;
+    list.innerHTML = CHATS.map((c) => {
+      const on = isOn(c);
+      return `<button type="button" class="chat-item${on ? " on" : ""}" data-chat="${c.id}"${on ? ' aria-current="true"' : ""}>${itemHtml(c)}</button>`;
     }).join("");
+    if (guideBtn) {
+      guideBtn.innerHTML = itemHtml(GUIDE);
+      guideBtn.classList.toggle("on", isOn(GUIDE));
+      if (isOn(GUIDE)) guideBtn.setAttribute("aria-current", "true"); else guideBtn.removeAttribute("aria-current");
+    }
   }
 
   function renderHead() {
@@ -186,6 +196,7 @@
     if (b) open(b.dataset.chat);
   });
   if (back) back.addEventListener("click", showList);
+  if (guideBtn) guideBtn.addEventListener("click", () => open(GUIDE.id));
   // «Scrivici»: il modulo e il suo codice (scrivici.js) si caricano solo alla prima apertura
   const writeBtn = document.getElementById("write-open");
   if (writeBtn) writeBtn.addEventListener("click", () => {
