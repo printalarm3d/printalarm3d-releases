@@ -43,10 +43,13 @@ jobs:
           have="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
           { echo "$have" | grep -qx "PrintAlarm3D-$V.dmg" && echo "$have" | grep -qx "PrintAlarm3D-$V.app.tar.gz"; } \
             || { echo "$TAG non ha i due file tra le Releases: non cancello niente"; exit 1; }
-          # una riga per indirizzo («-» se non risponde): uguali solo se tutti danno la stessa versione
-          online() { for p in $PAGINE; do v="$(curl -fsSL "$p?t=$(date +%s)" 2>/dev/null | jq -r .version 2>/dev/null || true)"; echo "${v:--}"; done | sort -u | tr '\n' ' '; }
+          # per ogni indirizzo: risposta HTTP e versione («-» se non la dà); uguali solo se tutti danno la stessa
+          stato() { for p in $PAGINE; do rm -f latest-online.json; c="$(curl -sS -o latest-online.json -w '%{http_code}' "$p?t=$(date +%s)" 2>/dev/null || echo 000)"; v="$(jq -r .version latest-online.json 2>/dev/null || true)"; echo "$p $c ${v:--}"; done; }
+          online() { stato | awk '{print $3}' | sort -u | tr '\n' ' '; }
           for i in $(seq 1 30); do [ "$(online)" = "$V " ] && break; sleep 20; done
-          [ "$(online)" = "$V " ] || { echo "le pagine non danno ancora tutte $V ($(online)): non cancello niente"; exit 1; }
+          # nota pubblica (si legge anche senza accesso al registro)
+          [ "$(online)" = "$V " ] || { echo "::warning::non cancello niente, le pagine non danno ancora tutte $V: $(stato | tr '\n' ';')"; exit 1; }
+          echo "::notice::pagine alla $V: $(stato | tr '\n' ';')"
           sleep 660
           gh release list --limit 100 --json tagName --jq '.[].tagName' | while read -r t; do
             echo "$t" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || continue
