@@ -23,7 +23,10 @@
 if(t!=="light"&&t!=="dark")t="dark";
 document.documentElement.setAttribute("data-theme",t);
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#1e1f22":"#ffffff"})();</script>
-<link rel="icon" href="img/icon.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script>/* telefono o tablet (anche iPad, che si presenta come Mac): niente pulsante di download */
 (function () { var u = navigator.userAgent;
@@ -55,7 +58,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
     <h1 data-t="claim">Le tue stampe Bambu&nbsp;Lab partono all'ora che vuoi.</h1>
     <p class="sub" data-t="sub">Scegli l'orario, premi Invia e vai pure a dormire!<br>La stampante aspetta e parte da&nbsp;sola,<br>anche se il computer non&nbsp;rimane&nbsp;acceso.</p>
     <!-- href: scripts/prepara-rilascio.sh lo punta al .dmg della versione pubblicata, con la versione nel nome -->
-    <a class="btn only-desktop" id="download" href="https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.4.0/PrintAlarm3D-2.4.0.dmg">
+    <a class="btn only-desktop" id="download" href="https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.0/PrintAlarm3D-2.5.0.dmg">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>
       <span data-t="download">Scarica per Mac</span>
     </a>
@@ -76,7 +79,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
   <!-- La finestra dell'app -->
   <section class="shot wrap-wide">
     <div class="shot-panel">
-      <img id="shot" src="img/app-it.png" data-src-en="img/app-en.png" data-t-alt="shot_alt" alt="La finestra di PrintAlarm 3D: partenza alle 07:30 e pulsante OK" width="420" height="772">
+      <img id="shot" src="img/app-it.png" data-src-en="img/app-en.png" data-t-alt="shot_alt" alt="La finestra di PrintAlarm 3D: partenza alle 07:30 e pulsante OK" width="420" height="790">
     </div>
   </section>
 
