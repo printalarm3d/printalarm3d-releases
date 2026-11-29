@@ -30,7 +30,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       PAGINE: https://printalarm3d.deroarts.com/latest.json https://printalarm3d.github.io/printalarm3d-releases/latest.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             latest.json

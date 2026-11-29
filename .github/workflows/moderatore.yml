@@ -24,14 +24,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: |
             .github/moderatore
             moderazione.txt
           sparse-checkout-cone-mode: false
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v8
         with:
           script: |
             const m = require(`${process.env.GITHUB_WORKSPACE}/.github/moderatore/moderatore.js`);
