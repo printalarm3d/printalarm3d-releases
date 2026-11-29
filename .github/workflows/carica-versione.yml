@@ -53,7 +53,7 @@ jobs:
             done
           else
             gh release create "$TAG" "$DMG" "$PKG" --target main --title "PrintAlarm 3D $V" \
-              --notes "PrintAlarm 3D $V. Download page: https://printalarm3d.github.io/printalarm3d-releases/"
+              --notes "PrintAlarm 3D $V. Download page: https://printalarm3d.deroarts.com/"
           fi
           gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'
       - name: Cancella il ramo temporaneo

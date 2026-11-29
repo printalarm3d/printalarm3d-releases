@@ -2,9 +2,9 @@
 # versione»; prima valeva per download/). Parte quando latest.json cambia su main, cioè a ogni
 # pubblicazione (scripts/pubblica-rilascio.sh), e quando cambia questo file.
 # Prudenza: non tocca niente se la versione di latest.json non ha i suoi due file tra le Releases;
-# aspetta che la pagina pubblicata dia la versione nuova e poi gli 11 minuti della cache di GitHub
-# Pages (chi ha ancora il latest.json vecchio scarica ancora); cancella solo versioni più vecchie,
-# mai una più nuova appena caricata.
+# aspetta che il sito ufficiale (Cloudflare Pages) e la copia su GitHub Pages diano la versione nuova
+# e poi gli 11 minuti della cache di GitHub Pages (chi ha ancora il latest.json vecchio scarica ancora);
+# cancella solo versioni più vecchie, mai una più nuova appena caricata.
 # Questo file arriva dal progetto privato (rilascio/tieni-ultima.yml) a ogni pubblicazione.
 name: Tieni solo l'ultima versione
 
@@ -27,7 +27,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      PAGINA: https://printalarm3d.github.io/printalarm3d-releases/latest.json
+      PAGINE: https://printalarm3d.deroarts.com/latest.json https://printalarm3d.github.io/printalarm3d-releases/latest.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,9 +43,10 @@ jobs:
           have="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
           { echo "$have" | grep -qx "PrintAlarm3D-$V.dmg" && echo "$have" | grep -qx "PrintAlarm3D-$V.app.tar.gz"; } \
             || { echo "$TAG non ha i due file tra le Releases: non cancello niente"; exit 1; }
-          online() { curl -fsSL "$PAGINA?t=$(date +%s)" | jq -r .version 2>/dev/null || true; }
-          for i in $(seq 1 30); do [ "$(online)" = "$V" ] && break; sleep 20; done
-          [ "$(online)" = "$V" ] || { echo "la pagina non dà ancora $V: non cancello niente"; exit 1; }
+          # una riga per indirizzo («-» se non risponde): uguali solo se tutti danno la stessa versione
+          online() { for p in $PAGINE; do v="$(curl -fsSL "$p?t=$(date +%s)" 2>/dev/null | jq -r .version 2>/dev/null || true)"; echo "${v:--}"; done | sort -u | tr '\n' ' '; }
+          for i in $(seq 1 30); do [ "$(online)" = "$V " ] && break; sleep 20; done
+          [ "$(online)" = "$V " ] || { echo "le pagine non danno ancora tutte $V ($(online)): non cancello niente"; exit 1; }
           sleep 660
           gh release list --limit 100 --json tagName --jq '.[].tagName' | while read -r t; do
             echo "$t" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || continue

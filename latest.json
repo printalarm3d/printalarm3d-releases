@@ -1,15 +1,15 @@
 {
-  "version": "2.3.9",
-  "notes": "it: Nella sezione \u00abImportante\u00bb: durante l'attesa puoi spegnere la luce interna, la stampa parte lo\u00a0stesso.\nen: In \u201cImportant\u201d: you can turn off the chamber light during the wait, the print still\u00a0starts.",
-  "pub_date": "2026-11-27T17:08:02Z",
+  "version": "2.4.0",
+  "notes": "it: Il sito di PrintAlarm\u00a03D ha un nuovo indirizzo: printalarm3d.deroarts.com.\nen: The PrintAlarm\u00a03D website has a new address: printalarm3d.deroarts.com.",
+  "pub_date": "2026-11-29T00:37:49Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHB2UHBsZEh6eVJaNU5HK043TFBjSUdYaEsrQ09Zb3Q1dElORkdBaWU5T001QnlKcEN4UkRTYkg0NHhFYjExdWdTUmVGUTVtMDllYnowWUY4aVFkdGdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzk5MjgxCWZpbGU6UHJpbnRBbGFybTNELTIuMy45LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuOQpZbzFTelJwRjI0QWVDL1JxSDlNK1puL2R3S2JvRzhYNlBFZ1phOWhTTDc2TjFoaGRPUnllUjkxMk5SeER2OXVaUDJIRWZuRGYxbllWVC9XWk5nclBEdz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.9/PrintAlarm3D-2.3.9.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGg1ZEVBK0FiQm9nditTajZXY0tpaW16eFRHRUtHZDJGOXlxZC9JdzlBNEgycHo0dTI5cEIxS1NvV09nZUtPcG9rQ1ZGOXduSGh4VDBYbkNvNVRkNndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTEyNjY5CWZpbGU6UHJpbnRBbGFybTNELTIuNC4wLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjQuMAp2dFJNa1h2d1RSMHF6cENPeTJsUHBFVWJXSGI5THlQUUp5ck0vd2hvNm5TT2x6YTFKRkdqMzk1bmgxZ2xFVXA2NFdUak1CTlZTdlZKTG5MbTc4d1FBZz09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.4.0/PrintAlarm3D-2.4.0.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHB2UHBsZEh6eVJaNU5HK043TFBjSUdYaEsrQ09Zb3Q1dElORkdBaWU5T001QnlKcEN4UkRTYkg0NHhFYjExdWdTUmVGUTVtMDllYnowWUY4aVFkdGdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzk5MjgxCWZpbGU6UHJpbnRBbGFybTNELTIuMy45LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjMuOQpZbzFTelJwRjI0QWVDL1JxSDlNK1puL2R3S2JvRzhYNlBFZ1phOWhTTDc2TjFoaGRPUnllUjkxMk5SeER2OXVaUDJIRWZuRGYxbllWVC9XWk5nclBEdz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.3.9/PrintAlarm3D-2.3.9.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGg1ZEVBK0FiQm9nditTajZXY0tpaW16eFRHRUtHZDJGOXlxZC9JdzlBNEgycHo0dTI5cEIxS1NvV09nZUtPcG9rQ1ZGOXduSGh4VDBYbkNvNVRkNndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTEyNjY5CWZpbGU6UHJpbnRBbGFybTNELTIuNC4wLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjQuMAp2dFJNa1h2d1RSMHF6cENPeTJsUHBFVWJXSGI5THlQUUp5ck0vd2hvNm5TT2x6YTFKRkdqMzk1bmgxZ2xFVXA2NFdUak1CTlZTdlZKTG5MbTc4d1FBZz09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.4.0/PrintAlarm3D-2.4.0.app.tar.gz"
     }
   }
 }
