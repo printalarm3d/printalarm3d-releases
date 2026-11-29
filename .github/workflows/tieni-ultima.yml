@@ -2,7 +2,8 @@
 # versione»; prima valeva per download/). Parte quando latest.json cambia su main, cioè a ogni
 # pubblicazione (scripts/pubblica-rilascio.sh), e quando cambia questo file.
 # Prudenza: non tocca niente se la versione di latest.json non ha i suoi due file tra le Releases;
-# aspetta che il sito ufficiale (Cloudflare Pages) e la copia su GitHub Pages diano la versione nuova
+# aspetta che il sito ufficiale (Cloudflare Pages; se rifiuta i computer di GitHub, conta il tempo) e la copia
+# su GitHub Pages diano la versione nuova
 # e poi gli 11 minuti della cache di GitHub Pages (chi ha ancora il latest.json vecchio scarica ancora);
 # cancella solo versioni più vecchie, mai una più nuova appena caricata.
 # Questo file arriva dal progetto privato (rilascio/tieni-ultima.yml) a ogni pubblicazione.
@@ -45,10 +46,13 @@ jobs:
             || { echo "$TAG non ha i due file tra le Releases: non cancello niente"; exit 1; }
           # per ogni indirizzo: risposta HTTP e versione («-» se non la dà); uguali solo se tutti danno la stessa
           stato() { for p in $PAGINE; do rm -f latest-online.json; c="$(curl -sS -o latest-online.json -w '%{http_code}' "$p?t=$(date +%s)" 2>/dev/null || echo 000)"; v="$(jq -r .version latest-online.json 2>/dev/null || true)"; echo "$p $c ${v:--}"; done; }
-          online() { stato | awk '{print $3}' | sort -u | tr '\n' ' '; }
-          for i in $(seq 1 30); do [ "$(online)" = "$V " ] && break; sleep 20; done
+          # pronto: ogni indirizzo dà $V; unica eccezione il sito ufficiale che rifiuta i computer di GitHub
+          # (403 dalla protezione di Cloudflare, visto il 29/11/2026): lì contano gli 11 minuti qui sotto,
+          # perché Cloudflare pubblica in 1-2 minuti e non tiene latest.json in cache
+          pronto() { stato | awk -v V="$V" '$3 == V { next } $1 ~ /deroarts\.com/ && $2 == "403" { next } { bad = 1 } END { exit bad }'; }
+          for i in $(seq 1 30); do pronto && break; sleep 20; done
           # nota pubblica (si legge anche senza accesso al registro)
-          [ "$(online)" = "$V " ] || { echo "::warning::non cancello niente, le pagine non danno ancora tutte $V: $(stato | tr '\n' ';')"; exit 1; }
+          pronto || { echo "::warning::non cancello niente, le pagine non danno ancora tutte $V: $(stato | tr '\n' ';')"; exit 1; }
           echo "::notice::pagine alla $V: $(stato | tr '\n' ';')"
           sleep 660
           gh release list --limit 100 --json tagName --jq '.[].tagName' | while read -r t; do
