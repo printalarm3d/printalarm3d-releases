@@ -66,7 +66,7 @@
     link_copied: "Link copied",
     dl_note: `macOS${NB}11 or later`,
     shot_alt: "The PrintAlarm 3D window: start at 07:30 and the OK button",
-    how_title: "How it works",
+    how_title: "How to use it",
     not_affiliated: `PrintAlarm 3D is an independent app, not affiliated with Bambu${NB}Lab.`,
     legal_link: "Legal & privacy",
     community_link: "Community",

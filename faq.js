@@ -199,8 +199,8 @@
         {
           q: { it: "Ho premuto «Rotate» o la chiave non vale più.", en: "I pressed “Rotate” or my key no longer works." },
           a: {
-            it: `«Rotate», nell'[[polar|area clienti Polar]], cambia la chiave: quella vecchia smette subito di valere. Copia la chiave nuova dall'area clienti e inseriscila con «Inserisci chiave». Se l'app dice che la chiave è già attiva su un altro Mac, togli questo Mac dalla voce «Activations» dell'area clienti e inseriscila di nuovo. Se invece l'abbonamento è finito, rinnovalo dall'area clienti.`,
-            en: `“Rotate”, in the [[polar|Polar customer portal]], changes the key: the old one stops working right away. Copy the new key from the portal and enter it with “Enter key”. If the app says the key is already active on another Mac, remove this Mac under “Activations” in the portal and enter it again. If your subscription has ended instead, renew it from the portal.`,
+            it: `«Rotate», nell'[[polar|area clienti Polar]], cambia la chiave: quella vecchia smette subito di valere. Copia la chiave nuova dall'area clienti e inseriscila con «Inserisci chiave». Se l'app dice che la chiave è già attiva su un Mac e quel Mac è questo, togli questo Mac dalla voce «Activations» dell'area clienti e inseriscila di nuovo. Se invece l'abbonamento è finito, rinnovalo dall'area clienti.`,
+            en: `“Rotate”, in the [[polar|Polar customer portal]], changes the key: the old one stops working right away. Copy the new key from the portal and enter it with “Enter key”. If the app says the key is already active on a Mac and that Mac is this one, remove this Mac under “Activations” in the portal and enter it again. If your subscription has ended instead, renew it from the portal.`,
           },
         },
         {
@@ -239,7 +239,7 @@
         {
           q: { it: "Quali dati invia l'app?", en: "What data does the app send?" },
           a: {
-            it: `Per contare le 5 stampe gratuite invia un codice del Mac, calcolato in modo che non si possa risalire al Mac, senza nome, email o altri dati tuoi. Con la licenza, lo stesso codice va a Polar insieme alla chiave. I dati tecnici degli errori si inviano solo se lo permetti. Dettagli nelle [[legali|Note legali]].`,
+            it: `Per contare le 5 stampe gratuite invia un codice del Mac, calcolato in modo che non si possa risalire al Mac, senza nome, email o altri dati tuoi. Con la licenza, lo stesso codice va a Polar insieme alla chiave. I dati tecnici degli errori si inviano solo se lo permetti. Dettagli nelle [[legali|Note legali e privacy]].`,
             en: `To count the 5 free prints it sends a code for your Mac, computed so that it can't be traced back to the Mac, with no name, email or other data of yours. With a license, the same code goes to Polar together with the key. Technical error data is sent only if you allow it. Details in [[legali|Legal &amp; privacy]].`,
           },
         },
@@ -262,8 +262,8 @@
   ];
 
   const UI = {
-    it: { search: "Cerca nelle domande", none: "Nessuna domanda trovata. Prova con altre parole oppure [[scrivici|scrivici]].", clear: "Cancella" },
-    en: { search: "Search the questions", none: "No questions found. Try other words or [[scrivici|write to us]].", clear: "Clear" },
+    it: { search: "Cerca nelle domande", none: "Nessuna domanda trovata. Prova con altre parole oppure [[scrivici|scrivici]]." },
+    en: { search: "Search the questions", none: "No questions found. Try other words or [[scrivici|write to us]]." },
   };
   const POLAR = "https://polar.sh/printalarm-3d/portal";
 

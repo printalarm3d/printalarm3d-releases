@@ -6,6 +6,9 @@
 // App giscus installata da Dero (27/11/2026) solo su printalarm3d-releases.
 (function () {
   "use strict";
+  // Cartella del sito, quella di questo script: le pagine inglesi stanno in /en/ (SEO, 30/11/2026),
+  // ma i temi della chat e «Scrivici» ci sono una volta sola, nella cartella principale.
+  const SITO = new URL(".", document.currentScript.src);
 
   // Categoria «Announcements»: nuove discussioni solo da Dero e da giscus, tutti possono rispondere.
   // (id da https://giscus.app/api/discussions/categories?repo=printalarm3d/printalarm3d-releases)
@@ -76,7 +79,7 @@
   // Sul computer il sito è al 67% (style.css, stessa condizione): la chat usa i temi «-computer».
   const computer = window.matchMedia("(min-width: 821px) and (hover: hover) and (pointer: fine)");
   const giscusTheme = () => siteTheme
-    ? new URL(`giscus-${isDark() ? "scuro" : "chiaro"}${computer.matches ? "-computer" : ""}.css`, location.href).href
+    ? new URL(`giscus-${isDark() ? "scuro" : "chiaro"}${computer.matches ? "-computer" : ""}.css`, SITO).href
     : (isDark() ? "noborder_dark" : "noborder_light");
   const toGiscus = (cfg) => {
     const f = document.querySelector("iframe.giscus-frame");
@@ -202,7 +205,7 @@
   if (writeBtn) writeBtn.addEventListener("click", () => {
     if (window.PA3D_Scrivici) return window.PA3D_Scrivici.open();
     const s = document.createElement("script");
-    s.src = "scrivici.js";
+    s.src = new URL("scrivici.js", SITO).href;
     s.onload = () => window.PA3D_Scrivici && window.PA3D_Scrivici.open();
     document.head.appendChild(s);
   });
