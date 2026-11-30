@@ -1,15 +1,15 @@
 {
-  "version": "2.5.3",
-  "notes": "it: Correzioni per alcuni casi rari di licenza, stampe gratis e attesa.\nit: Testi pi\u00f9 chiari e piccole correzioni.\nen: Fixes for a few rare cases with the license, free prints and the wait.\nen: Clearer texts and small fixes.",
-  "pub_date": "2026-11-30T07:01:43Z",
+  "version": "2.5.4",
+  "notes": "it: Controllo della licenza pi\u00f9 affidabile.\nit: Piccole correzioni.\nen: More reliable license check.\nen: Small fixes.",
+  "pub_date": "2026-11-30T11:07:44Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGhRVi9JdU1Ca0xvN0RJcExvZUZwL2Vkc0FlcGNyYkRhZlYrYlZMOCtZcXAydFVsdGVEMVk3My8yWVkxUmpDYVBTVjBINi9aMElZMTJob1ZacExoY3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIyMTAyCWZpbGU6UHJpbnRBbGFybTNELTIuNS4zLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMwpqVC9Cekx1dnV6RWNldnUwVHZoK0g4Rk5IWGVmUHNIdkZ1UHYzKzNXVEozSnFhSDBBdlluK1duNVRtWit1UDNOdnJUVVBlUCs2Y2lXTi9ROVJVYUVEZz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.3/PrintAlarm3D-2.5.3.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGhUN0ZWRkRDUjNtSEdJejBhR1JCcU9XR0g4NFllMVBtRCtRZ2dXZjFuTjZnNHp0RmRJaFlaZExzU2ZVTEkrdUdSSzRrUFA4Z2duNWxjQmI2Mi9VV1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDM2ODYzCWZpbGU6UHJpbnRBbGFybTNELTIuNS40LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuNAppVjBWZ0lORG51TUJNVGFjbUNxMnlmKzQxNTl6V1JiNzM0dktLaFBtVkRqVzZwUTZhL3N5M2pvQ05ZUml0UWNpaTF2R1JoQlMrK2RBL2VYSzJ6RWhEUT09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.4/PrintAlarm3D-2.5.4.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGhRVi9JdU1Ca0xvN0RJcExvZUZwL2Vkc0FlcGNyYkRhZlYrYlZMOCtZcXAydFVsdGVEMVk3My8yWVkxUmpDYVBTVjBINi9aMElZMTJob1ZacExoY3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIyMTAyCWZpbGU6UHJpbnRBbGFybTNELTIuNS4zLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMwpqVC9Cekx1dnV6RWNldnUwVHZoK0g4Rk5IWGVmUHNIdkZ1UHYzKzNXVEozSnFhSDBBdlluK1duNVRtWit1UDNOdnJUVVBlUCs2Y2lXTi9ROVJVYUVEZz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.3/PrintAlarm3D-2.5.3.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGhUN0ZWRkRDUjNtSEdJejBhR1JCcU9XR0g4NFllMVBtRCtRZ2dXZjFuTjZnNHp0RmRJaFlaZExzU2ZVTEkrdUdSSzRrUFA4Z2duNWxjQmI2Mi9VV1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDM2ODYzCWZpbGU6UHJpbnRBbGFybTNELTIuNS40LmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuNAppVjBWZ0lORG51TUJNVGFjbUNxMnlmKzQxNTl6V1JiNzM0dktLaFBtVkRqVzZwUTZhL3N5M2pvQ05ZUml0UWNpaTF2R1JoQlMrK2RBL2VYSzJ6RWhEUT09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.4/PrintAlarm3D-2.5.4.app.tar.gz"
     }
   }
 }
