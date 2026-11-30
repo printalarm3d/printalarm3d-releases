@@ -151,8 +151,8 @@
         {
           q: { it: "Quanto costa?", en: "How much does it cost?" },
           a: {
-            it: `Le prime 5 stampe sono gratis su ogni Mac. Poi serve la licenza, un abbonamento annuale: il prezzo è sulla [[acquisto|pagina di pagamento di Polar]], la stessa che si apre con «Acquista» nell'app. L'abbonamento si rinnova ogni anno e puoi disdirlo quando vuoi.`,
-            en: `The first 5 prints are free on each Mac. After that you need a license, a yearly subscription: the price is on [[acquisto|Polar's checkout page]], the same one that opens with “Buy” in the app. The subscription renews every year and you can cancel it whenever you like.`,
+            it: `Ogni Mac ha 5 stampe gratis. Poi serve la licenza, un abbonamento annuale: il prezzo è sulla [[acquisto|pagina di pagamento di Polar]], la stessa che si apre con «Acquista» nell'app. L'abbonamento si rinnova ogni anno e puoi disdirlo quando vuoi.`,
+            en: `Each Mac gets 5 free prints. After that you need a license, a yearly subscription: the price is on [[acquisto|Polar's checkout page]], the same one that opens with “Buy” in the app. The subscription renews every year and you can cancel it whenever you like.`,
           },
         },
         {
