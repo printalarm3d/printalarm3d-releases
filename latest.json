@@ -1,15 +1,15 @@
 {
-  "version": "2.5.0",
-  "notes": "it: Prova gratuita di 5\u00a0stampe su ogni Mac, poi si continua con una licenza: \u00abAcquista\u00bb o \u00abInserisci\u00a0chiave\u00bb.\nit: Nelle Impostazioni c'\u00e8 \u00abControlla aggiornamenti\u00bb.\nit: \u00abProgramma di nuovo\u00bb rif\u00e0 una stampa della lista finch\u00e9 il progetto \u00e8 aperto in Bambu Studio.\nen: Free trial of 5\u00a0prints on each Mac, then you continue with a license: \u201cBuy\u201d or \u201cEnter\u00a0key\u201d.\nen: Settings now has \u201cCheck for updates\u201d.\nen: \u201cSchedule again\u201d repeats a print from the list while the project is open in Bambu Studio.",
-  "pub_date": "2026-11-29T17:06:26Z",
+  "version": "2.5.1",
+  "notes": "it: La finestra di installazione spiega in due passi come installare l'app e cosa fare se macOS la blocca.\nit: Testi delle Impostazioni pi\u00f9 chiari.\nen: The install window explains in two steps how to install the app and what to do if macOS blocks it.\nen: Clearer wording in Settings.",
+  "pub_date": "2026-11-30T00:20:01Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHYvczIvR0pnN1F6TFdmSmtEaUZneWcyUkkvTEhEK2YzNERXQ2U0bFpUTDVBT2d2OWFycG0xRUFmQmVVVzkvSlBBMzV2bG9rTkJQcTgyaXFaT0FNVlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTcxOTg2CWZpbGU6UHJpbnRBbGFybTNELTIuNS4wLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMApFSVpSSk05S1l5cFpkSEo3emRIMGtVK0pnWml2TzFJT0t1Qzg5Wm5KN1lXTCswSEhUdTlIYTJwZC9xckNMdEVPYnF3RER3aHNoZy9nM1kvMjZKVmlEQT09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.0/PrintAlarm3D-2.5.0.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHFwTUh3WDhzdEEwdS80TmdoMzFIL0JYL2gyQXZQc1lYZmkzMjFmRE10emFtQ0lEeDVicHdwWGJTd3RBVnpzUGc5Q1pXb1lJeDlzYWJkckp5UjgvaHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTk4MDAwCWZpbGU6UHJpbnRBbGFybTNELTIuNS4xLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMQpZN3h5bDZmdmd1bFMwQ1kyN2ZRV1dCSjBHQjhqY1hyYWtnNTNiQ1RmdytrMlU5T1BIMWJkSHFTMDZQTG9Jb0d6TG5OTWtGQzNObkh6TTdEUXZkRldBUT09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.1/PrintAlarm3D-2.5.1.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHYvczIvR0pnN1F6TFdmSmtEaUZneWcyUkkvTEhEK2YzNERXQ2U0bFpUTDVBT2d2OWFycG0xRUFmQmVVVzkvSlBBMzV2bG9rTkJQcTgyaXFaT0FNVlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTcxOTg2CWZpbGU6UHJpbnRBbGFybTNELTIuNS4wLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMApFSVpSSk05S1l5cFpkSEo3emRIMGtVK0pnWml2TzFJT0t1Qzg5Wm5KN1lXTCswSEhUdTlIYTJwZC9xckNMdEVPYnF3RER3aHNoZy9nM1kvMjZKVmlEQT09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.0/PrintAlarm3D-2.5.0.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHFwTUh3WDhzdEEwdS80TmdoMzFIL0JYL2gyQXZQc1lYZmkzMjFmRE10emFtQ0lEeDVicHdwWGJTd3RBVnpzUGc5Q1pXb1lJeDlzYWJkckp5UjgvaHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTk4MDAwCWZpbGU6UHJpbnRBbGFybTNELTIuNS4xLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMQpZN3h5bDZmdmd1bFMwQ1kyN2ZRV1dCSjBHQjhqY1hyYWtnNTNiQ1RmdytrMlU5T1BIMWJkSHFTMDZQTG9Jb0d6TG5OTWtGQzNObkh6TTdEUXZkRldBUT09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.1/PrintAlarm3D-2.5.1.app.tar.gz"
     }
   }
 }
