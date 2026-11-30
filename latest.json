@@ -1,15 +1,15 @@
 {
-  "version": "2.5.2",
-  "notes": "it: Se cambi la chiave con \u00abRotate\u00bb nell'area clienti Polar, basta inserire quella nuova.\nit: Messaggi pi\u00f9 chiari quando la chiave non vale pi\u00f9.\nen: If you change your key with \u201cRotate\u201d in the Polar customer portal, just enter the new one.\nen: Clearer messages when a key no longer works.",
-  "pub_date": "2026-11-30T01:16:36Z",
+  "version": "2.5.3",
+  "notes": "it: Correzioni per alcuni casi rari di licenza, stampe gratis e attesa.\nit: Testi pi\u00f9 chiari e piccole correzioni.\nen: Fixes for a few rare cases with the license, free prints and the wait.\nen: Clearer texts and small fixes.",
+  "pub_date": "2026-11-30T07:01:43Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHF3T255WVd0WWxiYjdnWUE4TERiNjJIKzF1V2hxdlhoTmZFNlZvOUhVQytxK3pjUDRBM0loUzZtZEJ3THRFSUxXaVRCb3lTeWd4bm5UV2NJUnVVNUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDAxMzk1CWZpbGU6UHJpbnRBbGFybTNELTIuNS4yLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMgp0V3E1dzFXSFhGK0tpRW1ZY3Z0Ti9HZ0ZlSlNxTE43UkZScytkc1FlUlY0ekw0TWlkcEtWSVpzRDJ2dFg0U01MK0Z2NnlBbGhzMzJmQnNWazQwTlpEZz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.2/PrintAlarm3D-2.5.2.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGhRVi9JdU1Ca0xvN0RJcExvZUZwL2Vkc0FlcGNyYkRhZlYrYlZMOCtZcXAydFVsdGVEMVk3My8yWVkxUmpDYVBTVjBINi9aMElZMTJob1ZacExoY3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIyMTAyCWZpbGU6UHJpbnRBbGFybTNELTIuNS4zLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMwpqVC9Cekx1dnV6RWNldnUwVHZoK0g4Rk5IWGVmUHNIdkZ1UHYzKzNXVEozSnFhSDBBdlluK1duNVRtWit1UDNOdnJUVVBlUCs2Y2lXTi9ROVJVYUVEZz09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.3/PrintAlarm3D-2.5.3.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeHF3T255WVd0WWxiYjdnWUE4TERiNjJIKzF1V2hxdlhoTmZFNlZvOUhVQytxK3pjUDRBM0loUzZtZEJ3THRFSUxXaVRCb3lTeWd4bm5UV2NJUnVVNUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDAxMzk1CWZpbGU6UHJpbnRBbGFybTNELTIuNS4yLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMgp0V3E1dzFXSFhGK0tpRW1ZY3Z0Ti9HZ0ZlSlNxTE43UkZScytkc1FlUlY0ekw0TWlkcEtWSVpzRDJ2dFg0U01MK0Z2NnlBbGhzMzJmQnNWazQwTlpEZz09Cg==",
-      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.2/PrintAlarm3D-2.5.2.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUS2R3NlpjSVBPeGhRVi9JdU1Ca0xvN0RJcExvZUZwL2Vkc0FlcGNyYkRhZlYrYlZMOCtZcXAydFVsdGVEMVk3My8yWVkxUmpDYVBTVjBINi9aMElZMTJob1ZacExoY3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIyMTAyCWZpbGU6UHJpbnRBbGFybTNELTIuNS4zLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjUuMwpqVC9Cekx1dnV6RWNldnUwVHZoK0g4Rk5IWGVmUHNIdkZ1UHYzKzNXVEozSnFhSDBBdlluK1duNVRtWit1UDNOdnJUVVBlUCs2Y2lXTi9ROVJVYUVEZz09Cg==",
+      "url": "https://github.com/printalarm3d/printalarm3d-releases/releases/download/v2.5.3/PrintAlarm3D-2.5.3.app.tar.gz"
     }
   }
 }

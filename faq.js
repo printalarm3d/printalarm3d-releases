@@ -8,6 +8,7 @@
 //   [[scrivici|testo]]        apre «Scrivici»
 //   [[legali|testo]]          Note legali, nella lingua scelta
 //   [[polar|testo]]           area clienti Polar
+//   [[acquisto|testo]]        pagina di pagamento di Polar (come «Acquista» nell'app), nella lingua della pagina
 // Ricerca: sul testo di domande e risposte, nella pagina (nessun servizio esterno, niente AI);
 // ogni parola cercata deve esserci, maiuscole e accenti non contano.
 (function () {
@@ -28,8 +29,8 @@
         {
           q: { it: "Come la installo?", en: "How do I install it?" },
           a: {
-            it: `Apri il file .dmg scaricato e trascina PrintAlarm${NB}3D sulla cartella Applications della finestra. Poi aprila sempre da Applicazioni, non dalla finestra del .dmg. I passi sono anche in [[guida:g-installazione|Installazione]].`,
-            en: `Open the downloaded .dmg file and drag PrintAlarm${NB}3D onto the Applications folder in its window. Then always open it from Applications, not from the .dmg window. The steps are also in [[guida:g-installazione|Install]].`,
+            it: `Apri il file scaricato e, nella finestra che si apre, trascina PrintAlarm${NB}3D sulla cartella Applications. Poi aprila sempre da Applicazioni, non da quella finestra. I passi sono anche in [[guida:g-installazione|Installazione]].`,
+            en: `Open the downloaded file and, in the window that opens, drag PrintAlarm${NB}3D onto the Applications folder. Then always open it from Applications, not from that window. The steps are also in [[guida:g-installazione|Install]].`,
           },
         },
         {
@@ -68,8 +69,8 @@
         {
           q: { it: "Con quali stampanti funziona?", en: "Which printers does it work with?" },
           a: {
-            it: `Con le stampanti Bambu${NB}Lab usate con Bambu${NB}Studio in modalità normale (cloud): niente modalità LAN o sviluppatore, nessuna impostazione da cambiare. L'abbiamo provata dal vivo sulla X2D; per gli altri modelli abbiamo controllato i profili ufficiali di Bambu${NB}Studio. Se qualcosa non va, [[scrivici|scrivici]].`,
-            en: `With Bambu${NB}Lab printers used with Bambu${NB}Studio in normal (cloud) mode: no LAN or developer mode, no settings to change. We tested it live on the X2D; for the other models we checked the official Bambu${NB}Studio profiles. If something doesn't work, [[scrivici|write to us]].`,
+            it: `Con le stampanti Bambu${NB}Lab usate con Bambu${NB}Studio in modalità normale (cloud), senza nessuna impostazione da cambiare. L'abbiamo provata dal vivo sulla X2D; per gli altri modelli abbiamo controllato i profili ufficiali di Bambu${NB}Studio. Se qualcosa non va, [[scrivici|scrivici]].`,
+            en: `With Bambu${NB}Lab printers used with Bambu${NB}Studio in normal (cloud) mode, without changing any settings. We tested it live on the X2D; for the other models we checked the official Bambu${NB}Studio profiles. If something doesn't work, [[scrivici|write to us]].`,
           },
         },
         {
@@ -94,10 +95,10 @@
           },
         },
         {
-          q: { it: "Dopo l'Invia posso spegnere o mettere in stop il computer?", en: "After Send, can I turn off the computer or put it to sleep?" },
+          q: { it: "Dopo l'Invia il computer deve restare acceso?", en: "After Send, does the computer need to stay on?" },
           a: {
-            it: `Sì: la stampa è già sulla stampante, che parte da sola all'ora scelta. La stampante invece va lasciata accesa (lo standby va bene): vedi [[guida:g-avvisi|Avvisi importanti]].`,
-            en: `Yes: the print is already on the printer, which starts by itself at the chosen time. The printer, though, must stay on (standby is fine): see [[guida:g-avvisi|Important notes]].`,
+            it: `No: non è necessario che il computer rimanga acceso. La stampa è già sulla stampante, che parte da sola all'ora scelta. La stampante invece va lasciata accesa (lo standby va bene): vedi [[guida:g-avvisi|Avvisi importanti]].`,
+            en: `No: your computer doesn't need to stay on. The print is already on the printer, which starts by itself at the chosen time. The printer, though, must stay on (standby is fine): see [[guida:g-avvisi|Important notes]].`,
           },
         },
         {
@@ -150,8 +151,8 @@
         {
           q: { it: "Quanto costa?", en: "How much does it cost?" },
           a: {
-            it: `8,90${NB}€ l'anno, IVA inclusa (prezzo di lancio). L'abbonamento si rinnova ogni anno e puoi disdirlo quando vuoi.`,
-            en: `€8.90 a year, VAT included (launch price). The subscription renews every year and you can cancel it whenever you like.`,
+            it: `Le prime 5 stampe sono gratis su ogni Mac. Poi serve la licenza, un abbonamento annuale: il prezzo è sulla [[acquisto|pagina di pagamento di Polar]], la stessa che si apre con «Acquista» nell'app. L'abbonamento si rinnova ogni anno e puoi disdirlo quando vuoi.`,
+            en: `The first 5 prints are free on each Mac. After that you need a license, a yearly subscription: the price is on [[acquisto|Polar's checkout page]], the same one that opens with “Buy” in the app. The subscription renews every year and you can cancel it whenever you like.`,
           },
         },
         {
@@ -266,15 +267,18 @@
     en: { search: "Search the questions", none: "No questions found. Try other words or [[scrivici|write to us]]." },
   };
   const POLAR = "https://polar.sh/printalarm-3d/portal";
+  // come POLAR_PRODUZIONE.acquisto e indirizzo_acquisto() in app/src/licenza.rs
+  const ACQUISTO = "https://buy.polar.sh/polar_cl_GaYQuPgWlloqQw2zxXdCirYrspUKM0KZwmgM64YLlSe?locale=";
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // [[tipo|testo]] → collegamento (le Note legali nella stessa lingua: stessa cartella)
-  function links(html) {
+  function links(html, l) {
     return html.replace(/\[\[([a-z]+)(?::([a-z0-9-]+))?\|([^\]]+)\]\]/g, (_, kind, arg, text) => {
       if (kind === "guida") return `<a href="#${arg}" data-faq-goto="${arg}">${text}</a>`;
       if (kind === "scrivici") return `<a href="#" data-faq-write>${text}</a>`;
       if (kind === "legali") return `<a href="note-legali.html" target="_blank" rel="noopener">${text}</a>`;
       if (kind === "polar") return `<a href="${POLAR}" target="_blank" rel="noopener">${text}</a>`;
+      if (kind === "acquisto") return `<a href="${ACQUISTO}${l === "en" ? "en" : "it"}" target="_blank" rel="noopener">${text}</a>`;
       return text;
     });
   }
@@ -292,10 +296,10 @@
       FAQ.map((g) =>
         `<div class="g-faq-group"><h3 class="g-faq-gt">${g[l]}</h3><div class="g-faqs">` +
         g.items.map((it) =>
-          `<details class="g-faq" data-text="${esc(norm(plain(it.q[l] + " " + it.a[l])))}"><summary><h4>${it.q[l]}</h4>${chev}</summary><p>${links(it.a[l])}</p></details>`
+          `<details class="g-faq" data-text="${esc(norm(plain(it.q[l] + " " + it.a[l])))}"><summary><h4>${it.q[l]}</h4>${chev}</summary><p>${links(it.a[l], l)}</p></details>`
         ).join("") + `</div></div>`
       ).join("") +
-      `<p class="g-faq-none" hidden>${links(u.none)}</p>`;
+      `<p class="g-faq-none" hidden>${links(u.none, l)}</p>`;
   }
 
   if (typeof window !== "undefined") window.PA3D_FAQ = { FAQ, UI, markup };

@@ -445,7 +445,7 @@ dialog.write::backdrop { background: rgba(0, 0, 0, 0.4); }
    nella pagina principale e nel modulo «Scrivici» */
 .chat-foot {
   flex-shrink: 0; width: calc(100% - 2 * var(--edge)); margin: 0 auto;
-  display: flex; justify-content: center; align-items: center; gap: 0.5rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.75rem; text-align: center;
   padding: 0.5625rem 0 0.6875rem var(--side); font-size: max(var(--fmin), 0.78125rem); color: var(--text-3);
 }
 .foot-dero { line-height: 0; }
