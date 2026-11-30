@@ -101,20 +101,6 @@
     g_warn_outage: "If the power goes out during the wait, check the printer before scheduling again.",
     g_warn_light: `During the wait the chamber light stays on: you can turn it off from Bambu${NB}Handy. The print still starts at the chosen time, and the printer turns the light back on by${NB}itself when it starts. When you turn it off, the printer warns that AI monitoring isn't guaranteed without light: that's normal.`,
     g_faq_t: "FAQ",
-    g_q1: "Do I need to leave the computer on?",
-    g_a1: "No. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.",
-    g_q2: `Do I need to change any Bambu${NB}Studio or printer settings?`,
-    g_a2: "No. The printer stays in normal (cloud) mode: no LAN mode, no developer mode, no settings to change.",
-    g_q3: "What does “Sent without the wait” mean?",
-    g_a3: `That the print starts right away, for example because you pressed Send before “Ready” or the slice changed just before. If you didn't want it right away, stop it from Bambu${NB}Handy, Bambu${NB}Studio or the printer.`,
-    g_q4: "How does the app update?",
-    g_a4: "When a new version comes out, the app offers it to you: press “Update”, it installs in a few seconds and reopens on its own.",
-    g_q7: "Where do I find my license key?",
-    g_a7: `On the page that opens after payment, or in the <a href="https://polar.sh/printalarm-3d/portal" target="_blank" rel="noopener">Polar customer portal</a> (link also in your purchase email). Enter it in PrintAlarm${NB}3D with “Enter key”: no need to keep it, the app remembers it.`,
-    g_q5: "Does it work on Windows?",
-    g_a5: "For now, only on Mac.",
-    g_q6: "I have a problem or an idea: where do I write?",
-    g_a6: "In the “Questions & help” and “Ideas & requests” chats, or privately with “Write to us”.",
     w_title: "Write to us",
     w_hint: "Problem or idea, privately",
     w_close: "Close",
@@ -188,6 +174,8 @@
       a.href = path.split("?")[0] + "?lang=" + lang + (hash ? "#" + hash : "");
     });
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    // per chi disegna testi suoi nella lingua scelta (domande frequenti: faq.js)
+    document.dispatchEvent(new CustomEvent("pa3d-lingua", { detail: lang }));
   }
 
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {

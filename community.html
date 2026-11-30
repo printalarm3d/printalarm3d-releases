@@ -30,6 +30,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
 <link rel="stylesheet" href="style.css">
 <script src="testi.js" defer></script>
 <script src="community.js" defer></script>
+<script src="faq.js" defer></script>
 </head>
 <body class="chat-page">
 <header class="top wrap">
@@ -147,15 +148,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
           </section>
           <section class="g-sec g-wide" id="g-domande">
             <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2-2.2 3.4"/><path d="M12 16.6v.1"/></svg></span><span data-t="g_faq_t">Domande frequenti</span></h2>
-            <div class="g-faqs">
-              <details class="g-faq"><summary><h3 data-t="g_q1">Devo lasciare acceso il computer?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a1">No. Non è necessario che il computer rimanga acceso: la stampante partirà da sola all'ora scelta.</p></details>
-              <details class="g-faq"><summary><h3 data-t="g_q2">Devo cambiare impostazioni di Bambu&nbsp;Studio o della stampante?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a2">No. La stampante resta in modalità normale (cloud): niente modalità LAN, niente modalità sviluppatore, nessuna impostazione da cambiare.</p></details>
-              <details class="g-faq"><summary><h3 data-t="g_q3">Cosa vuol dire «Inviata senza attesa»?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a3">Che la stampa parte subito, per esempio perché hai premuto Invia prima di «Pronta» o lo slice è cambiato poco prima. Se non la volevi subito, fermala da Bambu&nbsp;Handy, Bambu&nbsp;Studio o dalla stampante.</p></details>
-              <details class="g-faq"><summary><h3 data-t="g_q4">Come si aggiorna l'app?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a4">Quando esce una versione nuova l'app te la propone: premi «Aggiorna», si installa in pochi secondi e si riapre da sola.</p></details>
-              <details class="g-faq"><summary><h3 data-t="g_q7">Dove trovo la chiave della licenza?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a7">Nella pagina che si apre dopo il pagamento, oppure nell'<a href="https://polar.sh/printalarm-3d/portal" target="_blank" rel="noopener">area clienti Polar</a> (link anche nell'email di acquisto). Inseriscila in PrintAlarm&nbsp;3D con «Inserisci chiave»: non devi conservarla, l'app la ricorda.</p></details>
-              <details class="g-faq"><summary><h3 data-t="g_q5">Funziona su Windows?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a5">Per ora solo su Mac.</p></details>
-              <details class="g-faq"><summary><h3 data-t="g_q6">Ho un problema o un'idea: dove scrivo?</h3><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-t="g_a6">Nelle chat «Domande e aiuto» e «Idee e richieste», oppure in privato con «Scrivici».</p></details>
-            </div>
+            <!-- domande frequenti con ricerca: contenuto, ricerca e disegno in faq.js (un solo file, IT/EN) -->
+            <div id="g-faq-box"></div>
           </section>
         </div>
       </article>
