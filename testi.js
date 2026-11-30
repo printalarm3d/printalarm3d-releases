@@ -55,8 +55,8 @@
 
   const EN = {
     // pagina principale
-    page_title: "PrintAlarm 3D: scheduled print and delayed print start for Bambu Lab, on Mac",
-    page_desc: "Scheduled print for Bambu Lab: choose the time, press Send in Bambu Studio and the printer starts on its own. A delayed print start and print timer for Mac.",
+    page_title: "PrintAlarm 3D: schedule your Bambu Lab prints on Mac",
+    page_desc: "Pick a time, hit Send and the printer starts on its own, no need to keep your Mac on. No LAN-only or Developer Mode needed.",
     claim: `Your Bambu${NB}Lab prints start at${NB}the${NB}time you choose.`,
     sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own,<br>even if the computer doesn't${NB}stay${NB}on.`,
     download: "Download for Mac",
@@ -65,7 +65,7 @@
     copy_link: "Copy link",
     link_copied: "Link copied",
     dl_note: `macOS${NB}11 or later`,
-    shot_alt: "The PrintAlarm 3D window: start at 07:30 and the OK button",
+    shot_alt: "PrintAlarm 3D app window on Mac",
     how_title: "How to use it",
     not_affiliated: `PrintAlarm 3D is an independent app, not${NB}affiliated${NB}with${NB}Bambu${NB}Lab.`,
     legal_link: "Legal & privacy",
