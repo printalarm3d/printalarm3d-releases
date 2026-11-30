@@ -1,0 +1,5 @@
+# PrintAlarm 3D
+User-agent: *
+Allow: /
+
+Sitemap: https://printalarm3d.deroarts.com/sitemap.xml

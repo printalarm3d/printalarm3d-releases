@@ -99,7 +99,7 @@
 
   function setUrl() {
     const u = new URL(location.href);
-    u.searchParams.set("lang", lang());
+    u.searchParams.delete("lang"); // la lingua è la pagina stessa (it nella radice, en in en/)
     if (current && app.dataset.view === "chat") u.searchParams.set("chat", current.id); else u.searchParams.delete("chat");
     history.replaceState(null, "", u);
   }

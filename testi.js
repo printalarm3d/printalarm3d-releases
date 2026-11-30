@@ -1,6 +1,9 @@
 // Testi del sito di PrintAlarm 3D.
 // L'italiano è scritto direttamente nelle pagine HTML (attributi data-t…); qui c'è l'inglese.
-// Lingua: ?lang=it|en nell'indirizzo, altrimenti quella del browser. Niente cookie.
+// Dal 30/11/2026 (SEO) ogni lingua ha le sue pagine: italiano nella radice, inglese in en/, scritte da
+// scripts/sito-statico.mjs con i testi già dentro (questo file gli dà l'inglese e i testi comuni).
+// Qui, nella pagina: il pulsante IT | EN porta all'altra lingua e, se il browser è in un'altra lingua,
+// una riga in cima lo suggerisce (niente rimandi automatici). Niente cookie.
 // Tema chiaro/scuro: scuro di partenza (Dero, 27/11), oppure quello scelto col pulsante sole/luna,
 // che il browser ricorda (memoria del browser, voce «pa3d-tema», solo su questo dispositivo). Lo
 // applica già lo script in testa a ogni pagina, prima di disegnarla; qui il pulsante.
@@ -52,8 +55,8 @@
 
   const EN = {
     // pagina principale
-    page_title: "PrintAlarm 3D — your Bambu Lab prints start at the time you choose",
-    page_desc: "Mac app: your Bambu Lab prints start at the time you choose, even if the computer doesn't stay on.",
+    page_title: "PrintAlarm 3D: scheduled print and delayed print start for Bambu Lab, on Mac",
+    page_desc: "Scheduled print for Bambu Lab: choose the time, press Send in Bambu Studio and the printer starts on its own. A delayed print start and print timer for Mac.",
     claim: `Your Bambu${NB}Lab prints start at${NB}the${NB}time you choose.`,
     sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own,<br>even if the computer doesn't${NB}stay${NB}on.`,
     download: "Download for Mac",
@@ -71,8 +74,8 @@
     cb_text: `Ideas, feedback and questions about PrintAlarm${NB}3D.<br>Read what others write and${NB}have${NB}your${NB}say.`,
     cb_go: "Go to the Community",
     // pagina Community (chat)
-    c_page_title: "Community — PrintAlarm 3D",
-    c_page_desc: "Ideas, feedback and questions about PrintAlarm 3D: read the community and join in with your GitHub account.",
+    c_page_title: "Guide, FAQ and Community — PrintAlarm 3D",
+    c_page_desc: "How to make a scheduled print with Bambu Lab and Bambu Studio on Mac: guide, FAQ about the print timer and delayed print start, and the PrintAlarm 3D Community.",
     c_title: "Community",
     c_sub: "To write, sign in with GitHub.",
     c_chats: "Chats",
@@ -113,6 +116,7 @@
 
     // note legali (stesso testo dell'app, più la parte sul sito)
     legal_page_title: "Legal & privacy — PrintAlarm 3D",
+    legal_page_desc: "Legal notes and privacy for PrintAlarm 3D, the Mac app for scheduled prints with Bambu Studio: what data it uses, trademarks, compatibility and contact.",
     legal_title: "Legal & privacy",
     l_app_t: "What the app does",
     l_app_d: "<p>After you load your project in Bambu Studio and slice it, when you choose a time PrintAlarm 3D adds a wait at the start of the print file created by the slice: the printer receives the file, waits and starts at the chosen time. The wait is removed from the Bambu Studio file three minutes after Send (so a second send also starts at the chosen time), or earlier if you cancel, if the time passes or if you quit the app. If you don't choose a time, the app touches nothing.</p><p>PrintAlarm 3D does not talk to the printer and does not change printer, Bambu Studio or computer settings.</p>",
@@ -134,57 +138,29 @@
     l_lic_d: "<p>© 2026 Davide De Rose – DeroArts. All rights reserved. Copying, modifying or redistributing is not allowed.</p><p>Inter typeface © The Inter Project Authors (<a href=\"fonts/Inter-OFL.txt\">SIL Open Font License 1.1</a>). Michroma typeface © The Michroma Project Authors (<a href=\"fonts/Michroma-OFL.txt\">SIL Open Font License 1.1</a>).</p>",
   };
 
-  // L'italiano si prende dalla pagina stessa, una volta sola.
-  const IT = {};
-  const ATTRS = { "data-t-alt": "alt", "data-t-content": "content", "data-t-label": "aria-label", "data-t-placeholder": "placeholder" };
-  const isPlain = (el) => el instanceof SVGElement || el.tagName === "TITLE";
-  document.querySelectorAll("[data-t]").forEach((el) => {
-    IT[el.dataset.t] = isPlain(el) ? el.textContent : el.innerHTML;
-  });
-  Object.assign(IT, COMUNI.it);
-  Object.assign(EN, COMUNI.en);
-  for (const [attr, prop] of Object.entries(ATTRS)) {
-    document.querySelectorAll("[" + attr + "]").forEach((el) => { IT[el.getAttribute(attr)] = el.getAttribute(prop); });
-  }
+  // dati per scripts/sito-statico.mjs (pagine con i testi già dentro, in italiano e in inglese)
+  if (typeof window !== "undefined") window.PA3D_TESTI = { COMUNI, EN };
+  if (typeof document === "undefined") return;
 
-  function pick() {
-    const q = new URLSearchParams(location.search).get("lang");
-    if (q === "it" || q === "en") return q;
-    return /^it\b/i.test(navigator.language || "") ? "it" : "en";
-  }
-
-  function apply(lang) {
-    const T = lang === "en" ? EN : IT;
-    const get = (k) => (T[k] != null ? T[k] : IT[k]);
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-t]").forEach((el) => {
-      const v = get(el.dataset.t);
-      if (isPlain(el)) el.textContent = v; else el.innerHTML = v;
-    });
-    for (const [attr, prop] of Object.entries(ATTRS)) {
-      document.querySelectorAll("[" + attr + "]").forEach((el) => el.setAttribute(prop, get(el.getAttribute(attr))));
-    }
-    document.querySelectorAll("img[data-src-en]").forEach((img) => {
-      if (!img.dataset.srcIt) img.dataset.srcIt = img.getAttribute("src");
-      img.src = lang === "en" ? img.dataset.srcEn : img.dataset.srcIt;
-    });
-    // i collegamenti tra le pagine tengono la lingua scelta (e la sezione dopo #)
-    document.querySelectorAll("a[data-keep-lang]").forEach((a) => {
-      const [path, hash] = a.getAttribute("href").split("#");
-      a.href = path.split("?")[0] + "?lang=" + lang + (hash ? "#" + hash : "");
-    });
-    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    // per chi disegna testi suoi nella lingua scelta (domande frequenti: faq.js)
-    document.dispatchEvent(new CustomEvent("pa3d-lingua", { detail: lang }));
-  }
-
-  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-    const lang = b.dataset.lang;
-    history.replaceState(null, "", "?lang=" + lang + location.hash);
-    apply(lang);
+  // IT | EN: l'altra lingua è un'altra pagina; si tengono chat e sezione (?chat=…, #…)
+  const lang = document.documentElement.lang === "en" ? "en" : "it";
+  const qs = () => { const q = new URLSearchParams(location.search); q.delete("lang"); const s = q.toString(); return s ? "?" + s : ""; };
+  document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (a.dataset.lang !== lang) location.href = a.getAttribute("href") + qs() + location.hash;
   }));
-
-  apply(pick());
+  // browser in un'altra lingua (e nessuna lingua scelta nell'indirizzo): una riga in cima porta all'altra
+  // versione. Niente rimandi automatici: i motori di ricerca devono vedere tutte e due le pagine.
+  const other = document.querySelector(`a[data-lang="${lang === "it" ? "en" : "it"}"]`);
+  const browserIt = /^it\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "");
+  if (other && browserIt !== (lang === "it") && !new URLSearchParams(location.search).has("lang")) {
+    const hint = document.createElement("a");
+    hint.className = "lang-hint";
+    hint.lang = lang === "it" ? "en" : "it";
+    hint.href = other.getAttribute("href") + qs() + location.hash;
+    hint.textContent = lang === "it" ? "This page is also in English →" : "Questa pagina è anche in italiano →";
+    document.body.prepend(hint);
+  }
 
   // Tema: il pulsante sole/luna passa da chiaro a scuro e il browser ricorda la scelta (senza una
   // scelta: scuro). Evento «pa3d-tema» per giscus; colore della barra del browser sul telefono.

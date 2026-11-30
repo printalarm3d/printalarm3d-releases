@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script>/* indirizzo ufficiale https://printalarm3d.deroarts.com (Cloudflare Pages, dal 29/11/2026): la copia su GitHub Pages e
+   quelle di Cloudflare (*.pages.dev) rimandano qui; latest.json, controllo.txt e moderazione.txt restano su tutte */
+(function(){var h=location.hostname;if(h==="printalarm3d.github.io"||/\.pages\.dev$/.test(h))location.replace("https://printalarm3d.deroarts.com"+location.pathname.replace(/^\/printalarm3d-releases/,"")+location.search+location.hash)})();</script>
+<!-- seo: scritto da scripts/sito-statico.mjs, non modificare a mano -->
+<script>/* ?lang=… (link dell'app, indirizzi di prima): la pagina nella lingua chiesta, con chat e sezione */
+(function(){var q=new URLSearchParams(location.search),l=q.get("lang");if((l==="it"||l==="en")&&l!==document.documentElement.lang){q.delete("lang");var s=q.toString();location.replace("../community.html"+(s?"?"+s:"")+location.hash)}})();</script>
+<link rel="canonical" href="https://printalarm3d.deroarts.com/en/community">
+<link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/community">
+<link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/community">
+<link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/community">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrintAlarm 3D">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:url" content="https://printalarm3d.deroarts.com/en/community">
+<meta property="og:title" content="Guide, FAQ and Community — PrintAlarm 3D">
+<meta property="og:description" content="How to make a scheduled print with Bambu Lab and Bambu Studio on Mac: guide, FAQ about the print timer and delayed print start, and the PrintAlarm 3D Community.">
+<meta property="og:image" content="https://printalarm3d.deroarts.com/img/anteprima-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrintAlarm 3D, Mac app: “Your prints start at the time you choose.” and the app window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guide, FAQ and Community — PrintAlarm 3D">
+<meta name="twitter:description" content="How to make a scheduled print with Bambu Lab and Bambu Studio on Mac: guide, FAQ about the print timer and delayed print start, and the PrintAlarm 3D Community.">
+<meta name="twitter:image" content="https://printalarm3d.deroarts.com/img/anteprima-en.png">
+<meta name="twitter:image:alt" content="PrintAlarm 3D, Mac app: “Your prints start at the time you choose.” and the app window">
+<!-- /seo -->
+<title data-t="c_page_title">Guide, FAQ and Community — PrintAlarm 3D</title>
+<meta name="description" data-t-content="c_page_desc" content="How to make a scheduled print with Bambu Lab and Bambu Studio on Mac: guide, FAQ about the print timer and delayed print start, and the PrintAlarm 3D Community.">
+<meta name="theme-color" content="#1e1f22">
+<meta name="color-scheme" content="dark light">
+<script>/* tema: quello scelto col pulsante (memoria del browser), altrimenti scuro; prima di disegnare */
+(function(){var t=null;try{t=localStorage.getItem("pa3d-tema")}catch(e){}
+if(t!=="light"&&t!=="dark")t="dark";
+document.documentElement.setAttribute("data-theme",t);
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#1e1f22":"#ffffff"})();</script>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../img/favicon-512.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../testi.js" defer></script>
+<script src="../community.js" defer></script>
+<script src="../faq.js" defer></script>
+</head>
+<body class="chat-page">
+<header class="top wrap">
+  <a class="brand" href="./" data-keep-lang>
+    <span class="wordmark">PrintAlarm <span>3D</span></span>
+  </a>
+  <div class="top-right">
+    <a class="top-pill" href="./#scarica" data-keep-lang>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>
+      <span data-t="download_app">Download PrintAlarm 3D</span>
+    </a>
+    <button type="button" class="theme-btn" data-t-label="theme_label" aria-label="Light or dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+    </button>
+    <nav class="lang" aria-label="Lingua / Language"><a data-lang="it" href="../community.html" hreflang="it" lang="it">IT</a><a data-lang="en" href="community.html" hreflang="en" lang="en" aria-current="page">EN</a></nav>
+  </div>
+</header>
+
+<!-- Community a chat (community.js): a sinistra l'elenco, a destra la conversazione giscus
+     (GitHub Discussions). Si scorrono solo i messaggi. Su telefono: prima l'elenco, poi la chat. -->
+<main class="chat-app" data-view="list">
+  <aside class="chat-side">
+    <div class="side-head">
+      <h1 data-t="c_title">Community</h1>
+      <!-- solo prima dell'accesso con GitHub (community.js, come «Esci») -->
+      <p class="side-login" data-t="c_sub">To write, sign in with GitHub.</p>
+    </div>
+    <nav class="chat-list" data-t-label="c_chats" aria-label="Chats"></nav>
+    <!-- in fondo: «Scrivici» (messaggio privato a Dero su Sentry, come nell'app, senza account),
+         «Guida» (non è una chat: testo in community.js), poi una linea ed «Esci» (solo dopo l'accesso
+         con GitHub) -->
+    <div class="side-bottom">
+      <button type="button" class="side-write" id="write-open">
+        <span class="chat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
+        <span class="chat-item-text"><strong data-t="w_title">Write to us</strong><small data-t="w_hint">Problem or idea, privately</small></span>
+      </button>
+      <button type="button" class="side-write side-guide" id="guide-open" data-chat="guida"></button>
+      <button type="button" class="side-signout" hidden>
+        <span class="chat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/></svg></span>
+        <span class="chat-item-text"><strong data-t="c_signout">Sign out</strong><small data-t="c_signout_hint">Disconnect your GitHub account</small></span>
+      </button>
+    </div>
+    <noscript><p class="side-note"><a href="https://github.com/printalarm3d/printalarm3d-releases/discussions">GitHub Discussions</a></p></noscript>
+  </aside>
+
+  <section class="chat-pane">
+    <div class="chat-head">
+      <button type="button" class="chat-back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span data-t="c_back">Chats</span>
+      </button>
+      <span class="chat-icon" aria-hidden="true"></span>
+      <div class="chat-title"><strong id="chat-name"></strong><span id="chat-desc"></span></div>
+    </div>
+    <div class="chat-scroll" id="chat-scroll">
+      <div class="giscus"></div>
+      <!-- GUIDA: voce in fondo alla barra (sotto «Scrivici»), si apre qui al posto della chat. Schede
+           a tutta larghezza (style.css: 1, 2 o 3 colonne secondo lo spazio). I testi in comune con la
+           pagina principale (passi, installazione, cosa serve, nota sulla stampante riservata) arrivano
+           da testi.js (COMUNI): qui solo il segnaposto. Gli altri: italiano qui, inglese in testi.js. -->
+      <article class="guide" id="guide" hidden>
+        <div class="g-grid">
+          <section class="g-sec" id="g-installazione">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span><span data-t="install_title">Install</span></h2>
+            <ol class="g-num"><li data-t="i1">Open the downloaded file and drag <b>PrintAlarm 3D</b> to <b>Applications</b>.</li><li data-t="i2">Open the app. The first time, your Mac blocks it: press <b>Done</b>.</li><li data-t="i3">Go to <b>System Settings › Privacy &amp; Security</b>, press <b>Open Anyway</b> at the bottom and confirm with your Mac password.</li></ol>
+            <p class="g-note" data-t="install_note">Only needed the first time.</p>
+          </section>
+          <section class="g-sec" id="g-cosa-serve">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9.5l1.6 1.6L14.5 7.5"/><path d="M9 15.5h6"/></svg></span><span data-t="req_title">What you need</span></h2>
+            <ul class="g-dots"><li data-t="r1">A Mac with macOS 11 or later</li><li data-t="r2">Bambu Studio</li><li data-t="r3">A Bambu Lab printer in normal (cloud) mode</li></ul>
+          </section>
+          <section class="g-sec" id="g-primo-avvio">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7.5 6.3a7 7 0 1 0 9 0"/></svg></span><span data-t="g_first_t">First launch</span></h2>
+            <ul class="g-dots">
+              <li data-t="g_first_1">The first time you open it, the app shows you how it works in a few steps.</li>
+              <li data-t="g_first_2">It suggests opening it when the computer starts: that way it's always ready when you open Bambu Studio.</li>
+              <li data-t="g_first_3">It asks whether to send the technical details of errors automatically: no file names, prints or personal data. You can change this in Settings.</li>
+              <li data-t="g_first_4">The window stays on top, next to Bambu Studio. If you close it, reopen it from the PrintAlarm 3D icon in the menu bar at the top.</li>
+            </ul>
+          </section>
+          <section class="g-sec g-wide g-plan" id="g-programmare">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span data-t="g_plan_t">Schedule a print</span></h2>
+            <ol class="g-steps">
+              <li><span class="num">1</span><div><h3 data-t="s1_t">Slice</h3><p data-t="s1_d">Open PrintAlarm 3D, or keep it open. In Bambu Studio, load your project and slice it.</p></div></li>
+              <li><span class="num">2</span><div><h3 data-t="s2_t">Choose the time</h3><p data-t="s2_d">Choose the time you like and press OK.</p></div></li>
+              <li><span class="num">3</span><div><h3 data-t="s3_t">Print</h3><p data-t="s3_d">In Bambu Studio, press Print plate and then Send, with your usual settings. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.</p></div></li>
+            </ol>
+            <ul class="g-dots g-cols">
+              <li data-t="g_plan_modes">You can choose “Start at” (an exact time), “Start in” (how long from now) or “Done by” (when you want it finished).</li>
+              <li data-t="g_plan_ready">Press Send once the app says “Ready”: if you send it earlier, the print starts right away.</li>
+            </ul>
+          </section>
+          <section class="g-sec" id="g-annullare">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span data-t="g_cancel_t">Cancel</span></h2>
+            <ul class="g-dots">
+              <li data-t="g_cancel_1">Before sending: press “Cancel time” in the app.</li>
+              <li data-t="g_cancel_2">After sending, the print is already on the printer: to cancel it, stop it from Bambu Handy, Bambu Studio or the printer.</li>
+              <li data-t="g_cancel_3">PrintAlarm 3D isn't connected to the printer: it shows the times estimated by Bambu Studio and doesn't see pauses or cancellations made from the printer or Bambu Handy.</li>
+            </ul>
+          </section>
+          <section class="g-sec g-warn" id="g-avvisi">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4"/><path d="M12 16.8v.1"/></svg></span><span data-t="g_warn_t">Important notes</span></h2>
+            <ul class="g-dots g-cols">
+              <li data-t="g_warn_power">Leave the printer on: standby is fine, just don't use the power switch.</li>
+              <li data-t="g_warn_plate">At start time the build plate must be empty.</li>
+              <li data-t="tip">Until it starts, the printer is reserved for the scheduled print.<br>If you need it sooner, cancel it from the printer or Bambu Handy.</li>
+              <li data-t="g_warn_busy">During the wait the printer shows as busy and doesn't accept other jobs: if you send another one, Bambu Studio blocks it by itself with “The printer is busy on other print job”.</li>
+              <li data-t="g_warn_outage">If the power goes out during the wait, check the printer before scheduling again.</li>
+              <li data-t="g_warn_light">During the wait the chamber light stays on: you can turn it off from Bambu Handy. The print still starts at the chosen time, and the printer turns the light back on by itself when it starts. When you turn it off, the printer warns that AI monitoring isn't guaranteed without light: that's normal.</li>
+            </ul>
+          </section>
+          <section class="g-sec g-wide" id="g-domande">
+            <h2><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2-2.2 3.4"/><path d="M12 16.6v.1"/></svg></span><span data-t="g_faq_t">FAQ</span></h2>
+            <!-- domande frequenti con ricerca: contenuto, ricerca e disegno in faq.js (un solo file, IT/EN) -->
+            <div id="g-faq-box" data-lang="en"><!--faq--><label class="g-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="g-faq-q" autocomplete="off" spellcheck="false" placeholder="Search the questions" aria-label="Search the questions"></label><div class="g-faq-group"><h3 class="g-faq-gt">Installation</h3><div class="g-faqs"><details class="g-faq" data-text="which macs does it work on? on macs with macos 11 or later, with apple chips or intel, with bambu studio for mac. we tested it live on macs with apple chips. there is no windows version for now."><summary><h4>Which Macs does it work on?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>On Macs with macOS 11 or later, with Apple chips or Intel, with Bambu Studio for Mac. We tested it live on Macs with Apple chips. There is no Windows version for now.</p></details><details class="g-faq" data-text="how do i install it? open the downloaded .dmg file and drag printalarm 3d onto the applications folder in its window. then always open it from applications, not from the .dmg window. the steps are also in install."><summary><h4>How do I install it?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Open the downloaded .dmg file and drag PrintAlarm 3D onto the Applications folder in its window. Then always open it from Applications, not from the .dmg window. The steps are also in <a href="#g-installazione" data-faq-goto="g-installazione">Install</a>.</p></details><details class="g-faq" data-text="macos won t open it or says the developer can t be verified. it only happens the first time. press  done , then go to  system settings → privacy &amp; security , scroll down, press  open anyway  and confirm with your mac password."><summary><h4>macOS won't open it or says the developer can't be verified.</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>It only happens the first time. Press “Done”, then go to <b>System Settings → Privacy & Security</b>, scroll down, press <b>Open Anyway</b> and confirm with your Mac password.</p></details><details class="g-faq" data-text="i closed the window: where do i find it? from the printalarm 3d icon in the menu bar, at the top right:  open printalarm 3d ."><summary><h4>I closed the window: where do I find it?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>From the PrintAlarm 3D icon in the menu bar, at the top right: “Open PrintAlarm 3D”.</p></details><details class="g-faq" data-text="does it open by itself when i turn on the mac? yes, if you turn on  open when the computer starts  in the app s settings. we recommend it: that way it s always ready when you open bambu studio."><summary><h4>Does it open by itself when I turn on the Mac?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes, if you turn on “Open when the computer starts” in the app's Settings. We recommend it: that way it's always ready when you open Bambu Studio.</p></details><details class="g-faq" data-text="how do i update the app? when a new version comes out the app offers it to you: press  update , it installs in a few seconds and reopens by itself. settings also has  check for updates ."><summary><h4>How do I update the app?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>When a new version comes out the app offers it to you: press “Update”, it installs in a few seconds and reopens by itself. Settings also has “Check for updates”.</p></details></div></div><div class="g-faq-group"><h3 class="g-faq-gt">Scheduling a print</h3><div class="g-faqs"><details class="g-faq" data-text="which printers does it work with? with bambu lab printers used with bambu studio in normal (cloud) mode: no lan or developer mode, no settings to change. we tested it live on the x2d; for the other models we checked the official bambu studio profiles. if something doesn t work, write to us."><summary><h4>Which printers does it work with?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>With Bambu Lab printers used with Bambu Studio in normal (cloud) mode: no LAN or developer mode, no settings to change. We tested it live on the X2D; for the other models we checked the official Bambu Studio profiles. If something doesn't work, <a href="#" data-faq-write>write to us</a>.</p></details><details class="g-faq" data-text="does it work with orcaslicer or bambu handy? you need bambu studio for mac: orcaslicer is not supported. bambu handy isn t needed to schedule, but you can use it to watch the printer, turn off the light or cancel the print."><summary><h4>Does it work with OrcaSlicer or Bambu Handy?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>You need Bambu Studio for Mac: OrcaSlicer is not supported. Bambu Handy isn't needed to schedule, but you can use it to watch the printer, turn off the light or cancel the print.</p></details><details class="g-faq" data-text="in what order do i do things? slice in bambu studio → in printalarm 3d choose the time and press ok → wait for  ready  → in bambu studio press print plate and then send. if you press send before  ready , the print starts right away and the app marks it  sent without the wait . see also schedule a print."><summary><h4>In what order do I do things?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Slice in Bambu Studio → in PrintAlarm 3D choose the time and press OK → wait for “Ready” → in Bambu Studio press Print plate and then Send. If you press Send before “Ready”, the print starts right away and the app marks it “Sent without the wait”. See also <a href="#g-programmare" data-faq-goto="g-programmare">Schedule a print</a>.</p></details><details class="g-faq" data-text="how far ahead can i schedule? with  start in  up to 99 hours and 59 minutes. with  start at  and  done by  the app takes the first time that hour comes round; with the day next to the time (today, tomorrow…) you can move it by one day."><summary><h4>How far ahead can I schedule?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>With “Start in” up to 99 hours and 59 minutes. With “Start at” and “Done by” the app takes the first time that hour comes round; with the day next to the time (today, tomorrow…) you can move it by one day.</p></details><details class="g-faq" data-text="after send, can i turn off the computer or put it to sleep? yes: the print is already on the printer, which starts by itself at the chosen time. the printer, though, must stay on (standby is fine): see important notes."><summary><h4>After Send, can I turn off the computer or put it to sleep?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes: the print is already on the printer, which starts by itself at the chosen time. The printer, though, must stay on (standby is fine): see <a href="#g-avvisi" data-faq-goto="g-avvisi">Important notes</a>.</p></details><details class="g-faq" data-text="does the printer heat up or use power while waiting? it doesn t heat up: bed, nozzles and chamber stay off until the start time. it stays on as in standby, with the chamber light on (you can turn it off from bambu handy)."><summary><h4>Does the printer heat up or use power while waiting?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>It doesn't heat up: bed, nozzles and chamber stay off until the start time. It stays on as in standby, with the chamber light on (you can turn it off from Bambu Handy).</p></details><details class="g-faq" data-text="can i send another print while it s waiting? no: while waiting the printer shows as busy and bambu studio blocks the send. if you need it sooner, cancel the scheduled print from the printer or bambu handy."><summary><h4>Can I send another print while it's waiting?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>No: while waiting the printer shows as busy and Bambu Studio blocks the send. If you need it sooner, cancel the scheduled print from the printer or Bambu Handy.</p></details><details class="g-faq" data-text="i changed my mind about the time. before send: press  cancel time  and choose another one. after send: cancel the job from the printer, bambu handy or bambu studio; then, if the project is still open in bambu studio, use  schedule again , otherwise slice again."><summary><h4>I changed my mind about the time.</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Before Send: press “Cancel time” and choose another one. After Send: cancel the job from the printer, Bambu Handy or Bambu Studio; then, if the project is still open in Bambu Studio, use “Schedule again”, otherwise slice again.</p></details><details class="g-faq" data-text="what does  schedule again  do? it puts a print from the list (scheduled or history) back to be scheduled without slicing again, as long as that project is still open in bambu studio with the same slice. choose the new time, then print plate and send as usual. if you closed it or sliced again, schedule it from scratch."><summary><h4>What does “Schedule again” do?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>It puts a print from the list (Scheduled or History) back to be scheduled without slicing again, as long as that project is still open in Bambu Studio with the same slice. Choose the new time, then Print plate and Send as usual. If you closed it or sliced again, schedule it from scratch.</p></details><details class="g-faq" data-text="does the app tell me when the print starts? no: the app isn t connected to the printer and doesn t see the start. for alerts use bambu handy notifications."><summary><h4>Does the app tell me when the print starts?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>No: the app isn't connected to the printer and doesn't see the start. For alerts use Bambu Handy notifications.</p></details></div></div><div class="g-faq-group"><h3 class="g-faq-gt">Free trial, license and payment</h3><div class="g-faqs"><details class="g-faq" data-text="how many free prints do i get? 5 on each mac, counted when you press send: a time chosen but never sent doesn t count, nor does a print  sent without the wait . from the third print the app shows how many are left. reinstalling the app doesn t reset them."><summary><h4>How many free prints do I get?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>5 on each Mac, counted when you press Send: a time chosen but never sent doesn't count, nor does a print “Sent without the wait”. From the third print the app shows how many are left. Reinstalling the app doesn't reset them.</p></details><details class="g-faq" data-text="how much does it cost? €8.90 a year, vat included (launch price). the subscription renews every year and you can cancel it whenever you like."><summary><h4>How much does it cost?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>€8.90 a year, VAT included (launch price). The subscription renews every year and you can cancel it whenever you like.</p></details><details class="g-faq" data-text="how do i pay? on polar s secure checkout page (polar sells printalarm 3d for us): card, apple pay or google pay. paypal and bank transfer aren t available."><summary><h4>How do I pay?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>On Polar's secure checkout page (Polar sells PrintAlarm 3D for us): card, Apple Pay or Google Pay. PayPal and bank transfer aren't available.</p></details><details class="g-faq" data-text="my bank asks for a confirmation but it doesn t arrive. it s a check by your bank: open your bank s app to approve the payment, or try again with another card, apple pay or google pay."><summary><h4>My bank asks for a confirmation but it doesn't arrive.</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>It's a check by your bank: open your bank's app to approve the payment, or try again with another card, Apple Pay or Google Pay.</p></details><details class="g-faq" data-text="where do i find the license key? on the page that opens after payment, or in the polar customer portal, from the  access purchase  button in your purchase email (the email doesn t contain the key). in printalarm 3d press  enter key , paste it and press  activate . no need to keep it: the app remembers it."><summary><h4>Where do I find the license key?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>On the page that opens after payment, or in the <a href="https://polar.sh/printalarm-3d/portal" target="_blank" rel="noopener">Polar customer portal</a>, from the “Access purchase” button in your purchase email (the email doesn't contain the key). In PrintAlarm 3D press “Enter key”, paste it and press “Activate”. No need to keep it: the app remembers it.</p></details><details class="g-faq" data-text="polar s emails are in english: is that normal? yes, polar sends them in english."><summary><h4>Polar's emails are in English: is that normal?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes, Polar sends them in English.</p></details><details class="g-faq" data-text="i have two macs. a license works on one mac at a time. to use printalarm 3d on two macs at once you need two licenses; otherwise you can move it from one mac to the other."><summary><h4>I have two Macs.</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>A license works on one Mac at a time. To use PrintAlarm 3D on two Macs at once you need two licenses; otherwise you can move it from one Mac to the other.</p></details><details class="g-faq" data-text="how do i move the license to another mac? on the old mac: settings →  deactivate on this mac . on the new one:  enter key . if the old mac no longer works, in the polar customer portal remove the old mac under  activations , then enter the key on the new one."><summary><h4>How do I move the license to another Mac?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>On the old Mac: Settings → “Deactivate on this Mac”. On the new one: “Enter key”. If the old Mac no longer works, in the <a href="https://polar.sh/printalarm-3d/portal" target="_blank" rel="noopener">Polar customer portal</a> remove the old Mac under “Activations”, then enter the key on the new one.</p></details><details class="g-faq" data-text="i pressed  rotate  or my key no longer works.  rotate , in the polar customer portal, changes the key: the old one stops working right away. copy the new key from the portal and enter it with  enter key . if the app says the key is already active on another mac, remove this mac under  activations  in the portal and enter it again. if your subscription has ended instead, renew it from the portal."><summary><h4>I pressed “Rotate” or my key no longer works.</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>“Rotate”, in the <a href="https://polar.sh/printalarm-3d/portal" target="_blank" rel="noopener">Polar customer portal</a>, changes the key: the old one stops working right away. Copy the new key from the portal and enter it with “Enter key”. If the app says the key is already active on another Mac, remove this Mac under “Activations” in the portal and enter it again. If your subscription has ended instead, renew it from the portal.</p></details><details class="g-faq" data-text="does it work without internet? yes. with a license it works for up to 7 days without internet; then the app asks you to connect so it can check it."><summary><h4>Does it work without internet?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes. With a license it works for up to 7 days without internet; then the app asks you to connect so it can check it.</p></details><details class="g-faq" data-text="how do i cancel? cancel the subscription in the polar customer portal. the license stays active until the end of the year you ve already paid for."><summary><h4>How do I cancel?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Cancel the subscription in the <a href="https://polar.sh/printalarm-3d/portal" target="_blank" rel="noopener">Polar customer portal</a>. The license stays active until the end of the year you've already paid for.</p></details><details class="g-faq" data-text="can i get a refund? write to us or email  printalarm3d@gmail.com  and we ll sort it out together. payment is handled by polar, which also issues any refunds."><summary><h4>Can I get a refund?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><a href="#" data-faq-write>Write to us</a> or email <a href="mailto:printalarm3d@gmail.com">printalarm3d@gmail.com</a> and we'll sort it out together. Payment is handled by Polar, which also issues any refunds.</p></details><details class="g-faq" data-text="i need an invoice. the invoice is attached to polar s purchase email. if you re buying for a business, say so on the checkout page with the business details."><summary><h4>I need an invoice.</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>The invoice is attached to Polar's purchase email. If you're buying for a business, say so on the checkout page with the business details.</p></details></div></div><div class="g-faq-group"><h3 class="g-faq-gt">Privacy and help</h3><div class="g-faqs"><details class="g-faq" data-text="what data does the app send? to count the 5 free prints it sends a code for your mac, computed so that it can t be traced back to the mac, with no name, email or other data of yours. with a license, the same code goes to polar together with the key. technical error data is sent only if you allow it. details in legal &amp; privacy."><summary><h4>What data does the app send?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>To count the 5 free prints it sends a code for your Mac, computed so that it can't be traced back to the Mac, with no name, email or other data of yours. With a license, the same code goes to Polar together with the key. Technical error data is sent only if you allow it. Details in <a href="note-legali.html" target="_blank" rel="noopener">Legal &amp; privacy</a>.</p></details><details class="g-faq" data-text="how do i uninstall it? first, in settings, press  deactivate on this mac  (this frees the license) and close the app with  quit . then drag printalarm 3d from applications to the trash."><summary><h4>How do I uninstall it?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>First, in Settings, press “Deactivate on this Mac” (this frees the license) and close the app with “Quit”. Then drag PrintAlarm 3D from Applications to the Trash.</p></details><details class="g-faq" data-text="i have a problem or an idea: where do i write? privately with  write to us , or in the community chats ( questions &amp; help ,  ideas &amp; requests ). the chats are public: don t share personal data."><summary><h4>I have a problem or an idea: where do I write?</h4><svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Privately with <a href="#" data-faq-write>“Write to us”</a>, or in the Community chats (“Questions &amp; help”, “Ideas &amp; requests”). The chats are public: don't share personal data.</p></details></div></div><p class="g-faq-none" hidden>No questions found. Try other words or <a href="#" data-faq-write>write to us</a>.</p><!--/faq--></div>
+          </section>
+        </div>
+      </article>
+    </div>
+    <button type="button" class="chat-jump" id="chat-jump" hidden data-t-label="c_jump" aria-label="Latest messages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+    </button>
+    <p class="chat-note" data-t="c_note">Chats are public: don't share personal data.</p>
+  </section>
+</main>
+
+<!-- modulo «Scrivici» (scrivici.js lo carica solo all'apertura) -->
+<dialog class="write" id="write" aria-labelledby="write-title">
+  <form class="write-card" method="dialog" novalidate>
+    <div class="write-head">
+      <h2 id="write-title" data-t="w_title">Write to us</h2>
+      <button type="button" class="write-close" id="write-close" data-t-label="w_close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="seg" role="radiogroup" data-t-label="w_kind" aria-label="Message type">
+      <button type="button" role="radio" data-kind="problema" aria-checked="true" data-t="w_problem">Problem</button>
+      <button type="button" role="radio" data-kind="idea" aria-checked="false" data-t="w_idea">Idea</button>
+    </div>
+    <textarea id="write-text" rows="5" maxlength="2000" required placeholder="Cosa è successo? Bastano due righe."></textarea>
+    <input id="write-email" type="email" maxlength="200" autocomplete="email" data-t-placeholder="w_email" placeholder="Your email (optional, so we can reply)">
+    <!-- trappola per i programmi automatici: invisibile alle persone (scrivici.js) -->
+    <input class="write-hp" id="write-site" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="write-note"><span data-t="w_note">Only we receive it, it's not public.</span> <a href="note-legali.html#sito" target="_blank" rel="noopener" data-keep-lang>Privacy</a></p>
+    <p class="write-msg" id="write-msg" role="status" hidden></p>
+    <button type="button" class="btn write-send" id="write-send">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <span data-t="w_send">Send</span>
+    </button>
+  </form>
+</dialog>
+
+<footer class="chat-foot">
+  <a class="foot-dero" href="https://www.deroarts.com" target="_blank" rel="noopener" title="www.deroarts.com"><img class="logo-light" src="../img/deroarts.svg" alt="DeroArts" width="60" height="13"><img class="logo-dark" src="../img/deroarts-scuro.svg" alt="DeroArts" width="60" height="13"></a>
+</footer>
+</body>
+</html>

@@ -267,50 +267,50 @@
   };
   const POLAR = "https://polar.sh/printalarm-3d/portal";
 
-  if (typeof window !== "undefined") window.PA3D_FAQ = { FAQ, UI };
-  if (typeof document === "undefined") return;
-  const box = document.getElementById("g-faq-box");
-  if (!box) return;
-
-  const lang = () => (document.documentElement.lang === "en" ? "en" : "it");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // [[tipo|testo]] → collegamento
-  function links(html, l) {
+  // [[tipo|testo]] → collegamento (le Note legali nella stessa lingua: stessa cartella)
+  function links(html) {
     return html.replace(/\[\[([a-z]+)(?::([a-z0-9-]+))?\|([^\]]+)\]\]/g, (_, kind, arg, text) => {
       if (kind === "guida") return `<a href="#${arg}" data-faq-goto="${arg}">${text}</a>`;
       if (kind === "scrivici") return `<a href="#" data-faq-write>${text}</a>`;
-      if (kind === "legali") return `<a href="note-legali.html?lang=${l}" target="_blank" rel="noopener">${text}</a>`;
+      if (kind === "legali") return `<a href="note-legali.html" target="_blank" rel="noopener">${text}</a>`;
       if (kind === "polar") return `<a href="${POLAR}" target="_blank" rel="noopener">${text}</a>`;
       return text;
     });
   }
   // testo per la ricerca: senza collegamenti, tag, maiuscole e accenti
   const plain = (s) => s.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&");
-  const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[«»“”"'’]/g, " ").toLowerCase();
+  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[«»“”"'’]/g, " ").toLowerCase();
 
   const chev = `<svg class="g-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
   const lens = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>`;
-  let input, groups = [], none;
-
-  function render() {
-    const l = lang(), u = UI[l], q = input ? input.value : "";
-    box.innerHTML =
-      `<label class="g-search">${lens}<input type="search" id="g-faq-q" autocomplete="off" spellcheck="false" placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"></label>` +
+  /** Le domande in una lingua, già pronte per la pagina: le scrive nelle pagine scripts/sito-statico.mjs
+   *  (così i motori di ricerca le leggono senza eseguire niente) e, se mancano, il browser qui sotto. */
+  function markup(l) {
+    const u = UI[l];
+    return `<label class="g-search">${lens}<input type="search" id="g-faq-q" autocomplete="off" spellcheck="false" placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"></label>` +
       FAQ.map((g) =>
         `<div class="g-faq-group"><h3 class="g-faq-gt">${g[l]}</h3><div class="g-faqs">` +
         g.items.map((it) =>
-          `<details class="g-faq" data-text="${esc(norm(plain(it.q[l] + " " + it.a[l])))}"><summary><h4>${it.q[l]}</h4>${chev}</summary><p>${links(it.a[l], l)}</p></details>`
+          `<details class="g-faq" data-text="${esc(norm(plain(it.q[l] + " " + it.a[l])))}"><summary><h4>${it.q[l]}</h4>${chev}</summary><p>${links(it.a[l])}</p></details>`
         ).join("") + `</div></div>`
       ).join("") +
-      `<p class="g-faq-none" hidden>${links(u.none, l)}</p>`;
-    input = box.querySelector("#g-faq-q");
-    groups = [...box.querySelectorAll(".g-faq-group")];
-    none = box.querySelector(".g-faq-none");
-    input.value = q;
-    input.addEventListener("input", filter);
-    input.addEventListener("keydown", (e) => { if (e.key === "Escape") { input.value = ""; filter(); } });
-    filter();
+      `<p class="g-faq-none" hidden>${links(u.none)}</p>`;
   }
+
+  if (typeof window !== "undefined") window.PA3D_FAQ = { FAQ, UI, markup };
+  if (typeof document === "undefined") return;
+  const box = document.getElementById("g-faq-box");
+  if (!box) return;
+
+  const lang = document.documentElement.lang === "en" ? "en" : "it";
+  // già scritte nella pagina (scripts/sito-statico.mjs) nella sua lingua: si collegano soltanto
+  if (!box.querySelector("#g-faq-q") || box.dataset.lang !== lang) { box.innerHTML = markup(lang); box.dataset.lang = lang; }
+  const input = box.querySelector("#g-faq-q");
+  const groups = [...box.querySelectorAll(".g-faq-group")];
+  const none = box.querySelector(".g-faq-none");
+  input.addEventListener("input", filter);
+  input.addEventListener("keydown", (e) => { if (e.key === "Escape") { input.value = ""; filter(); } });
 
   function filter() {
     const words = norm(input.value).split(/\s+/).filter(Boolean);
@@ -343,6 +343,5 @@
     }
   });
 
-  document.addEventListener("pa3d-lingua", render);
-  render();
+  if (input.value) filter(); // testo rimasto nella casella (pagina tornata indietro)
 })();

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://printalarm3d.deroarts.com/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/"/>
+  </url>
+  <url>
+    <loc>https://printalarm3d.deroarts.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/"/>
+  </url>
+  <url>
+    <loc>https://printalarm3d.deroarts.com/community</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/community"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/community"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/community"/>
+  </url>
+  <url>
+    <loc>https://printalarm3d.deroarts.com/en/community</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/community"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/community"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/community"/>
+  </url>
+  <url>
+    <loc>https://printalarm3d.deroarts.com/note-legali</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/note-legali"/>
+  </url>
+  <url>
+    <loc>https://printalarm3d.deroarts.com/en/note-legali</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/note-legali"/>
+  </url>
+</urlset>

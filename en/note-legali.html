@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* indirizzo ufficiale https://printalarm3d.deroarts.com (Cloudflare Pages, dal 29/11/2026): la copia su GitHub Pages e
+   quelle di Cloudflare (*.pages.dev) rimandano qui; latest.json, controllo.txt e moderazione.txt restano su tutte */
+(function(){var h=location.hostname;if(h==="printalarm3d.github.io"||/\.pages\.dev$/.test(h))location.replace("https://printalarm3d.deroarts.com"+location.pathname.replace(/^\/printalarm3d-releases/,"")+location.search+location.hash)})();</script>
+<!-- seo: scritto da scripts/sito-statico.mjs, non modificare a mano -->
+<script>/* ?lang=… (link dell'app, indirizzi di prima): la pagina nella lingua chiesta, con chat e sezione */
+(function(){var q=new URLSearchParams(location.search),l=q.get("lang");if((l==="it"||l==="en")&&l!==document.documentElement.lang){q.delete("lang");var s=q.toString();location.replace("../note-legali.html"+(s?"?"+s:"")+location.hash)}})();</script>
+<link rel="canonical" href="https://printalarm3d.deroarts.com/en/note-legali">
+<link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/note-legali">
+<link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/note-legali">
+<link rel="alternate" hreflang="x-default" href="https://printalarm3d.deroarts.com/en/note-legali">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrintAlarm 3D">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:url" content="https://printalarm3d.deroarts.com/en/note-legali">
+<meta property="og:title" content="Legal &amp; privacy — PrintAlarm 3D">
+<meta property="og:description" content="Legal notes and privacy for PrintAlarm 3D, the Mac app for scheduled prints with Bambu Studio: what data it uses, trademarks, compatibility and contact.">
+<meta property="og:image" content="https://printalarm3d.deroarts.com/img/anteprima-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrintAlarm 3D, Mac app: “Your prints start at the time you choose.” and the app window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Legal &amp; privacy — PrintAlarm 3D">
+<meta name="twitter:description" content="Legal notes and privacy for PrintAlarm 3D, the Mac app for scheduled prints with Bambu Studio: what data it uses, trademarks, compatibility and contact.">
+<meta name="twitter:image" content="https://printalarm3d.deroarts.com/img/anteprima-en.png">
+<meta name="twitter:image:alt" content="PrintAlarm 3D, Mac app: “Your prints start at the time you choose.” and the app window">
+<!-- /seo -->
+<title data-t="legal_page_title">Legal &amp; privacy — PrintAlarm 3D</title>
+<meta name="description" data-t-content="legal_page_desc" content="Legal notes and privacy for PrintAlarm 3D, the Mac app for scheduled prints with Bambu Studio: what data it uses, trademarks, compatibility and contact.">
+<meta name="theme-color" content="#1e1f22">
+<meta name="color-scheme" content="dark light">
+<script>/* tema: quello scelto col pulsante (memoria del browser), altrimenti scuro; prima di disegnare */
+(function(){var t=null;try{t=localStorage.getItem("pa3d-tema")}catch(e){}
+if(t!=="light"&&t!=="dark")t="dark";
+document.documentElement.setAttribute("data-theme",t);
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#1e1f22":"#ffffff"})();</script>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../img/favicon-512.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../testi.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="./" data-keep-lang>
+    <span class="wordmark">PrintAlarm <span>3D</span></span>
+  </a>
+  <div class="top-right">
+    <!-- «Community» non sta nella barra in alto (Dero, 29/11) -->
+    <button type="button" class="theme-btn" data-t-label="theme_label" aria-label="Light or dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+    </button>
+    <nav class="lang" aria-label="Lingua / Language"><a data-lang="it" href="../note-legali.html" hreflang="it" lang="it">IT</a><a data-lang="en" href="note-legali.html" hreflang="en" lang="en" aria-current="page">EN</a></nav>
+  </div>
+</header>
+
+<!-- Stesso testo delle Note legali dentro l'app (app/ui/i18n.js), più la parte sul sito.
+     Se cambiano nell'app, vanno cambiate anche qui (italiano) e in testi.js (inglese). -->
+<main class="legal">
+  <h1 data-t="legal_title">Legal & privacy</h1>
+
+  <h2 data-t="l_app_t">What the app does</h2>
+  <div data-t="l_app_d"><p>After you load your project in Bambu Studio and slice it, when you choose a time PrintAlarm 3D adds a wait at the start of the print file created by the slice: the printer receives the file, waits and starts at the chosen time. The wait is removed from the Bambu Studio file three minutes after Send (so a second send also starts at the chosen time), or earlier if you cancel, if the time passes or if you quit the app. If you don't choose a time, the app touches nothing.</p><p>PrintAlarm 3D does not talk to the printer and does not change printer, Bambu Studio or computer settings.</p></div>
+
+  <h2 data-t="l_tm_t">Trademarks</h2>
+  <div data-t="l_tm_d"><p>Bambu Lab and Bambu Studio are trademarks of their respective owners. PrintAlarm 3D is an independent app, compatible with Bambu Lab printers: it is not affiliated with or endorsed by Bambu Lab.</p></div>
+
+  <h2 data-t="l_saved_t">Data saved on your computer</h2>
+  <div data-t="l_saved_d"><p>The app's folder keeps: language and preferences, window position, the chosen time and the “Scheduled” list (name, preview and times of each print; of finished prints only the last 3 are kept, for up to 7 days), the license key and the free-print count.</p><p>From Bambu Studio the app only reads the temporary slice files and the file prepared when you press Send, to check the wait. It does not read settings, logs or the printer access code.</p></div>
+
+  <h2 data-t="l_sent_t">Data sent</h2>
+  <div data-t="l_sent_d"><p>Updates and notices: at startup, once an hour and when you open its window (at most every 10 minutes) the app reads from the PrintAlarm 3D website (printalarm3d.deroarts.com, hosted by Cloudflare, Inc.; if it doesn't respond, from its copy on GitHub, GitHub, Inc.) the latest version number and a short notices file, and downloads the update from GitHub only if you press “Update”.</p><p>To count the 5 free prints, the app sends a code for your Mac, computed so that it can't be traced back to the Mac, with no name, email or other data of yours. It is kept only for this purpose, on Cloudflare's servers.</p><p>License: if you enter a key, the app checks it with Polar (Polar Software, Inc.), together with the same Mac code, when you activate or deactivate it and then once a day.</p><p>Errors, only if you agree (Settings › Send errors automatically): when something goes wrong, the app sends Sentry (Functional Software, Inc., data in the European Union) the technical details of the error: app, macOS and Bambu Studio versions, Mac model and the point in the program where it happened. They are used only to find and fix problems.</p><p>Write to us (problem or idea): when you press Send, the app sends Sentry the text you write and the type of message, your email if you enter it (only to reply to you), the same technical details and the app's state (for example whether a time is chosen).</p><p>With these requests Cloudflare, GitHub, Polar and Sentry receive the computer's IP address, as when visiting a website. Nothing else: the app sends no file names, prints or other personal data.</p></div>
+
+  <h2 id="sito" data-t="l_site_t">This website</h2>
+  <div data-t="l_site_d"><p>This website uses no cookies or analytics: fonts and images are hosted on the site itself. It is hosted on Cloudflare Pages (Cloudflare, Inc.) at printalarm3d.deroarts.com, with a copy on GitHub Pages (GitHub, Inc.): they log visitors' IP addresses for security reasons. The app file is downloaded from GitHub. If you choose the light or dark theme, your browser remembers it on this device only.</p><p>The Community page shows GitHub Discussions (GitHub, Inc.) through giscus (giscus.app, a free and open source service): when you open it, giscus and GitHub receive the computer's IP address. No account is needed to read; to write you sign in with GitHub, and the sign-in is stored only in your browser. What you write there is public.</p><p>“Write to us” on the Community page: when you press Send, the site sends Sentry (Functional Software, Inc., data in the European Union) the text you write, the type of message (problem or idea), your email if you enter it (only to reply to you), the page language and the type of browser. Only we receive it and it is not public; Sentry receives the computer's IP address, as when visiting a website. To prevent abuse, your browser remembers only the times of your messages, on this device only.</p></div>
+
+  <h2 data-t="l_use_t">Use</h2>
+  <div data-t="l_use_d"><p>PrintAlarm 3D is in active development: it is improved and updated regularly. It is provided as is and without warranty.</p><p>The app may show notices, ask to be updated to continue, or be paused remotely: while paused it doesn't schedule prints and Bambu Studio prints right away, as usual.</p><p>Times are estimates: the start may vary by a few seconds, the end is the one estimated by Bambu Studio. At start time the printer must be on and the plate clear.</p></div>
+
+  <h2 data-t="l_compat_t">Compatibility</h2>
+  <div data-t="l_compat_d"><p>PrintAlarm 3D is an independent app, not affiliated with Bambu Lab, and it works by relying on the current behavior of Bambu Studio and Bambu Lab printers. Future updates to Bambu Studio, the firmware or Bambu Lab services, beyond our control, could limit or prevent it from working, even permanently. For this reason, continued operation over time is not guaranteed. The app is provided “as is”.</p></div>
+
+  <h2 data-t="l_contact_t">Contact</h2>
+  <div data-t="l_contact_d"><p>For support, questions or requests about your data (for example deleting a message you sent) write to <a href="mailto:printalarm3d@gmail.com">printalarm3d@gmail.com</a>, in English or Italian.</p></div>
+
+  <h2 data-t="l_lic_t">License</h2>
+  <div data-t="l_lic_d"><p>© 2026 Davide De Rose – DeroArts. All rights reserved. Copying, modifying or redistributing is not allowed.</p><p>Inter typeface © The Inter Project Authors (<a href="../fonts/Inter-OFL.txt">SIL Open Font License 1.1</a>). Michroma typeface © The Michroma Project Authors (<a href="../fonts/Michroma-OFL.txt">SIL Open Font License 1.1</a>).</p></div>
+</main>
+
+<footer class="foot wrap">
+  <a class="deroarts" href="https://www.deroarts.com" target="_blank" rel="noopener" title="www.deroarts.com"><img class="logo-light" src="../img/deroarts.svg" alt="DeroArts" width="74" height="16"><img class="logo-dark" src="../img/deroarts-scuro.svg" alt="DeroArts" width="74" height="16"></a>
+</footer>
+</body>
+</html>
