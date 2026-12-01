@@ -61,9 +61,10 @@
     sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own,<br>even if the computer doesn't${NB}stay${NB}on.`,
     download: "Download for Mac",
     download_app: `Download PrintAlarm${NB}3D`, // pulsante in alto nella Community (Dero, 27/11)
-    mobile_msg: "Available for Mac: open this page on your computer",
-    copy_link: "Copy link",
-    link_copied: "Link copied",
+    mobile_msg: `PrintAlarm${NB}3D is${NB}a${NB}Mac${NB}app`,
+    send_link: "Send me the link for my Mac",
+    link_copied: "Link copied: open it on your Mac",
+    link_manual: "Open this link on your Mac:",
     dl_note: `macOS${NB}11 or later`,
     shot_alt: "PrintAlarm 3D app window on Mac",
     how_title: "How to use it",
@@ -178,33 +179,42 @@
     setTheme(t);
   }));
 
-  // Telefono e tablet: "Copia link" copia l'indirizzo di questa pagina (con la lingua scelta),
-  // da aprire poi sul computer.
-  const copyBtn = document.getElementById("copy-link");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const url = location.href.split("#")[0];
+  // Telefono e tablet: «Mandami il link per il Mac» apre la condivisione del telefono (Mail, Messaggi,
+  // Note, AirDrop…) con l'indirizzo di questa pagina nella sua lingua, pulito (canonical: niente
+  // ?fbclid… dei social). Senza condivisione copia il link e lo dice; se nemmeno la copia riesce, lo
+  // mostra da copiare a mano. Niente dati raccolti, nessun servizio esterno.
+  const sendBtn = document.getElementById("send-link");
+  const sendMsg = document.getElementById("send-link-msg");
+  if (sendBtn && sendMsg) {
+    const can = document.querySelector('link[rel="canonical"]');
+    const url = can ? can.href : location.origin + location.pathname;
+    const show = (kind) => {
+      sendMsg.querySelectorAll("[data-msg]").forEach((s) => { s.hidden = s.dataset.msg !== kind; });
+      clearTimeout(sendMsg._t);
+      if (kind === "copied") sendMsg._t = setTimeout(() => show(""), 6000);
+    };
+    sendMsg.querySelector(".send-url").textContent = url.replace(/^https:\/\//, ""); // da scrivere a mano: più corto
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(url); return true; } catch (_) {}
+      // browser senza accesso agli appunti: copia "alla vecchia maniera"
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
       let ok = false;
-      try {
-        await navigator.clipboard.writeText(url);
-        ok = true;
-      } catch (_) {
-        // browser senza accesso agli appunti: copia "alla vecchia maniera"
-        const ta = document.createElement("textarea");
-        ta.value = url;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
-        ta.remove();
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+      return ok;
+    };
+    sendBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: "PrintAlarm 3D", url }); show(""); return; }
+        catch (e) { if (e && e.name === "AbortError") return; } // chiusa senza scegliere: niente
       }
-      if (ok) {
-        copyBtn.classList.add("copied");
-        clearTimeout(copyBtn._t);
-        copyBtn._t = setTimeout(() => copyBtn.classList.remove("copied"), 2500);
-      }
+      show((await copy()) ? "copied" : "manual");
     });
   }
 })();
