@@ -95,13 +95,6 @@
           },
         },
         {
-          q: { it: "Dopo l'Invia il computer deve restare acceso?", en: "After Send, does the computer need to stay on?" },
-          a: {
-            it: `No: non è necessario che il computer rimanga acceso. La stampa è già sulla stampante, che parte da sola all'ora scelta. La stampante invece va lasciata accesa (lo standby va bene): vedi [[guida:g-avvisi|Avvisi importanti]].`,
-            en: `No: your computer doesn't need to stay on. The print is already on the printer, which starts by itself at the chosen time. The printer, though, must stay on (standby is fine): see [[guida:g-avvisi|Important notes]].`,
-          },
-        },
-        {
           q: { it: "Durante l'attesa la stampante si scalda o consuma?", en: "Does the printer heat up or use power while waiting?" },
           a: {
             it: `Non si scalda: piatto, ugelli e camera restano spenti fino all'ora di partenza. Resta accesa come in standby, con la luce interna accesa (puoi spegnerla da Bambu${NB}Handy).`,

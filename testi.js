@@ -21,7 +21,7 @@
       s2_t: `Scegli l'orario`,
       s2_d: `Scegli l'orario che preferisci e premi OK.`,
       s3_t: `Stampa`,
-      s3_d: `In Bambu${NB}Studio premi Stampa e poi Invia, con le tue impostazioni di sempre. Non è necessario che il computer rimanga acceso: la stampante partirà da sola all'ora scelta.`,
+      s3_d: `In Bambu${NB}Studio premi Stampa e poi Invia, con le tue impostazioni di sempre.`,
       tip: `Fino alla partenza la stampante resta riservata alla stampa programmata.<br>Se ti serve prima, annullala dalla stampante o da Bambu${NB}Handy.`,
       install_title: `Installazione`,
       i1: `Apri il file scaricato e trascina <b>PrintAlarm${NB}3D</b> in <b>Applicazioni</b>.`,
@@ -39,7 +39,7 @@
       s2_t: "Choose the time",
       s2_d: "Choose the time you like and press OK.",
       s3_t: "Print",
-      s3_d: `In Bambu${NB}Studio, press Print${NB}plate and then Send, with your usual settings. Your computer doesn't need to stay on: the printer will start by itself at the chosen time.`,
+      s3_d: `In Bambu${NB}Studio, press Print${NB}plate and then Send, with your usual settings.`,
       tip: `Until it starts, the printer is reserved for the scheduled print.<br>If you need it sooner, cancel it from the printer or Bambu${NB}Handy.`,
       install_title: "Install",
       i1: `Open the downloaded file and drag <b>PrintAlarm${NB}3D</b> to <b>Applications</b>.`,
@@ -56,9 +56,9 @@
   const EN = {
     // pagina principale
     page_title: "PrintAlarm 3D: schedule your Bambu Lab prints on Mac",
-    page_desc: "Pick a time, hit Send and the printer starts on its own, no need to keep your Mac on. No LAN-only or Developer Mode needed.",
+    page_desc: "Pick a time, hit Send and the printer starts on its own. No LAN-only or Developer Mode needed.",
     claim: `Your Bambu${NB}Lab prints start at${NB}the${NB}time you choose.`,
-    sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own,<br>even if the computer doesn't${NB}stay${NB}on.`,
+    sub: `Choose the time, press${NB}Send and go to sleep!<br>The printer waits and starts on${NB}its${NB}own.`,
     download: "Download for Mac",
     download_app: `Download PrintAlarm${NB}3D`, // pulsante in alto nella Community (Dero, 27/11)
     mobile_msg: `PrintAlarm${NB}3D is${NB}a${NB}Mac${NB}app`,
