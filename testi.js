@@ -66,6 +66,30 @@
     link_copied: "Link copied: open it on your Mac",
     link_manual: "Open this link on your Mac:",
     dl_note: `macOS${NB}11 or later`,
+    go_link: `How to schedule a Bambu${NB}Lab print to start at a specific time`, // collegamento dalla home alla pagina-guida
+
+    // pagina-guida «stampa a un orario» (fase 4, 11/12/2026; italiano approvato da Dero)
+    go_page_title: "How to schedule a Bambu Lab print to start at a specific time",
+    go_page_desc: "Bambu Studio and Bambu Handy have no scheduled start. Your options, and how to do it from a Mac with PrintAlarm 3D, with the printer in cloud mode.",
+    go_h1: `How to schedule a Bambu${NB}Lab print to start at a specific time`,
+    go_intro: `Bambu${NB}Studio and Bambu${NB}Handy have no option to choose when a print starts. With PrintAlarm${NB}3D, a Mac app, you pick the time after slicing: the printer waits without heating up and starts on${NB}its${NB}own.`,
+    go_how_t: `How to do it with PrintAlarm${NB}3D`,
+    go_qa_t: "Questions and answers",
+    go_q1: `How do I schedule a print to start at a specific time in Bambu${NB}Studio?`,
+    go_a1: `Bambu${NB}Studio has no setting for this: when you press Send, the print starts right away. Bambu${NB}Handy has no scheduled start either (checked in November 2026). With PrintAlarm${NB}3D you pick the time after slicing, then press Print${NB}plate and Send as usual.`,
+    go_q2: "Can I delay the print start?",
+    go_a2: `Yes. In PrintAlarm${NB}3D you can choose the start time (“Start at”), how long to wait (“Start in”) or the time the print should be done (“Done by”). For the end time the app uses the Bambu${NB}Studio estimate.`,
+    go_q3: "Do I need LAN-only mode or Developer Mode?",
+    go_a3: `No. The printer stays in normal cloud mode and Bambu${NB}Handy keeps working as usual. You don't have to change any settings in Bambu${NB}Studio or on the printer.`,
+    go_q4: "What does the printer do while it waits?",
+    go_a4: `It receives the job right away and waits without heating the bed or the nozzle. At the chosen time it starts on its own. Until then the printer is reserved for the scheduled print: if you need it sooner, cancel it from the printer or Bambu${NB}Handy.`,
+    go_q5: "Can I do it without an app, with a pause in the G-code?",
+    go_a5: "Yes. You can add a wait by hand at the start of the G-code. It works, but each time you have to work out how many seconds to wait and edit the file.",
+    go_q6: "Are there other tools that can do this?",
+    go_a6: `Yes. Some, like BambuScheduler and Bambuddy, require putting the printer in LAN‑only mode or Developer Mode. SimplyPrint lets you schedule prints on its paid plans, with a bridge device. PrintAlarm${NB}3D works alongside Bambu${NB}Studio and leaves the printer in cloud mode.`,
+    go_q7: "What do I need?",
+    go_a7: `A Mac, Bambu${NB}Studio for Mac (OrcaSlicer is not supported) and a Bambu${NB}Lab printer in normal (cloud) mode. At start time the printer must be on (standby is fine) and the build plate empty.`,
+    go_more: 'Step-by-step installation and use are in the <a href="community.html?chat=guida">Community Guide</a>.',
     shot_alt: "PrintAlarm 3D app window on Mac",
     how_title: "How to use it",
     not_affiliated: `PrintAlarm 3D is an independent app, not${NB}affiliated${NB}with${NB}Bambu${NB}Lab.`,
@@ -144,22 +168,27 @@
   if (typeof document === "undefined") return;
 
   // IT | EN: l'altra lingua è un'altra pagina; si tengono chat e sezione (?chat=…, #…)
-  const lang = document.documentElement.lang === "en" ? "en" : "it";
+  const lang = document.documentElement.lang || "it";   // it, en; de ed es solo nella pagina-guida
   const qs = () => { const q = new URLSearchParams(location.search); q.delete("lang"); const s = q.toString(); return s ? "?" + s : ""; };
   document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     if (a.dataset.lang !== lang) location.href = a.getAttribute("href") + qs() + location.hash;
   }));
-  // browser in un'altra lingua (e nessuna lingua scelta nell'indirizzo): una riga in cima porta all'altra
-  // versione. Niente rimandi automatici: i motori di ricerca devono vedere tutte e due le pagine.
-  const other = document.querySelector(`a[data-lang="${lang === "it" ? "en" : "it"}"]`);
-  const browserIt = /^it\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "");
-  if (other && browserIt !== (lang === "it") && !new URLSearchParams(location.search).has("lang")) {
+  // browser in un'altra lingua (e nessuna lingua scelta nell'indirizzo): una riga in cima porta alla pagina
+  // nella lingua del browser, se c'è (la pagina-guida è anche in tedesco e spagnolo); dalle pagine italiane,
+  // altrimenti, a quella inglese. Niente rimandi automatici: i motori di ricerca devono vedere tutte le pagine.
+  const browser = ((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
+  const other = browser && browser !== lang
+    ? document.querySelector(`a[data-lang="${browser}"]`) || (lang === "it" ? document.querySelector('a[data-lang="en"]') : null)
+    : null;
+  const ANCHE = { it: "Questa pagina è anche in italiano →", en: "This page is also in English →",
+    de: "Diese Seite gibt es auch auf Deutsch →", es: "Esta página también está en español →" };
+  if (other && !new URLSearchParams(location.search).has("lang")) {
     const hint = document.createElement("a");
     hint.className = "lang-hint";
-    hint.lang = lang === "it" ? "en" : "it";
+    hint.lang = other.dataset.lang;
     hint.href = other.getAttribute("href") + qs() + location.hash;
-    hint.textContent = lang === "it" ? "This page is also in English →" : "Questa pagina è anche in italiano →";
+    hint.textContent = ANCHE[other.dataset.lang];
     document.body.prepend(hint);
   }
 

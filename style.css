@@ -165,10 +165,21 @@ html.mobile .only-desktop { display: none; }
 }
 .mobile-msg svg { width: 2.25rem; height: 2.25rem; fill: none; stroke: var(--green-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 button.btn { border: 0; cursor: pointer; font-family: var(--font); margin-top: 0; }
-#send-link { white-space: nowrap; padding-left: 1.25rem; padding-right: 1.25rem; }
+/* su una riga quando ci sta; i testi lunghi (tedesco, spagnolo, telefoni stretti) vanno a capo invece di uscire */
+#send-link { padding-left: 1.25rem; padding-right: 1.25rem; }
+#send-link span { text-wrap: balance; }
 .send-msg { margin: 0; text-align: center; font-size: max(var(--fmin), 0.9375rem); line-height: 1.4; font-weight: 600; color: var(--green-text); }
 .send-msg:not(:has(> span:not([hidden]))) { display: none; }
 .send-url { display: block; color: var(--text); font-weight: 500; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+
+/* pagina-guida «stampa a un orario» (11/12/2026): stessa grafica, titolo più piccolo perché è una domanda lunga */
+.guida-hero h1 { font-size: max(var(--fmin), 2.75rem); max-width: 45rem; }
+.qa { max-width: 45rem; margin: 0 auto; }
+.qa h3 { font-size: max(var(--fmin), 1.25rem); font-weight: 650; line-height: 1.3; margin: 2rem 0 0.5rem; }
+.qa h3:first-child { margin-top: 0; }
+.qa p { margin: 0 0 0.625rem; color: var(--text-2); line-height: 1.55; }
+.qa .qa-more { margin-top: 2.25rem; }
+.guide-link { margin: 1.25rem 0 0; text-align: center; font-weight: 600; }
 
 /* ---------- la finestra dell'app su riquadro grigio ---------- */
 .shot { padding-top: 3.5rem; }
@@ -497,6 +508,9 @@ dialog.write::backdrop { background: rgba(0, 0, 0, 0.4); }
   .lang a { padding: 0.375rem 0.6875rem; }
   .hero { padding-top: 2rem; gap: 1rem; }
   .hero h1 { font-size: max(var(--fmin), 2.375rem); line-height: 1.1; }
+  .guida-hero h1 { font-size: max(var(--fmin), 2rem); }
+  /* pagina-guida: quattro lingue nella barra in alto, pulsanti un po' più stretti */
+  .lang:has(> a:nth-child(4)) a { padding: 0.375rem 0.5rem; }
   .sub { font-size: max(var(--fmin), 1.125rem); }
   .btn { width: 100%; justify-content: center; max-width: 22.5rem; }
   .shot { padding-top: 2.5rem; }
@@ -514,6 +528,10 @@ dialog.write::backdrop { background: rgba(0, 0, 0, 0.4); }
   .community-band { flex-direction: column; text-align: center; padding: 1.75rem 1.25rem; gap: 1rem; }
   .community-band h2 { text-align: center; margin-bottom: 0.375rem; }
   .legal h1 { font-size: max(var(--fmin), 2rem); }
+}
+
+@media (max-width: 380px) {
+  .lang:has(> a:nth-child(4)) a { padding: 0.3125rem 0.375rem; font-size: max(var(--fmin), 0.8125rem); }
 }
 
 /* ---------- COMPUTER: tutto al 67% (Dero, 27/11/2026) ----------
