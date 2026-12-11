@@ -388,6 +388,8 @@ dialog.write::backdrop { background: rgba(0, 0, 0, 0.4); }
 /* elenchi: pallini verdi; installazione: numeri verdi in cerchio */
 .g-dots, .g-num { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6875rem; font-size: max(var(--fmin), 1rem); line-height: 1.55; color: var(--list-text); }
 .g-dots li { position: relative; padding-left: 1.125rem; }
+.nw { white-space: nowrap; }   /* parole col trattino da non spezzare (al posto del trattino che non va a capo: Google non lo riconosce) */
+.g-more { margin: 1.125rem 0 0; font-size: max(var(--fmin), 1rem); line-height: 1.55; color: var(--list-text); }   /* collegamento alla pagina-guida (11/12/2026) */
 .g-dots li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--green); }
 .g-num { counter-reset: g-num; }
 .g-num li { position: relative; padding-left: 2.25rem; counter-increment: g-num; }
@@ -460,6 +462,8 @@ dialog.write::backdrop { background: rgba(0, 0, 0, 0.4); }
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.75rem; text-align: center;
   padding: 0.5625rem 0 0.6875rem var(--side); font-size: max(var(--fmin), 0.78125rem); color: var(--text-3);
 }
+.chat-foot a:not(.foot-dero) { color: var(--text-3); }
+.chat-foot a:not(.foot-dero):hover { color: var(--text); }
 .foot-dero { line-height: 0; }
 .foot-dero img { height: 0.8125rem; width: auto; }
 

@@ -66,19 +66,21 @@
     link_copied: "Link copied: open it on your Mac",
     link_manual: "Open this link on your Mac:",
     dl_note: `macOS${NB}11 or later`,
-    go_link: `How to schedule a Bambu${NB}Lab print to start at a specific time`, // collegamento dalla home alla pagina-guida
+    go_link: `How to schedule a${NB}print in${NB}Bambu${NB}Studio to${NB}start at a${NB}specific${NB}time`, // collegamento dalla home alla pagina-guida
 
     // pagina-guida «stampa a un orario» (fase 4, 11/12/2026; italiano approvato da Dero)
-    go_page_title: "How to schedule a Bambu Lab print to start at a specific time",
-    go_page_desc: "Bambu Studio and Bambu Handy have no scheduled start. Your options, and how to do it from a Mac with PrintAlarm 3D, with the printer in cloud mode.",
-    go_h1: `How to schedule a Bambu${NB}Lab print to start at a specific time`,
+    go_page_title: "How to schedule a print in Bambu Studio to start at a specific time",
+    go_page_desc: "Bambu Studio and Bambu Handy have no print start timer. Your options, and how to do it from a Mac with PrintAlarm 3D, with the printer in cloud mode.",
+    go_h1: `How to schedule a${NB}print in${NB}Bambu${NB}Studio to${NB}start at a${NB}specific${NB}time`, // a capo mai dopo «a», «in» o «to» (§4bis)
     go_intro: `Bambu${NB}Studio and Bambu${NB}Handy have no option to choose when a print starts. With PrintAlarm${NB}3D, a Mac app, you pick the time after slicing: the printer waits without heating up and starts on${NB}its${NB}own.`,
     go_how_t: `How to do it with PrintAlarm${NB}3D`,
     go_qa_t: "Questions and answers",
     go_q1: `How do I schedule a print to start at a specific time in Bambu${NB}Studio?`,
-    go_a1: `Bambu${NB}Studio has no setting for this: when you press Send, the print starts right away. Bambu${NB}Handy has no scheduled start either (checked in November 2026). With PrintAlarm${NB}3D you pick the time after slicing, then press Print${NB}plate and Send as usual.`,
+    go_a1: `Bambu${NB}Studio has no timer or setting for this: when you press Send, the print starts right away. Bambu${NB}Handy has no scheduled start either (checked in November 2026). With PrintAlarm${NB}3D you pick the time after slicing, then press Print${NB}plate and Send as usual.`,
     go_q2: "Can I delay the print start?",
-    go_a2: `Yes. In PrintAlarm${NB}3D you can choose the start time (“Start at”), how long to wait (“Start in”) or the time the print should be done (“Done by”). For the end time the app uses the Bambu${NB}Studio estimate.`,
+    go_a2: `Yes. With PrintAlarm${NB}3D you get a delayed start: pick the start time (“Start at”) or how long to wait (“Start in”, up to 99${NB}hours 59${NB}minutes).`,
+    go_q8: "Can I postpone a print so it finishes at a specific time?",
+    go_a8: `Yes, with “Done by”: choose when you want the print finished and the app works out the start time from the print time estimated by Bambu${NB}Studio.`,
     go_q3: "Do I need LAN-only mode or Developer Mode?",
     go_a3: `No. The printer stays in normal cloud mode and Bambu${NB}Handy keeps working as usual. You don't have to change any settings in Bambu${NB}Studio or on the printer.`,
     go_q4: "What does the printer do while it waits?",
@@ -86,7 +88,9 @@
     go_q5: "Can I do it without an app, with a pause in the G-code?",
     go_a5: "Yes. You can add a wait by hand at the start of the G-code. It works, but each time you have to work out how many seconds to wait and edit the file.",
     go_q6: "Are there other tools that can do this?",
-    go_a6: `Yes. Some, like BambuScheduler and Bambuddy, require putting the printer in LAN‑only mode or Developer Mode. SimplyPrint lets you schedule prints on its paid plans, with a bridge device. PrintAlarm${NB}3D works alongside Bambu${NB}Studio and leaves the printer in cloud mode.`,
+    go_a6: `Yes. Some, like BambuScheduler and Bambuddy, require putting the printer in <span class="nw">LAN-only</span> mode or Developer Mode. SimplyPrint lets you schedule prints on its paid plans, with a bridge device. PrintAlarm${NB}3D works alongside Bambu${NB}Studio and leaves the printer in cloud mode.`,
+    go_q9: "Does it work with my printer?",
+    go_a9: `It works with Bambu${NB}Lab printers used with Bambu${NB}Studio in normal (cloud) mode: A1, A1${NB}mini, A2L, P1P, P1S, P2S, P3C, X1, X1${NB}Carbon, X1E, H2C, H2D, H2D${NB}Pro, H2S, H3C and X2D. We tested it live on the X2D; for the other models we checked the official Bambu${NB}Studio profiles.`,
     go_q7: "What do I need?",
     go_a7: `A Mac, Bambu${NB}Studio for Mac (OrcaSlicer is not supported) and a Bambu${NB}Lab printer in normal (cloud) mode. At start time the printer must be on (standby is fine) and the build plate empty.`,
     go_more: 'Step-by-step installation and use are in the <a href="community.html?chat=guida">Community Guide</a>.',
@@ -94,13 +98,14 @@
     how_title: "How to use it",
     not_affiliated: `PrintAlarm 3D is an independent app, not${NB}affiliated${NB}with${NB}Bambu${NB}Lab.`,
     legal_link: "Legal & privacy",
+    go_foot: `Schedule a print in Bambu${NB}Studio`, // fondo di tutte le pagine (11/12/2026)
     community_link: "Community",
     theme_label: "Light or dark theme",
     cb_text: `Ideas, feedback and questions about PrintAlarm${NB}3D.<br>Read what others write and${NB}have${NB}your${NB}say.`,
     cb_go: "Go to the Community",
     // pagina Community (chat)
     c_page_title: "Guide, FAQ and Community — PrintAlarm 3D",
-    c_page_desc: "How to make a scheduled print with Bambu Lab and Bambu Studio on Mac: guide, FAQ about the print timer and delayed print start, and the PrintAlarm 3D Community.",
+    c_page_desc: "PrintAlarm 3D guide: installation, use and FAQ. In the Community you can ask for help and suggest ideas.",
     c_title: "Community",
     c_sub: "To write, sign in with GitHub.",
     c_chats: "Chats",
@@ -117,6 +122,7 @@
     g_first_4: `The window stays on top, next to Bambu${NB}Studio. If you close it, reopen it from the PrintAlarm${NB}3D icon in the menu bar at the top.`,
     g_plan_t: "Schedule a print",
     g_plan_modes: "You can choose “Start at” (an exact time), “Start in” (how long from now) or “Done by” (when you want it finished).",
+    g_plan_go: `More questions about scheduled starts: <a href="programmare-stampa-bambu-lab.html">how to schedule a print in Bambu${NB}Studio to start at a specific time</a>.`,
     g_plan_ready: "Press Send once the app says “Ready”: if you send it earlier, the print starts right away.",
     g_cancel_t: "Cancel",
     g_cancel_1: "Before sending: press “Cancel time” in the app.",
@@ -186,6 +192,7 @@
   if (other && !new URLSearchParams(location.search).has("lang")) {
     const hint = document.createElement("a");
     hint.className = "lang-hint";
+    hint.setAttribute("data-nosnippet", ""); // Google legge le pagine con il browser in inglese: mai nel suo riassunto
     hint.lang = other.dataset.lang;
     hint.href = other.getAttribute("href") + qs() + location.hash;
     hint.textContent = ANCHE[other.dataset.lang];

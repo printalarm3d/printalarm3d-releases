@@ -8,7 +8,7 @@
 (function(){var h=location.hostname;if(h==="printalarm3d.github.io"||/\.pages\.dev$/.test(h))location.replace("https://printalarm3d.deroarts.com"+location.pathname.replace(/^\/printalarm3d-releases/,"")+location.search+location.hash)})();</script>
 <!-- seo: scritto da scripts/sito-statico.mjs, non modificare a mano -->
 <script>/* ?lang=… (link dell'app, indirizzi di prima): la pagina nella lingua chiesta, con chat e sezione */
-(function(){var q=new URLSearchParams(location.search),l=q.get("lang");if((l==="it"||l==="en")&&l!==document.documentElement.lang){q.delete("lang");var s=q.toString();location.replace("en/note-legali.html"+(s?"?"+s:"")+location.hash)}})();</script>
+(function(){var q=new URLSearchParams(location.search),l=q.get("lang");if((l==="it"||l==="en")&&l!==document.documentElement.lang){q.delete("lang");var s=q.toString();location.replace("en/note-legali"+(s?"?"+s:"")+location.hash)}})();</script>
 <link rel="canonical" href="https://printalarm3d.deroarts.com/note-legali">
 <link rel="alternate" hreflang="it" href="https://printalarm3d.deroarts.com/note-legali">
 <link rel="alternate" hreflang="en" href="https://printalarm3d.deroarts.com/en/note-legali">
@@ -43,8 +43,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=573712f2ff">
-<script src="testi.js?v=b90ff3b954" defer></script>
+<link rel="stylesheet" href="style.css?v=9747cc769d">
+<script src="testi.js?v=a3e37b229d" defer></script>
 </head>
 <body>
 <header class="top wrap">
@@ -57,7 +57,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
     </button>
-    <nav class="lang" aria-label="Lingua / Language"><a data-lang="it" href="note-legali.html" hreflang="it" lang="it" aria-current="page">IT</a><a data-lang="en" href="en/note-legali.html" hreflang="en" lang="en">EN</a></nav>
+    <nav class="lang" aria-label="Lingua / Language"><a data-lang="it" href="note-legali" hreflang="it" lang="it" aria-current="page">IT</a><a data-lang="en" href="en/note-legali" hreflang="en" lang="en">EN</a></nav>
   </div>
 </header>
 
@@ -95,6 +95,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dar
 </main>
 
 <footer class="foot wrap">
+  <a href="programmare-stampa-bambu-lab" data-t="go_foot">Programmare una stampa in Bambu&nbsp;Studio</a>
   <a class="deroarts" href="https://www.deroarts.com" target="_blank" rel="noopener" title="www.deroarts.com"><img class="logo-light" src="img/deroarts.svg" alt="DeroArts" width="74" height="16"><img class="logo-dark" src="img/deroarts-scuro.svg" alt="DeroArts" width="74" height="16"></a>
 </footer>
 </body>
