@@ -69,8 +69,8 @@
     go_link: `How to schedule a${NB}print in${NB}Bambu${NB}Studio to${NB}start at a${NB}specific${NB}time`, // collegamento dalla home alla pagina-guida
 
     // pagina-guida «stampa a un orario» (fase 4, 11/12/2026; italiano approvato da Dero)
-    go_page_title: "How to schedule a print in Bambu Studio to start at a specific time",
-    go_page_desc: "Bambu Studio and Bambu Handy have no print start timer. Your options, and how to do it from a Mac with PrintAlarm 3D, with the printer in cloud mode.",
+    go_page_title: "Can you schedule a print in Bambu Studio? Yes, with a Mac app",
+    go_page_desc: "Bambu Studio has no start timer. PrintAlarm 3D adds one on Mac: slice and send as usual, pick the time, and the printer starts on its own. No settings to change.",
     go_h1: `How to schedule a${NB}print in${NB}Bambu${NB}Studio to${NB}start at a${NB}specific${NB}time`, // a capo mai dopo «a», «in» o «to» (§4bis)
     go_intro: `Bambu${NB}Studio and Bambu${NB}Handy have no option to choose when a print starts. With PrintAlarm${NB}3D, a Mac app, you pick the time after slicing: the printer waits without heating up and starts on${NB}its${NB}own.`,
     go_how_t: `How to do it with PrintAlarm${NB}3D`,

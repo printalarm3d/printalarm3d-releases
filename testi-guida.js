@@ -75,8 +75,8 @@
     s3_t: "Imprime",
     s3_d: `En Bambu${NB}Studio pulsa Imprimir y luego Enviar, con tus ajustes de siempre.`,
     // guía
-    go_page_title: "Cómo programar una impresión en Bambu Studio a una hora concreta",
-    go_page_desc: "Bambu Studio y Bambu Handy no tienen un temporizador para el inicio. Las opciones posibles y cómo hacerlo desde el Mac con PrintAlarm 3D, con la impresora en la nube.",
+    go_page_title: "¿Se puede programar una impresión en Bambu Studio? Sí, con una app para Mac",
+    go_page_desc: "Bambu Studio no tiene temporizador de inicio. PrintAlarm 3D lo añade en Mac: laminas y envías como siempre, eliges la hora y la impresora arranca sola. Sin ajustes que cambiar.",
     go_h1: `Cómo programar una${NB}impresión en${NB}Bambu${NB}Studio a${NB}una${NB}hora concreta`, // a capo mai dopo «una» o «en» (§4bis)
     go_intro: `Bambu${NB}Studio y Bambu${NB}Handy no tienen una opción para elegir la hora de inicio. Con PrintAlarm${NB}3D, una app para Mac, eliges la hora después de laminar: la impresora espera sin calentar y empieza${NB}sola.`,
     go_how_t: `Cómo se hace con PrintAlarm${NB}3D`,
